@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: toolnest
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
