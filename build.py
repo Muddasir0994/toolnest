@@ -282,22 +282,22 @@ def head(title,desc,path):
 <link rel="canonical" href="{DOMAIN}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{DOMAIN}{path}">
 <link rel="icon" href="data:image/svg+xml,{html.escape(LOGO,quote=True)}">
-<link rel="stylesheet" href="/assets/style.css"></head><body>'''
+<link rel="stylesheet" href="assets/style.css"></head><body>'''
 def header():
-    return f'''<header class="site"><div class="wrap nav"><a class="logo" href="/">{LOGO}<span>Tool<em>Nest</em></span></a>
-<nav><a href="/">All Tools</a><a href="/#pdf-tools">PDF</a><a href="/#image-tools">Images</a><a href="/#text-tools">Text</a>
+    return f'''<header class="site"><div class="wrap nav"><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em></span></a>
+<nav><a href="index.html">All Tools</a><a href="index.html#pdf-tools">PDF</a><a href="index.html#image-tools">Images</a><a href="index.html#text-tools">Text</a>
 <button class="iconbtn" id="themeBtn">🌙 Dark</button></nav></div></header>'''
 def footer():
     cats=sorted(set(t[2] for t in TOOLS))
-    links="".join(f'<li><a href="/{t[0]}.html">{t[1]}</a></li>' for t in TOOLS[:8])
-    catlinks="".join(f'<li><a href="/#{c.lower().replace(" ","-")}">{c}</a></li>' for c in cats)
+    links="".join(f'<li><a href="{t[0]}.html">{t[1]}</a></li>' for t in TOOLS[:8])
+    catlinks="".join(f'<li><a href="index.html#{c.lower().replace(" ","-")}">{c}</a></li>' for c in cats)
     return f'''<footer class="site"><div class="wrap"><div class="foot-grid">
-<div><a class="logo" href="/">{LOGO}<span>Tool<em>Nest</em></span></a>
+<div><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em></span></a>
 <p>Free online tools that run in your browser. Your files are never uploaded, so your documents and images stay private.</p></div>
 <div><h4>Popular Tools</h4><ul>{links}</ul></div>
 <div><h4>Categories</h4><ul>{catlinks}</ul></div></div>
 <div class="copy">© 2026 ToolNest. All tools are free to use.</div></div></footer>
-<script src="/assets/app.js"></script></body></html>'''
+<script src="assets/app.js"></script></body></html>'''
 def tool_page(t):
     slug,title,cat,icon,desc,summary,takes,ui,js,faqs=t
     faq_schema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
@@ -308,7 +308,7 @@ def tool_page(t):
     faq_html="".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faqs)
     return head(f"{title} Online Free | ToolNest",desc,f"/{slug}.html")+header()+f'''
 <main class="tool"><div class="wrap">
-<div class="crumb"><a href="/">Home</a> › {cat} › {title}</div>
+<div class="crumb"><a href="index.html">Home</a> › {cat} › {title}</div>
 <h1 class="page">{title}</h1>
 <div class="summary"><b>Summary:</b> {summary}</div>
 <div class="takeaways"><h2>Key Takeaways</h2><ul>{takes_html}</ul></div>
@@ -324,7 +324,7 @@ def card(t):
     slug,title,cat,icon,desc=t[0],t[1],t[2],t[3],t[4]
     return f'''<article class="card" data-cat="{cat}" data-name="{title.lower()} {desc.lower()}">
 <div class="media" style="background:{GRAD[cat]}"><span class="badge">{cat}</span>{ICONS[icon]}</div>
-<div class="body"><h3>{title}</h3><p>{desc}</p><a class="btn" href="/{slug}.html">Open Tool</a></div></article>'''
+<div class="body"><h3>{title}</h3><p>{desc}</p><a class="btn" href="{slug}.html">Open Tool</a></div></article>'''
 HERO_ART='''<svg class="hero-art" viewBox="0 0 520 380" role="img" aria-label="Toolbox illustration">
 <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f97316"/></linearGradient>
 <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
