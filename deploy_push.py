@@ -23,7 +23,7 @@ if s==404:
     s,out=api("POST","/user/repos",{"name":REPO,"private":False,"description":"ToolNest - free online tools"})
     print("create repo:",s, out.get("full_name") if isinstance(out,dict) else out)
     if s!=201: sys.exit(1)
-files=sorted(p.name for p in ROOT.glob("*.html"))+["assets/style.css","assets/app.js","sitemap.xml","robots.txt","render.yaml","logo.svg","build.py","deploy_push.py"]
+files=sorted(p.name for p in ROOT.glob("*.html"))+["assets/style.css","assets/app.js","assets/config.js","assets/layers.js","tools.config.json","README.md","sitemap.xml","robots.txt","render.yaml","logo.svg","build.py","deploy_push.py",".nojekyll"]
 for name in files:
     content=(ROOT/name).read_bytes()
     payload={"message":f"ToolNest: {name}","content":base64.b64encode(content).decode()}
