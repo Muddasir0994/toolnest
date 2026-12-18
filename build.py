@@ -21,12 +21,15 @@ T("pdf-merge","PDF Merge","PDF Tools","pdf","Combine multiple PDF files into one
 ["Free and unlimited, no sign-up","Files never leave your device","Keep the order you choose"],
 '<div class="drop" id="drop"><b>Drop PDF files here or click to choose</b><small>Select 2 or more PDF files</small></div><input type="file" id="files" accept="application/pdf" multiple hidden><div class="result" id="list"></div><div class="row"><button class="btn" id="go">Merge PDFs</button></div>',
 """var chosen=[];var drop=document.getElementById('drop'),inp=document.getElementById('files');
-drop.onclick=function(){inp.click()};inp.onchange=function(){chosen=[].slice.call(inp.files);show()};
+drop.onclick=function(){inp.click()};inp.onchange=function(){chosen=chosen.concat([].slice.call(inp.files));show()};
 drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
-drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');chosen=[].slice.call(e.dataTransfer.files).filter(function(f){return f.type==='application/pdf'});show()};
-function show(){document.getElementById('list').innerHTML=chosen.length?chosen.map(function(f,i){return (i+1)+'. '+f.name+' ('+fmtBytes(f.size)+')'}).join('<br>'):'';}
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');chosen=chosen.concat([].slice.call(e.dataTransfer.files).filter(function(f){return f.type==='application/pdf'}));show()};
+function show(){var total=chosen.reduce(function(a,f){return a+f.size},0);
+document.getElementById('list').innerHTML=chosen.length?'<b>'+chosen.length+' files, '+fmtBytes(total)+' total</b>'+chosen.map(function(f,i){return '<div class="filechip"><span><b>'+(i+1)+'. '+f.name+'</b><small>'+fmtBytes(f.size)+'</small></span><button class="movebtn" data-m="-1" data-i="'+i+'">↑</button><button class="movebtn" data-m="1" data-i="'+i+'">↓</button><button class="chipbtn" data-i="'+i+'">Remove</button></div>'}).join(''):'';
+document.querySelectorAll('#list .chipbtn').forEach(function(b){b.onclick=function(){chosen.splice(+b.dataset.i,1);show();}});
+document.querySelectorAll('#list .movebtn').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+ +b.dataset.m;if(j<0||j>=chosen.length)return;var t=chosen[i];chosen[i]=chosen[j];chosen[j]=t;show();}});}
 document.getElementById('go').onclick=async function(){if(chosen.length<2){toast('Choose at least 2 PDF files');return;}
-try{var out=await PDFLib.PDFDocument.create();for(var f of chosen){var doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());var pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(function(p){out.addPage(p)});}
+try{var out=await PDFLib.PDFDocument.create();var done=0;for(var f of chosen){tnProgress(document.getElementById('list'),done/chosen.length*100,'Merging '+f.name+'...');var doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());var pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(function(p){out.addPage(p)});done++;}
 var bytes=await out.save();downloadBlob(new Blob([bytes],{type:'application/pdf'}),'merged.pdf');}catch(e){toast('Could not merge: '+e.message)}};""",
 [("Is PDF Merge free?","Yes, completely free with no sign-up and no page limit."),("Are my files uploaded?","No. Merging happens in your browser, so your documents never leave your device."),("Can I change the order?","Files are merged in the order you select them. Re-select in a different order to change it.")])
 T("pdf-split","PDF Split","PDF Tools","pdf","Extract a page range from a PDF into a new file.",
@@ -34,7 +37,7 @@ T("pdf-split","PDF Split","PDF Tools","pdf","Extract a page range from a PDF int
 ["Extract any pages or ranges","No upload, fully private","Free with no limits"],
 '<div class="drop" id="drop"><b>Drop a PDF here or click to choose</b><small>One PDF file</small></div><input type="file" id="files" accept="application/pdf" hidden><div class="result" id="info"></div><label class="f">Pages to extract (e.g. 1-3,5)</label><input type="text" id="pages" placeholder="1-3"><div class="row"><button class="btn" id="go">Extract Pages</button></div>',
 """var file=null,total=0;var drop=document.getElementById('drop'),inp=document.getElementById('files');
-drop.onclick=function(){inp.click()};inp.onchange=async function(){file=inp.files[0];if(!file)return;var d=await PDFLib.PDFDocument.load(await file.arrayBuffer());total=d.getPageCount();document.getElementById('info').textContent=file.name+' — '+total+' pages';};
+drop.onclick=function(){inp.click()};inp.onchange=async function(){file=inp.files[0];if(!file)return;var d=await PDFLib.PDFDocument.load(await file.arrayBuffer());total=d.getPageCount();document.getElementById('info').textContent=file.name+': '+total+' pages';};
 function parsePages(s,max){var out=[];s.split(',').forEach(function(part){part=part.trim();if(!part)return;var m=part.match(/^(\\d+)-(\\d+)$/);if(m){for(var i=+m[1];i<=+m[2];i++)if(i>=1&&i<=max)out.push(i-1);}else if(/^\\d+$/.test(part)){var n=+part;if(n>=1&&n<=max)out.push(n-1);}});return out;}
 document.getElementById('go').onclick=async function(){if(!file){toast('Choose a PDF first');return;}var idx=parsePages(document.getElementById('pages').value,total);if(!idx.length){toast('Enter valid pages, e.g. 1-3');return;}
 var src=await PDFLib.PDFDocument.load(await file.arrayBuffer());var out=await PDFLib.PDFDocument.create();var pages=await out.copyPages(src,idx);pages.forEach(function(p){out.addPage(p)});downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'split.pdf');};""",
@@ -55,10 +58,10 @@ T("image-compressor","Image Compressor","Image Tools","image","Shrink JPG and PN
 ["Adjustable quality slider","See size saved instantly","Private, no upload"],
 '<div class="drop" id="drop"><b>Drop an image here or click to choose</b><small>JPG, PNG or WebP</small></div><input type="file" id="files" accept="image/*" hidden><label class="f">Quality: <span id="qv">75</span>%</label><input type="range" id="q" min="10" max="100" value="75"><div class="result" id="out"></div><div class="row"><button class="btn" id="go">Compress Image</button></div>',
 """var file=null;var drop=document.getElementById('drop'),inp=document.getElementById('files');drop.onclick=function(){inp.click()};
-inp.onchange=function(){file=inp.files[0];if(file)document.getElementById('out').textContent=file.name+' — '+fmtBytes(file.size);};
+inp.onchange=function(){file=inp.files[0];if(file)document.getElementById('out').innerHTML='<b>'+file.name+'</b>: '+fmtBytes(file.size)+'<br><img class="preview-img" src="'+URL.createObjectURL(file)+'" alt="Original image preview">';};
 document.getElementById('q').oninput=function(){document.getElementById('qv').textContent=this.value};
 document.getElementById('go').onclick=function(){if(!file){toast('Choose an image first');return;}var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);
-c.toBlob(function(b){document.getElementById('out').innerHTML='Original: '+fmtBytes(file.size)+'<br>Compressed: <b>'+fmtBytes(b.size)+'</b> ('+Math.max(0,Math.round((1-b.size/file.size)*100))+'% smaller)';downloadBlob(b,'compressed.jpg');},'image/jpeg',document.getElementById('q').value/100);};img.src=URL.createObjectURL(file);};""",
+c.toBlob(function(b){document.getElementById('out').innerHTML='Original: '+fmtBytes(file.size)+'<br>Compressed: <b>'+fmtBytes(b.size)+'</b> ('+Math.max(0,Math.round((1-b.size/file.size)*100))+'% smaller)<br><img class="preview-img" src="'+URL.createObjectURL(b)+'" alt="Compressed image preview">';downloadBlob(b,'compressed.jpg');},'image/jpeg',document.getElementById('q').value/100);};img.src=URL.createObjectURL(file);};""",
 [("Will quality drop?","At 75% quality most photos look the same but are much smaller. Lower the slider for smaller files."),("Is my image uploaded?","No, compression happens in your browser.")])
 T("image-resizer","Image Resizer","Image Tools","image","Resize an image to exact width and height in pixels.",
 "Resize images online for free: set the exact width and height in pixels and download the resized image. Works in your browser with no upload.",
@@ -82,10 +85,13 @@ var img=new Image();img.onload=function(){var c=document.createElement('canvas')
 T("word-counter","Word Counter","Text Tools","text","Count words, characters, sentences and reading time.",
 "Count words and characters online for free as you type, with sentence count and estimated reading time. Your text stays in your browser.",
 ["Live counting as you type","Reading time estimate","Private, nothing stored"],
-'<label class="f">Your text</label><textarea id="t" placeholder="Type or paste your text here..."></textarea><div class="stats" id="s"></div>',
+'<label class="f">Your text</label><textarea id="t" placeholder="Type or paste your text here..."></textarea><div class="row"><button class="btn ghost" id="sample">Try Sample</button><button class="btn ghost" id="clear">Clear</button><button class="btn ghost" id="copy">Copy Text</button></div><div class="stats" id="s"></div>',
 """var t=document.getElementById('t');function upd(){var v=t.value;var words=(v.trim().match(/\\S+/g)||[]).length;var chars=v.length;var noSpace=v.replace(/\\s/g,'').length;var sent=(v.match(/[.!?]+/g)||[]).length;var mins=words/200;
 document.getElementById('s').innerHTML=[['Words',words],['Characters',chars],['Without spaces',noSpace],['Sentences',sent],['Reading time',mins<1?Math.ceil(mins*60)+' sec':mins.toFixed(1)+' min']].map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');}
-t.oninput=upd;upd();""",
+t.oninput=upd;upd();
+document.getElementById('sample').onclick=function(){t.value='ToolNest gives you free online tools that run in your browser. Your files are never uploaded, so your documents stay private.';upd();};
+document.getElementById('clear').onclick=function(){t.value='';upd();t.focus();};
+document.getElementById('copy').onclick=function(){copyText(t.value)};""",
 [("How is reading time calculated?","At an average reading speed of 200 words per minute.")])
 T("online-notepad","Online Notepad","Text Tools","text","A simple notepad that auto-saves in your browser.",
 "Write notes online with automatic saving in your browser, word count, and one-click download as a text file. No account needed and nothing is uploaded.",
@@ -184,9 +190,9 @@ document.getElementById('copy').onclick=function(){copyText(document.getElementB
 T("qr-code-generator","QR Code Generator","Generators","qr","Create a QR code for any link or text and download it.",
 "Generate QR codes online for free for links, Wi-Fi details or plain text, then download a crisp PNG. Codes are created in your browser and never expire.",
 ["Free, never expires","Download PNG","Links, text, anything"],
-'<label class="f">Link or text</label><input type="text" id="t" placeholder="https://example.com"><div class="row"><button class="btn" id="go">Generate QR Code</button><button class="btn ghost" id="dl">Download PNG</button></div><div class="result" id="out" style="text-align:center"></div>',
+'<label class="f">Link or text</label><input type="text" id="t" placeholder="https://example.com"><div class="cols"><div><label class="f">Code color</label><input type="color" id="fg" value="#17182b" style="height:50px"></div><div><label class="f">Background</label><input type="color" id="bg" value="#ffffff" style="height:50px"></div></div><label class="f">Size</label><select id="sz"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select><div class="row"><button class="btn" id="go">Generate QR Code</button><button class="btn ghost" id="dl">Download PNG</button></div><div class="result" id="out" style="text-align:center"></div>',
 """var qr=null;function gen(){var v=document.getElementById('t').value.trim();if(!v){toast('Enter a link or text');return;}
-var out=document.getElementById('out');out.innerHTML='';qr=new QRCode(out,{text:v,width:256,height:256,correctLevel:QRCode.CorrectLevel.M});}
+var out=document.getElementById('out');out.innerHTML='';var sz=+document.getElementById('sz').value;qr=new QRCode(out,{text:v,width:sz,height:sz,colorDark:document.getElementById('fg').value,colorLight:document.getElementById('bg').value,correctLevel:QRCode.CorrectLevel.M});var el=out.querySelector('img,canvas');if(el){el.style.maxWidth='320px';el.style.width='100%';el.style.height='auto';el.style.borderRadius='12px';}}
 document.getElementById('go').onclick=gen;document.getElementById('t').value='https://example.com';gen();
 document.getElementById('dl').onclick=function(){var img=document.querySelector('#out img');var c=document.querySelector('#out canvas');
 if(c){c.toBlob(function(b){downloadBlob(b,'qr-code.png')});}else if(img){fetch(img.src).then(function(r){return r.blob()}).then(function(b){downloadBlob(b,'qr-code.png')});}else toast('Generate a QR code first');};""",
@@ -194,11 +200,16 @@ if(c){c.toBlob(function(b){downloadBlob(b,'qr-code.png')});}else if(img){fetch(i
 T("password-generator","Password Generator","Generators","lock","Create strong, random passwords with one click.",
 "Generate strong random passwords online for free using your browser secure random generator. Choose length and character types. Passwords are never sent anywhere.",
 ["Cryptographically secure random","Length 8 to 64","Never leaves your device"],
-'<label class="f">Length: <span id="lv">16</span></label><input type="range" id="len" min="8" max="64" value="16"><div class="checks"><label><input type="checkbox" id="up" checked> Uppercase</label><label><input type="checkbox" id="low" checked> Lowercase</label><label><input type="checkbox" id="num" checked> Numbers</label><label><input type="checkbox" id="sym" checked> Symbols</label></div><div class="result" id="out" style="font-family:monospace;font-size:20px;text-align:center"></div><div class="row"><button class="btn" id="go">Generate Password</button><button class="btn ghost" id="copy">Copy</button></div>',
+'<label class="f">Length: <span id="lv">16</span></label><input type="range" id="len" min="8" max="64" value="16"><div class="checks"><label><input type="checkbox" id="up" checked> Uppercase</label><label><input type="checkbox" id="low" checked> Lowercase</label><label><input type="checkbox" id="num" checked> Numbers</label><label><input type="checkbox" id="sym" checked> Symbols</label></div><div class="result" id="out" style="font-family:monospace;font-size:20px;text-align:center;word-break:break-all"></div><div class="strength"><i id="meter"></i></div><div class="result" id="strength"></div><div class="row"><button class="btn" id="go">Generate Password</button><button class="btn ghost" id="copy">Copy</button></div>',
 """function gen(){var sets='';if(document.getElementById('up').checked)sets+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';if(document.getElementById('low').checked)sets+='abcdefghijklmnopqrstuvwxyz';
 if(document.getElementById('num').checked)sets+='0123456789';if(document.getElementById('sym').checked)sets+='!@#$%^&*()-_=+[]{}<>?';
 if(!sets){toast('Pick at least one character type');return;}var len=+document.getElementById('len').value;var arr=new Uint32Array(len);crypto.getRandomValues(arr);
-var out='';for(var i=0;i<len;i++)out+=sets[arr[i]%sets.length];document.getElementById('out').textContent=out;}
+var out='';for(var i=0;i<len;i++)out+=sets[arr[i]%sets.length];document.getElementById('out').textContent=out;
+var bits=Math.round(len*Math.log2(sets.length));var pct=Math.min(100,bits/1.28);
+var label=bits<50?'Weak':bits<80?'Fair':bits<110?'Strong':'Excellent';
+var color=bits<50?'#dc2626':bits<80?'#f59e0b':bits<110?'#10b981':'#059669';
+var meter=document.getElementById('meter');meter.style.width=pct+'%';meter.style.background=color;
+document.getElementById('strength').innerHTML='Strength: <b style="color:'+color+'">'+label+'</b>: about '+bits+' bits of entropy';}
 document.getElementById('len').oninput=function(){document.getElementById('lv').textContent=this.value;gen();};
 document.getElementById('go').onclick=gen;document.getElementById('copy').onclick=function(){copyText(document.getElementById('out').textContent)};gen();""",
 [("Is it safe to generate passwords online?","This generator runs entirely in your browser using secure random numbers. Nothing is sent to a server.")])
@@ -232,7 +243,7 @@ T("bmi-calculator","BMI Calculator","Calculators","calc","Check body mass index 
 '<div class="cols"><div><label class="f">Height (cm)</label><input type="number" id="h" placeholder="175"></div><div><label class="f">Weight (kg)</label><input type="number" id="w" placeholder="70"></div></div><div class="result" id="out"></div>',
 """function upd(){var h=parseFloat(document.getElementById('h').value)/100,w=parseFloat(document.getElementById('w').value);var o=document.getElementById('out');
 if(!h||!w){o.innerHTML='Enter height and weight.';return;}var bmi=w/(h*h);var cat=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obese';
-o.innerHTML='<div class="big">BMI '+bmi.toFixed(1)+' — '+cat+'</div>Healthy weight for your height: '+(18.5*h*h).toFixed(1)+' to '+(24.9*h*h).toFixed(1)+' kg';}
+o.innerHTML='<div class="big">BMI '+bmi.toFixed(1)+': '+cat+'</div>Healthy weight for your height: '+(18.5*h*h).toFixed(1)+' to '+(24.9*h*h).toFixed(1)+' kg';}
 document.getElementById('h').oninput=upd;document.getElementById('w').oninput=upd;upd();""",
 [("What is a healthy BMI?","Between 18.5 and 24.9 for most adults. BMI is a guide, not a diagnosis.")])
 T("unit-converter","Unit Converter","Calculators","calc","Convert length, weight, temperature and data units.",
@@ -271,21 +282,239 @@ document.getElementById('s').innerHTML=[['Characters',v.length],['Without spaces
 document.getElementById('out').innerHTML='X / Twitter post (280): '+(280-v.length)+' left<br>Meta description (160): '+(160-v.length)+' left<br>SMS (160): '+(160-v.length)+' left';}
 t.oninput=upd;upd();""",
 [("Why count characters?","Posts, ads, SMS and meta descriptions all have character limits.")])
+# ---- v2 additions ----
+T("pdf-rotate","PDF Rotate","PDF Tools","pdf","Rotate PDF pages 90, 180 or 270 degrees and download.",
+"Rotate PDF pages online for free: turn all pages or only selected pages by 90, 180 or 270 degrees and download the fixed PDF. Processing happens in your browser.",
+["Rotate all or selected pages","90, 180 and 270 degrees","Private, no upload"],
+'<div class="drop" id="drop"><b>Drop a PDF here or click to choose</b><small>One PDF file</small></div><input type="file" id="files" accept="application/pdf" hidden><div class="result" id="info"></div><div class="cols"><div><label class="f">Rotate by</label><select id="deg"><option value="90">90 degrees clockwise</option><option value="180">180 degrees</option><option value="270">270 degrees clockwise</option></select></div><div><label class="f">Pages (blank = all, e.g. 1,3-5)</label><input type="text" id="pages" placeholder="All pages"></div></div><div class="row"><button class="btn" id="go">Rotate &amp; Download</button></div>',
+"""var file=null,total=0;var drop=document.getElementById('drop'),inp=document.getElementById('files');
+drop.onclick=function(){inp.click()};drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+async function pick(f){file=f;if(!file)return;var d=await PDFLib.PDFDocument.load(await file.arrayBuffer());total=d.getPageCount();document.getElementById('info').innerHTML='<b>'+file.name+'</b>: '+total+' pages, '+fmtBytes(file.size);}
+inp.onchange=function(){pick(inp.files[0])};drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');pick(e.dataTransfer.files[0]);};
+function parsePages(s,max){if(!s.trim())return Array.from({length:max},function(_,i){return i});var out=[];s.split(',').forEach(function(part){part=part.trim();var m=part.match(/^(\\d+)-(\\d+)$/);if(m){for(var i=+m[1];i<=+m[2];i++)if(i>=1&&i<=max)out.push(i-1);}else if(/^\\d+$/.test(part)){var n=+part;if(n>=1&&n<=max)out.push(n-1);}});return out;}
+document.getElementById('go').onclick=async function(){if(!file){toast('Choose a PDF first');return;}try{var doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());var deg=+document.getElementById('deg').value;var idx=parsePages(document.getElementById('pages').value,total);if(!idx.length){toast('Enter valid pages');return;}
+idx.forEach(function(i){var p=doc.getPage(i);p.setRotation(PDFLib.degrees(((p.getRotation().angle+deg)%360+360)%360));});
+downloadBlob(new Blob([await doc.save()],{type:'application/pdf'}),'rotated.pdf');}catch(e){toast('Could not rotate: '+e.message)}};""",
+[("Can I rotate only some pages?","Yes, enter page numbers like 1,3-5. Leave blank to rotate every page."),("Is my PDF uploaded?","No, rotation happens in your browser.")])
+T("image-to-pdf","Image to PDF","PDF Tools","image","Turn JPG and PNG images into one PDF document.",
+"Convert images to PDF online for free: add JPG or PNG images, arrange the order, choose page size, and download one PDF. Images never leave your device.",
+["Multiple images, one PDF","A4 or fit-to-image pages","Private, no upload"],
+'<div class="drop" id="drop"><b>Drop images here or click to choose</b><small>JPG or PNG, multiple allowed</small></div><input type="file" id="files" accept="image/jpeg,image/png" multiple hidden><div class="result" id="list"></div><label class="f">Page size</label><select id="size"><option value="fit">Fit to image</option><option value="a4">A4 page</option></select><div class="row"><button class="btn" id="go">Create PDF</button></div>',
+"""var chosen=[];var drop=document.getElementById('drop'),inp=document.getElementById('files');
+drop.onclick=function(){inp.click()};drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+function add(fs){chosen=chosen.concat([].slice.call(fs).filter(function(f){return /image\\/(jpeg|png)/.test(f.type)}));show();}
+inp.onchange=function(){add(inp.files)};drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files);};
+function show(){document.getElementById('list').innerHTML=chosen.length?chosen.map(function(f,i){return '<div class="filechip"><img src="'+URL.createObjectURL(f)+'" alt=""><span><b>'+f.name+'</b><small>'+fmtBytes(f.size)+'</small></span><button class="chipbtn" data-i="'+i+'">Remove</button></div>'}).join(''):'';
+document.querySelectorAll('.chipbtn').forEach(function(b){b.onclick=function(){chosen.splice(+b.dataset.i,1);show();}});}
+document.getElementById('go').onclick=async function(){if(!chosen.length){toast('Choose at least one image');return;}try{var doc=await PDFLib.PDFDocument.create();
+for(var f of chosen){var bytes=await f.arrayBuffer();var img=f.type==='image/png'?await doc.embedPng(bytes):await doc.embedJpg(bytes);
+if(document.getElementById('size').value==='a4'){var page=doc.addPage([595,842]);var s=Math.min(555/img.width,802/img.height);page.drawImage(img,{x:(595-img.width*s)/2,y:(842-img.height*s)/2,width:img.width*s,height:img.height*s});}
+else{var p2=doc.addPage([img.width,img.height]);p2.drawImage(img,{x:0,y:0,width:img.width,height:img.height});}}
+downloadBlob(new Blob([await doc.save()],{type:'application/pdf'}),'images.pdf');}catch(e){toast('Could not create PDF: '+e.message)}};""",
+[("Which image formats work?","JPG and PNG. Convert other formats first with our image converter.")])
+T("favicon-generator","Favicon Generator","Image Tools","image","Make website favicons in all common sizes from one image.",
+"Generate favicons online for free: upload a square image or logo and download ready sizes for browsers, Apple touch icons and Android, plus the HTML code to add them.",
+["16, 32, 180 and 512 px sizes","Copy-ready HTML code","Private, no upload"],
+'<div class="drop" id="drop"><b>Drop a square image here or click to choose</b><small>PNG or JPG, square works best</small></div><input type="file" id="files" accept="image/*" hidden><div class="result" id="out"></div><label class="f">HTML to paste in your page head</label><textarea id="code" readonly></textarea><div class="row"><button class="btn ghost" id="copy">Copy HTML Code</button></div>',
+"""var drop=document.getElementById('drop'),inp=document.getElementById('files');drop.onclick=function(){inp.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+function make(f){if(!f)return;var img=new Image();img.onload=function(){var sizes=[16,32,48,180,192,512];var out=document.getElementById('out');out.innerHTML='<div class="thumbgrid"></div>';var grid=out.firstChild;
+sizes.forEach(function(s){var c=document.createElement('canvas');c.width=s;c.height=s;var x=c.getContext('2d');var side=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,s,s);
+var url=c.toDataURL('image/png');var d=document.createElement('div');d.className='thumb';d.innerHTML='<img src="'+url+'" width="'+Math.min(s,72)+'" height="'+Math.min(s,72)+'" alt=""><b>'+s+'x'+s+'</b><a class="btn ghost" download="favicon-'+s+'.png" href="'+url+'">Download</a>';grid.appendChild(d);});
+document.getElementById('code').value='<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\\n<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">\\n<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">';};
+img.src=URL.createObjectURL(f);}
+inp.onchange=function(){make(inp.files[0])};drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');make(e.dataTransfer.files[0]);};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('code').value)};""",
+[("Which sizes do I need?","16 and 32 for browser tabs, 180 for Apple devices, 192 and 512 for Android and app icons.")])
+T("hash-generator","Hash Generator","Developer Tools","code","Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes.",
+"Generate SHA hashes online for free: type or paste text and get SHA-1, SHA-256, SHA-384 and SHA-512 digests instantly, computed in your browser.",
+["Four SHA variants at once","Instant, private","One-click copy each"],
+'<label class="f">Text to hash</label><textarea id="t" placeholder="Type or paste text..."></textarea><div class="row"><button class="btn" id="go">Generate Hashes</button><button class="btn ghost" id="sample">Try Sample</button></div><div class="result" id="out"></div>',
+"""async function hash(algo,text){var buf=await crypto.subtle.digest(algo,new TextEncoder().encode(text));return [].slice.call(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');}
+document.getElementById('go').onclick=async function(){var v=document.getElementById('t').value;var algos=['SHA-1','SHA-256','SHA-384','SHA-512'];var html='';
+for(var a of algos){var h=await hash(a,v);html+='<div class="hashrow"><b>'+a+'</b><code>'+h+'</code><button class="btn ghost" onclick="copyText(\\''+h+'\\')">Copy</button></div>';}
+document.getElementById('out').innerHTML=html;};
+document.getElementById('sample').onclick=function(){document.getElementById('t').value='ToolNest';document.getElementById('go').click();};""",
+[("Can a hash be reversed?","No. Hashes are one-way; the same input always gives the same hash, but you cannot get the input back.")])
+T("uuid-generator","UUID Generator","Developer Tools","code","Generate random UUID v4 identifiers in bulk.",
+"Generate UUID version 4 identifiers online for free, one or hundreds at a time, using your browser secure random generator. Copy or download the list.",
+["Bulk generation up to 500","Secure random","Copy or download"],
+'<div class="cols"><div><label class="f">How many</label><input type="number" id="n" value="5" min="1" max="500"></div><div><label class="f">Format</label><select id="fmt"><option value="lower">Lowercase</option><option value="upper">Uppercase</option><option value="nodash">Without dashes</option></select></div></div><div class="row"><button class="btn" id="go">Generate UUIDs</button><button class="btn ghost" id="copy">Copy All</button><button class="btn ghost" id="dl">Download .txt</button></div><label class="f">Result</label><textarea id="o" readonly style="font-family:monospace"></textarea>',
+"""function uuid(){var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;var h=[].slice.call(b).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);}
+document.getElementById('go').onclick=function(){var n=Math.max(1,Math.min(500,+document.getElementById('n').value||1));var fmt=document.getElementById('fmt').value;var out=[];
+for(var i=0;i<n;i++){var u=uuid();if(fmt==='upper')u=u.toUpperCase();if(fmt==='nodash')u=u.replace(/-/g,'');out.push(u);}
+document.getElementById('o').value=out.join('\\n');};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('dl').onclick=function(){downloadBlob(new Blob([document.getElementById('o').value],{type:'text/plain'}),'uuids.txt')};
+document.getElementById('go').click();""",
+[("Are these UUIDs unique?","Version 4 UUIDs are random; collisions are practically impossible.")])
+T("timestamp-converter","Timestamp Converter","Developer Tools","code","Convert Unix timestamps to dates and dates to timestamps.",
+"Convert Unix timestamps online for free: turn seconds or milliseconds into a readable date in your timezone and UTC, or pick a date to get its timestamp. Current time included.",
+["Seconds and milliseconds","Local time and UTC","Live current timestamp"],
+'<div class="result" id="now"></div><label class="f">Unix timestamp</label><input type="number" id="ts" placeholder="e.g. 1766000000"><div class="row"><button class="btn" id="go">Convert to Date</button><button class="btn ghost" id="useNow">Use Current Time</button></div><div class="result" id="out"></div><label class="f">Or pick a date and time</label><input type="datetime-local" id="dt"><div class="row"><button class="btn" id="go2">Convert to Timestamp</button></div><div class="result" id="out2"></div>',
+"""function tick(){var s=Math.floor(Date.now()/1000);document.getElementById('now').innerHTML='Current Unix time: <b>'+s+'</b> seconds';}
+tick();setInterval(tick,1000);
+document.getElementById('useNow').onclick=function(){document.getElementById('ts').value=Math.floor(Date.now()/1000);document.getElementById('go').click();};
+document.getElementById('go').onclick=function(){var v=+document.getElementById('ts').value;if(!v&&v!==0){toast('Enter a timestamp');return;}
+var ms=Math.abs(v)>1e12?v:v*1000;var d=new Date(ms);
+document.getElementById('out').innerHTML='<div class="big">'+d.toLocaleString()+'</div>UTC: '+d.toUTCString()+'<br>ISO: '+d.toISOString()+'<br>Milliseconds: '+ms;};
+document.getElementById('go2').onclick=function(){var v=document.getElementById('dt').value;if(!v){toast('Pick a date first');return;}var d=new Date(v);
+document.getElementById('out2').innerHTML='<div class="big">'+Math.floor(d.getTime()/1000)+'</div>Seconds since 1 Jan 1970 UTC. Milliseconds: '+d.getTime();};""",
+[("Seconds or milliseconds?","Both work. Values longer than 12 digits are treated as milliseconds.")])
+T("json-to-csv","JSON to CSV Converter","Developer Tools","code","Convert JSON arrays to CSV and CSV back to JSON.",
+"Convert JSON to CSV online for free: paste a JSON array of objects and download a spreadsheet-ready CSV, or convert CSV rows back to JSON.",
+["JSON to CSV and back","Download spreadsheet file","Handles nested keys as text"],
+'<label class="f">Input (JSON array or CSV)</label><textarea id="t" placeholder="[{&quot;name&quot;:&quot;Ali&quot;,&quot;age&quot;:25},{&quot;name&quot;:&quot;Sara&quot;,&quot;age&quot;:30}]"></textarea><div class="row"><button class="btn" id="j2c">JSON to CSV</button><button class="btn ghost" id="c2j">CSV to JSON</button><button class="btn ghost" id="sample">Try Sample</button><button class="btn ghost" id="copy">Copy Result</button><button class="btn ghost" id="dl">Download</button></div><label class="f">Result</label><textarea id="o" readonly></textarea><div class="result" id="out"></div>',
+"""function esc(v){v=v===null||v===undefined?'':String(typeof v==='object'?JSON.stringify(v):v);return /[\",\\n]/.test(v)?'\"'+v.replace(/\"/g,'\"\"')+'\"':v;}
+function jsonToCsv(data){if(!Array.isArray(data))throw new Error('JSON must be an array of objects');var keys=[];data.forEach(function(r){Object.keys(r).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
+return [keys.map(esc).join(',')].concat(data.map(function(r){return keys.map(function(k){return esc(r[k])}).join(',')})).join('\\n');}
+function parseCsv(text){var rows=[],row=[],cur='',q=false;for(var i=0;i<text.length;i++){var c=text[i];
+if(q){if(c==='\"'){if(text[i+1]==='\"'){cur+='\"';i++;}else q=false;}else cur+=c;}
+else if(c==='\"')q=true;else if(c===','){row.push(cur);cur='';}else if(c==='\\n'){row.push(cur);rows.push(row);row=[];cur='';}else if(c!=='\\r')cur+=c;}
+row.push(cur);rows.push(row);return rows.filter(function(r){return r.length>1||r[0].trim()});}
+function csvToJson(text){var rows=parseCsv(text);var head=rows[0];return rows.slice(1).map(function(r){var o={};head.forEach(function(h,i){o[h]=r[i]!==undefined?r[i]:''});return o;});}
+document.getElementById('j2c').onclick=function(){try{var csv=jsonToCsv(JSON.parse(document.getElementById('t').value));document.getElementById('o').value=csv;document.getElementById('out').textContent='Converted. Download saves as data.csv.';}catch(e){toast(e.message)}};
+document.getElementById('c2j').onclick=function(){try{document.getElementById('o').value=JSON.stringify(csvToJson(document.getElementById('t').value),null,2);}catch(e){toast(e.message)}};
+document.getElementById('sample').onclick=function(){document.getElementById('t').value='[{\\"name\\":\\"Ali\\",\\"age\\":25},{\\"name\\":\\"Sara\\",\\"age\\":30}]';document.getElementById('j2c').click();};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('dl').onclick=function(){var v=document.getElementById('o').value;var isJson=v.trim().charAt(0)==='[';downloadBlob(new Blob([v],{type:'text/plain'}),isJson?'data.json':'data.csv');};""",
+[("What JSON shape works?","An array of objects, like a list of records. Keys become CSV columns.")])
+T("regex-tester","Regex Tester","Developer Tools","code","Test regular expressions with live match highlighting.",
+"Test regular expressions online for free: write a pattern, see matches highlighted live with groups, and use flags for global, case-insensitive and multiline matching.",
+["Live highlighting","Capture groups shown","Common pattern presets"],
+'<label class="f">Pattern</label><input type="text" id="pat" placeholder="e.g. \\\\b\\\\w+@\\\\w+\\\\.\\\\w+\\\\b" style="font-family:monospace"><div class="checks"><label><input type="checkbox" id="fg" checked> Global (g)</label><label><input type="checkbox" id="fi"> Ignore case (i)</label><label><input type="checkbox" id="fm"> Multiline (m)</label></div><div class="row" id="presets"></div><label class="f">Test text</label><textarea id="t" placeholder="Paste text to test against..."></textarea><div class="result" id="out"></div>',
+"""var presets={'Email':'[\\\\w.+-]+@[\\\\w-]+\\\\.[\\\\w.]+','URL':'https?://[^\\\\s]+','Phone':'\\\\+?\\\\d[\\\\d\\\\s-]{7,}\\\\d','Number':'-?\\\\d+(\\\\.\\\\d+)?','Hashtag':'#\\\\w+'};
+var box=document.getElementById('presets');Object.keys(presets).forEach(function(k){var b=document.createElement('button');b.className='btn ghost';b.textContent=k;b.onclick=function(){document.getElementById('pat').value=presets[k];run();};box.appendChild(b);});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function run(){var pat=document.getElementById('pat').value,text=document.getElementById('t').value,out=document.getElementById('out');
+if(!pat||!text){out.innerHTML='Enter a pattern and test text.';return;}
+var flags=(document.getElementById('fg').checked?'g':'')+(document.getElementById('fi').checked?'i':'')+(document.getElementById('fm').checked?'m':'');
+try{var re=new RegExp(pat,flags.indexOf('g')<0?flags+'g':flags);var matches=[].slice.call(text.matchAll(re));
+var html='',last=0;matches.forEach(function(m){html+=esc(text.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length;});html+=esc(text.slice(last));
+var groups=matches.slice(0,10).map(function(m,i){return (i+1)+'. <code>'+esc(m[0])+'</code>'+(m.length>1?' groups: '+m.slice(1).map(function(g){return '<code>'+esc(String(g))+'</code>'}).join(', '):'')}).join('<br>');
+out.innerHTML='<b>'+matches.length+' match'+(matches.length===1?'':'es')+'</b><div class="highlight">'+html.replace(/\\n/g,'<br>')+'</div>'+(groups?'<br>'+groups:'');}
+catch(e){out.innerHTML='<b style="color:#dc2626">Invalid pattern:</b> '+esc(e.message);}}
+['pat','t'].forEach(function(id){document.getElementById(id).oninput=run});['fg','fi','fm'].forEach(function(id){document.getElementById(id).onchange=run});
+document.getElementById('pat').value=presets.Email;document.getElementById('t').value='Contact ali@example.com or sara@test.org for details.';run();""",
+[("Which regex flavor?","JavaScript regular expressions, the same as in web browsers and Node.")])
+T("gradient-generator","CSS Gradient Generator","Developer Tools","color","Design linear and radial gradients and copy the CSS.",
+"Create CSS gradients online for free: pick two or three colors, set the angle, preview live and copy production-ready CSS for your website or app.",
+["Two or three color stops","Angle control","Copy-ready CSS"],
+'<div class="cols"><div><label class="f">Color 1</label><input type="color" id="c1" value="#5b4bdb" style="height:56px"></div><div><label class="f">Color 2</label><input type="color" id="c2" value="#ec4899" style="height:56px"></div></div><div class="cols"><div><label class="f">Color 3 (optional)</label><input type="color" id="c3" value="#f59e0b" style="height:56px"></div><div><label class="f">Angle: <span id="av">135</span> degrees</label><input type="range" id="ang" min="0" max="360" value="135"></div></div><div class="checks"><label><input type="checkbox" id="use3"> Use third color</label><label><input type="checkbox" id="radial"> Radial</label></div><div id="prev" style="height:180px;border-radius:16px;margin-top:16px;box-shadow:var(--shadow)"></div><label class="f">CSS</label><textarea id="o" readonly style="min-height:80px;font-family:monospace"></textarea><div class="row"><button class="btn" id="copy">Copy CSS</button><button class="btn ghost" id="rand">Random Gradient</button></div>',
+"""function upd(){var c1=document.getElementById('c1').value,c2=document.getElementById('c2').value,c3=document.getElementById('c3').value;
+var stops=c1+', '+(document.getElementById('use3').checked?c3+', ':'')+c2;
+var g=document.getElementById('radial').checked?'radial-gradient(circle, '+stops+')':'linear-gradient('+document.getElementById('ang').value+'deg, '+stops+')';
+document.getElementById('av').textContent=document.getElementById('ang').value;
+document.getElementById('prev').style.background=g;document.getElementById('o').value='background: '+g+';';}
+['c1','c2','c3','ang'].forEach(function(id){document.getElementById(id).oninput=upd});['use3','radial'].forEach(function(id){document.getElementById(id).onchange=upd});
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('rand').onclick=function(){function rc(){return '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0')}
+document.getElementById('c1').value=rc();document.getElementById('c2').value=rc();document.getElementById('ang').value=Math.floor(Math.random()*360);upd();};
+upd();""",
+[("Where do I paste the CSS?","In any element style, for example a hero section or button background.")])
+T("box-shadow-generator","Box Shadow Generator","Developer Tools","color","Design CSS box shadows with sliders and live preview.",
+"Generate CSS box-shadow online for free: adjust offset, blur, spread, color and opacity with sliders, preview on a card, and copy the CSS.",
+["All shadow controls","Live card preview","Copy-ready CSS"],
+'<div class="cols"><div><label class="f">Horizontal: <span id="xv">0</span>px</label><input type="range" id="x" min="-50" max="50" value="0"><label class="f">Vertical: <span id="yv">18</span>px</label><input type="range" id="y" min="-50" max="50" value="18"><label class="f">Blur: <span id="bv">36</span>px</label><input type="range" id="blur" min="0" max="100" value="36"></div><div><label class="f">Spread: <span id="sv">-12</span>px</label><input type="range" id="spread" min="-50" max="50" value="-12"><label class="f">Opacity: <span id="ov">35</span>%</label><input type="range" id="op" min="0" max="100" value="35"><label class="f">Shadow color</label><input type="color" id="col" value="#3c2da0" style="height:48px"></div></div><div class="checks"><label><input type="checkbox" id="inset"> Inset shadow</label></div><div style="padding:44px 20px;text-align:center"><div id="prev" style="display:inline-block;background:var(--surface);border-radius:18px;padding:34px 54px;font-weight:800">Preview Card</div></div><label class="f">CSS</label><textarea id="o" readonly style="min-height:80px;font-family:monospace"></textarea><div class="row"><button class="btn" id="copy">Copy CSS</button></div>',
+"""function upd(){var x=document.getElementById('x').value,y=document.getElementById('y').value,b=document.getElementById('blur').value,s=document.getElementById('spread').value,op=document.getElementById('op').value;
+document.getElementById('xv').textContent=x;document.getElementById('yv').textContent=y;document.getElementById('bv').textContent=b;document.getElementById('sv').textContent=s;document.getElementById('ov').textContent=op;
+var hex=document.getElementById('col').value;var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),bl=parseInt(hex.slice(5,7),16);
+var css=(document.getElementById('inset').checked?'inset ':'')+x+'px '+y+'px '+b+'px '+s+'px rgba('+r+', '+g+', '+bl+', '+(op/100)+')';
+document.getElementById('prev').style.boxShadow=css;document.getElementById('o').value='box-shadow: '+css+';';}
+['x','y','blur','spread','op','col'].forEach(function(id){document.getElementById(id).oninput=upd});document.getElementById('inset').onchange=upd;
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};upd();""",
+[("What makes a shadow look natural?","A large blur, slight negative spread and low opacity, like the default here.")])
+T("meta-tag-generator","Meta Tag Generator","Developer Tools","code","Create SEO and social meta tags for any web page.",
+"Generate meta tags online for free: title, description, Open Graph and Twitter card tags with character counters, ready to paste into your page head.",
+["SEO, Open Graph and Twitter","Character counters","Copy-ready HTML"],
+'<label class="f">Page title</label><input type="text" id="title" placeholder="My Awesome Page"><label class="f">Description</label><textarea id="desc" style="min-height:90px" placeholder="A short summary of the page, about 160 characters."></textarea><div class="cols"><div><label class="f">Page URL</label><input type="text" id="url" placeholder="https://example.com/page"></div><div><label class="f">Image URL</label><input type="text" id="img" placeholder="https://example.com/cover.jpg"></div></div><div class="cols"><div><label class="f">Site name</label><input type="text" id="site" placeholder="My Site"></div><div><label class="f">Author</label><input type="text" id="author" placeholder="Your name"></div></div><div class="result" id="counts"></div><label class="f">Meta tags</label><textarea id="o" readonly style="font-family:monospace;min-height:220px"></textarea><div class="row"><button class="btn" id="copy">Copy Meta Tags</button></div>',
+"""function esc(s){return s.replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;')}
+function upd(){var t=document.getElementById('title').value,d=document.getElementById('desc').value,u=document.getElementById('url').value,img=document.getElementById('img').value,site=document.getElementById('site').value,au=document.getElementById('author').value;
+document.getElementById('counts').innerHTML='Title: '+t.length+' / 60 characters &nbsp;•&nbsp; Description: '+d.length+' / 160 characters';
+var lines=['<title>'+esc(t)+'</title>','<meta name=\"description\" content=\"'+esc(d)+'\">'];
+if(au)lines.push('<meta name=\"author\" content=\"'+esc(au)+'\">');
+if(u)lines.push('<link rel=\"canonical\" href=\"'+esc(u)+'\">');
+lines.push('<meta property=\"og:type\" content=\"website\">','<meta property=\"og:title\" content=\"'+esc(t)+'\">','<meta property=\"og:description\" content=\"'+esc(d)+'\">');
+if(u)lines.push('<meta property=\"og:url\" content=\"'+esc(u)+'\">');
+if(site)lines.push('<meta property=\"og:site_name\" content=\"'+esc(site)+'\">');
+if(img)lines.push('<meta property=\"og:image\" content=\"'+esc(img)+'\">');
+lines.push('<meta name=\"twitter:card\" content=\"summary_large_image\">','<meta name=\"twitter:title\" content=\"'+esc(t)+'\">','<meta name=\"twitter:description\" content=\"'+esc(d)+'\">');
+if(img)lines.push('<meta name=\"twitter:image\" content=\"'+esc(img)+'\">');
+document.getElementById('o').value=lines.join('\\n');}
+['title','desc','url','img','site','author'].forEach(function(id){document.getElementById(id).oninput=upd});upd();
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};""",
+[("Why do meta tags matter?","They control how your page appears in Google results and when shared on social media.")])
+T("slug-generator","URL Slug Generator","Text Tools","text","Turn titles into clean, SEO-friendly URL slugs.",
+"Generate URL slugs online for free: turn any title into a lowercase, hyphenated, SEO-friendly slug, one per line for bulk lists.",
+["Bulk, one title per line","Removes accents and symbols","SEO-friendly output"],
+'<label class="f">Titles (one per line)</label><textarea id="t" placeholder="How to Bake Bread at Home!&#10;10 Tips for Better Sleep"></textarea><div class="row"><button class="btn" id="go">Generate Slugs</button><button class="btn ghost" id="copy">Copy Slugs</button></div><label class="f">Slugs</label><textarea id="o" readonly style="font-family:monospace"></textarea>',
+"""function slugify(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/-{2,}/g,'-');}
+document.getElementById('go').onclick=function(){document.getElementById('o').value=document.getElementById('t').value.split('\\n').map(function(l){return l.trim()?slugify(l):''}).join('\\n');};
+document.getElementById('t').oninput=function(){document.getElementById('go').click()};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};""",
+[("What makes a good slug?","Short, lowercase words separated by hyphens, with the main keyword included.")])
+T("word-frequency","Word Frequency Counter","Text Tools","text","Find the most repeated words in any text.",
+"Count word frequency online for free: paste text and see the most common words ranked with counts and percentages. Useful for SEO and writing analysis.",
+["Ranked top words","Percentages shown","Stop-word filter option"],
+'<label class="f">Your text</label><textarea id="t" placeholder="Paste an article or essay..."></textarea><div class="checks"><label><input type="checkbox" id="stop" checked> Ignore common words (the, and, of...)</label></div><div class="row"><button class="btn" id="go">Count Words</button><button class="btn ghost" id="sample">Try Sample</button></div><div class="result" id="out"></div>',
+"""var STOP='the and of to in is you that it he was for on are as with his they i at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part a an'.split(' ');
+document.getElementById('go').onclick=function(){var words=document.getElementById('t').value.toLowerCase().match(/[a-z0-9']+/g)||[];
+var useStop=document.getElementById('stop').checked;var counts={},total=0;
+words.forEach(function(w){if(useStop&&STOP.indexOf(w)>-1)return;counts[w]=(counts[w]||0)+1;total++;});
+var rows=Object.keys(counts).map(function(w){return [w,counts[w]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,30);
+if(!rows.length){document.getElementById('out').textContent='Paste some text first.';return;}
+document.getElementById('out').innerHTML='<b>'+total+' words counted, '+Object.keys(counts).length+' unique</b><div class="freq">'+rows.map(function(r){var pct=(r[1]/total*100).toFixed(1);return '<div class="freqrow"><span>'+r[0]+'</span><div class="bar"><i style="width:'+Math.max(3,r[1]/rows[0][1]*100)+'%"></i></div><b>'+r[1]+' ('+pct+'%)</b></div>'}).join('')+'</div>';};
+document.getElementById('sample').onclick=function(){document.getElementById('t').value='Free tools save time. Good tools are fast tools, and free online tools help everyone work faster every day.';document.getElementById('go').click();};""",
+[("Why check word frequency?","To spot overused words and check keyword density for SEO.")])
+T("find-and-replace","Find and Replace","Text Tools","text","Replace words or patterns in bulk, with regex support.",
+"Find and replace text online for free: swap words everywhere at once, with match-case and regular expression options and a replacement count.",
+["Bulk replacement","Regex support","Match count shown"],
+'<label class="f">Your text</label><textarea id="t" placeholder="Paste text..."></textarea><div class="cols"><div><label class="f">Find</label><input type="text" id="find"></div><div><label class="f">Replace with</label><input type="text" id="rep"></div></div><div class="checks"><label><input type="checkbox" id="case"> Match case</label><label><input type="checkbox" id="regex"> Regular expression</label></div><div class="row"><button class="btn" id="go">Replace All</button><button class="btn ghost" id="copy">Copy Result</button></div><label class="f">Result</label><textarea id="o" readonly></textarea><div class="result" id="out"></div>',
+"""document.getElementById('go').onclick=function(){var text=document.getElementById('t').value,find=document.getElementById('find').value,rep=document.getElementById('rep').value;
+if(!find){toast('Enter text to find');return;}
+try{var pattern=document.getElementById('regex').checked?find:find.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');
+var re=new RegExp(pattern,'g'+(document.getElementById('case').checked?'':'i'));
+var count=(text.match(re)||[]).length;document.getElementById('o').value=text.replace(re,rep);
+document.getElementById('out').innerHTML='<b>'+count+' replacement'+(count===1?'':'s')+' made</b>';}
+catch(e){toast('Invalid pattern: '+e.message)}};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};""",
+[("Can I use regex groups?","Yes, enable Regular expression and use $1, $2 in the replacement.")])
+T("sort-lines","Sort Lines &amp; Clean Text","Text Tools","text","Sort, reverse, shuffle lines and remove extra spaces.",
+"Sort lines online for free: alphabetical, reverse, by length or shuffled, plus remove extra spaces and blank lines to clean any list or text.",
+["Sort A-Z, Z-A, length, shuffle","Remove blank lines","Trim extra spaces"],
+'<label class="f">Your lines</label><textarea id="t" placeholder="banana&#10;Apple&#10;cherry"></textarea><div class="row" id="btns"></div><label class="f">Result</label><textarea id="o" readonly></textarea><div class="row"><button class="btn ghost" id="copy">Copy Result</button><button class="btn ghost" id="use">Use Result as Input</button></div>',
+"""function lines(){return document.getElementById('t').value.split('\\n');}
+function set(a){document.getElementById('o').value=a.join('\\n');}
+var ops={'Sort A-Z':function(){set(lines().filter(function(l){return l.trim()}).sort(function(a,b){return a.trim().localeCompare(b.trim(),undefined,{numeric:true})}))},
+'Sort Z-A':function(){set(lines().filter(function(l){return l.trim()}).sort(function(a,b){return b.trim().localeCompare(a.trim(),undefined,{numeric:true})}))},
+'Sort by Length':function(){set(lines().filter(function(l){return l.trim()}).sort(function(a,b){return a.length-b.length}))},
+'Reverse Order':function(){set(lines().reverse())},
+'Shuffle':function(){var a=lines();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}set(a);},
+'Remove Blank Lines':function(){set(lines().filter(function(l){return l.trim()}))},
+'Trim Extra Spaces':function(){set(lines().map(function(l){return l.replace(/\\s+/g,' ').trim()}))}};
+var box=document.getElementById('btns');Object.keys(ops).forEach(function(k){var b=document.createElement('button');b.className='btn ghost';b.textContent=k;b.onclick=ops[k];box.appendChild(b);});
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('use').onclick=function(){document.getElementById('t').value=document.getElementById('o').value;toast('Result moved to input');};""",
+[("Does sorting handle numbers?","Yes, natural sorting puts item2 before item10.")])
+
 CDN={"pdf-merge":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
 "pdf-split":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
 "pdf-to-images":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>',
 "qr-code-generator":'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>',
-"markdown-to-html":'<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>'}
-def head(title,desc,path):
+"markdown-to-html":'<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>',
+"pdf-rotate":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
+"image-to-pdf":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>'}
+def head(title,desc,path,tool=""):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{DOMAIN}{path}">
 <link rel="icon" href="data:image/svg+xml,{html.escape(LOGO,quote=True)}">
-<link rel="stylesheet" href="assets/style.css"></head><body>'''
+<link rel="stylesheet" href="assets/style.css"></head><body data-tool="{tool}">'''
 def header():
     return f'''<header class="site"><div class="wrap nav"><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em></span></a>
-<nav><a href="index.html">All Tools</a><a href="index.html#pdf-tools">PDF</a><a href="index.html#image-tools">Images</a><a href="index.html#text-tools">Text</a>
+<nav><a href="index.html">All Tools</a><a href="index.html#generators">Generators</a><a href="index.html#developer-tools">Developer</a><a href="index.html#pdf-tools">PDF</a><a href="index.html#image-tools">Images</a><a href="index.html#text-tools">Text</a>
 <button class="iconbtn" id="themeBtn">🌙 Dark</button></nav></div></header>'''
 def footer():
     cats=sorted(set(t[2] for t in TOOLS))
@@ -297,7 +526,7 @@ def footer():
 <div><h4>Popular Tools</h4><ul>{links}</ul></div>
 <div><h4>Categories</h4><ul>{catlinks}</ul></div></div>
 <div class="copy">© 2026 ToolNest. All tools are free to use.</div></div></footer>
-<script src="assets/app.js"></script></body></html>'''
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>'''
 def tool_page(t):
     slug,title,cat,icon,desc,summary,takes,ui,js,faqs=t
     faq_schema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
@@ -306,10 +535,12 @@ def tool_page(t):
     rel="".join(card(x) for x in related)
     takes_html="".join(f"<li>{x}</li>" for x in takes)
     faq_html="".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faqs)
-    return head(f"{title} Online Free | ToolNest",desc,f"/{slug}.html")+header()+f'''
+    return head(f"{title} Online Free | ToolNest",desc,f"/{slug}.html",slug)+header()+f'''
 <main class="tool"><div class="wrap">
 <div class="crumb"><a href="index.html">Home</a> › {cat} › {title}</div>
-<h1 class="page">{title}</h1>
+<div class="tool-banner" style="background:{GRAD[cat]}"><div class="tb-icon">{ICONS[icon]}</div>
+<div><h1>{title}</h1><p>{desc} Free, no sign-up, and your files never leave your device.</p></div>
+<div class="tb-actions"><button class="favbtn" data-slug="{slug}">☆ Favorite</button><button class="sharebtn">Share Tool</button></div></div>
 <div class="summary"><b>Summary:</b> {summary}</div>
 <div class="takeaways"><h2>Key Takeaways</h2><ul>{takes_html}</ul></div>
 <div class="panel">{ui}</div>
@@ -322,7 +553,8 @@ def tool_page(t):
 {CDN.get(slug,"")}<script>{js}</script>'''+footer()
 def card(t):
     slug,title,cat,icon,desc=t[0],t[1],t[2],t[3],t[4]
-    return f'''<article class="card" data-cat="{cat}" data-name="{title.lower()} {desc.lower()}">
+    return f'''<article class="card" data-cat="{cat}" data-slug="{slug}" data-name="{title.lower()} {desc.lower()}">
+<button class="favbtn" data-slug="{slug}" aria-label="Save {title} to favorites">☆</button>
 <div class="media" style="background:{GRAD[cat]}"><span class="badge">{cat}</span>{ICONS[icon]}</div>
 <div class="body"><h3>{title}</h3><p>{desc}</p><a class="btn" href="{slug}.html">Open Tool</a></div></article>'''
 HERO_ART='''<svg class="hero-art" viewBox="0 0 520 380" role="img" aria-label="Toolbox illustration">
@@ -346,15 +578,26 @@ def hub():
     return head("ToolNest: Free Online Tools, PDF, Image, Text and More",
       "Free online tools: merge and split PDF, compress and resize images, QR code generator, word counter, password generator and more. No sign-up, files never uploaded.","/")+header()+f'''
 <section class="hero"><div class="wrap hero-grid"><div>
-<h1>Free online tools for everyday tasks</h1>
+<h1>Free online tools for <span class="grad">everyday tasks</span></h1>
 <p>Merge PDFs, compress images, generate QR codes, count words and more. Everything runs in your browser, so your files are never uploaded.</p>
-<div class="searchbar"><input id="search" type="text" placeholder="Search {len(TOOLS)} tools, e.g. pdf merge"><button class="btn" id="searchBtn">Search</button></div>
+<div class="searchbar"><input id="search" type="text" placeholder="Search {len(TOOLS)} tools, e.g. pdf merge" aria-label="Search tools"><kbd>/</kbd><button class="btn" id="searchBtn">Search</button></div>
+<div class="popular"><span>Popular:</span><button data-q="pdf">PDF</button><button data-q="image">Image</button><button data-q="qr">QR Code</button><button data-q="password">Password</button><button data-q="json">JSON</button><button data-q="calculator">Calculator</button></div>
 <div class="pills"><span class="pill">{len(TOOLS)} free tools</span><span class="pill">No sign-up</span><span class="pill">Files never uploaded</span><span class="pill">Works on mobile</span></div>
 </div>{HERO_ART}</div></section>
-<main><div class="wrap">{anchors}
+<main><div class="wrap">
+<div class="stats-strip"><div class="stat"><b>{len(TOOLS)}</b><span>Free tools</span></div><div class="stat"><b>6</b><span>Categories</span></div><div class="stat"><b>100%</b><span>Private, in-browser</span></div><div class="stat"><b>$0</b><span>No sign-up ever</span></div></div>
+{anchors}
+<section class="home-row" id="featuredSection"><div class="section-head"><h2>Featured Tools</h2><span>Hand-picked essentials</span></div><div class="grid" id="featuredGrid"></div></section>
+<section class="home-row" id="favSection"><div class="section-head"><h2>★ Your Favorites</h2><span>Saved on this device</span></div><div class="grid" id="favGrid"></div></section>
+<section class="home-row" id="recentSection"><div class="section-head"><h2>Recently Used</h2><span>Pick up where you left off</span></div><div class="grid" id="recentGrid"></div></section>
+<div class="section-head"><h2>All Tools</h2><span id="count"></span></div>
 <div class="cats">{catbtns}</div>
 <div class="grid" id="grid">{cards}</div>
-<div class="result" id="none" style="display:none">No tools match your search. Try another word.</div>
+<div class="result empty" id="none" style="display:none"><b>No tools found</b>Try another word, or browse a category above.</div>
+<h2>How ToolNest works</h2>
+<div class="steps"><div class="step"><div class="num">1</div><h3>Pick a tool</h3><p>Search or browse {len(TOOLS)} tools across PDF, image, text, developer, calculator and generator categories. Star your favorites for one-tap access.</p></div>
+<div class="step"><div class="num">2</div><h3>Add your file or text</h3><p>Drag and drop files or paste text. Everything is processed locally in your browser, so nothing is uploaded to a server.</p></div>
+<div class="step"><div class="num">3</div><h3>Download the result</h3><p>Copy the output or download it with a proper file name, ready to use. No watermark, no limits, no account.</p></div></div>
 <h2>Why ToolNest?</h2>
 <div class="summary"><b>Summary:</b> ToolNest is a free toolbox of {len(TOOLS)} everyday utilities, from PDF and image tools to calculators and generators, that run entirely in your browser.</div>
 <div class="takeaways"><h2>Key Takeaways</h2><ul><li>Private by design: files are processed on your device, never uploaded</li><li>Free with no sign-up, watermarks or limits</li><li>Fast on phone and computer, with dark mode</li></ul></div>
@@ -363,15 +606,146 @@ def hub():
 var cards=[].slice.call(document.querySelectorAll('.card'));var activeCat='All Tools';
 function apply(){{var q=document.getElementById('search').value.toLowerCase().trim();var shown=0;
 cards.forEach(function(c){{var ok=(activeCat==='All Tools'||c.dataset.cat===activeCat)&&(!q||c.dataset.name.indexOf(q)>-1);c.style.display=ok?'':'none';if(ok)shown++;}});
-document.getElementById('none').style.display=shown?'none':'block';}}
+document.getElementById('none').style.display=shown?'none':'block';
+document.getElementById('count').textContent='Showing '+shown+' of '+cards.length+' tools';}}
 document.getElementById('search').oninput=apply;document.getElementById('searchBtn').onclick=apply;
 document.querySelectorAll('.catbtn').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.catbtn').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');activeCat=b.dataset.cat;apply();}}}});
+document.querySelectorAll('.popular button').forEach(function(b){{b.onclick=function(){{document.getElementById('search').value=b.dataset.q;apply();document.getElementById('grid').scrollIntoView({{behavior:'smooth'}});}}}});
+function cloneInto(slugs,gridId,sectionId){{var grid=document.getElementById(gridId);grid.innerHTML='';var n=0;
+slugs.forEach(function(slug){{var c=document.querySelector('#grid .card[data-slug="'+slug+'"]');if(c){{var cl=c.cloneNode(true);cl.classList.add('in');grid.appendChild(cl);n++;}}}});
+document.getElementById(sectionId).classList.toggle('show',n>0);}}
+window.tnRefreshHome=function(){{var favs=[];try{{favs=JSON.parse(localStorage.getItem('tn-favs')||'[]')}}catch(e){{}}
+var recent=[];try{{recent=JSON.parse(localStorage.getItem('tn-recent')||'[]')}}catch(e){{}}
+cloneInto(favs,'favGrid','favSection');cloneInto(recent,'recentGrid','recentSection');}};
+window.tnRefreshHome();apply();
 </script>'''+footer()
 (ROOT/"index.html").write_text(hub())
 for t in TOOLS:(ROOT/f"{t[0]}.html").write_text(tool_page(t))
 urls=[DOMAIN+"/"]+[f"{DOMAIN}/{t[0]}.html" for t in TOOLS]
 (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{u}</loc></url>\n" for u in urls)+"</urlset>\n")
-(ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+(ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: {DOMAIN}/sitemap.xml\n")
 (ROOT/"render.yaml").write_text("services:\n  - type: web\n    name: toolnest\n    runtime: static\n    buildCommand: \"\"\n    staticPublishPath: .\n")
 (ROOT/"logo.svg").write_text(LOGO)
-print("built",len(TOOLS),"tools")
+
+# ---- Layers config: tools.config.json is the single source of truth ----
+FEATURED={"pdf-merge","image-compressor","qr-code-generator","password-generator","word-counter","online-notepad"}
+cfg_path=ROOT/"tools.config.json"
+try: CFG=json.loads(cfg_path.read_text())
+except Exception: CFG={}
+CFG.setdefault("version",1)
+CFG.setdefault("site",{"name":"ToolNest","proPrice":"$4.99/month","adminPasswordHash":"34130fada05f82baa424398d3def64b9895ab331ec0cea7591314716d8befa40"})
+CFG.setdefault("tiers",{"guest":{"label":"Guest","maxFileMB":50,"dailyUses":None},
+"free":{"label":"Free Account","maxFileMB":100,"dailyUses":None},
+"pro":{"label":"Pro","maxFileMB":500,"dailyUses":None}})
+CFG.setdefault("tools",{})
+for i,t in enumerate(TOOLS):
+    c=CFG["tools"].setdefault(t[0],{})
+    c.setdefault("tier","free"); c.setdefault("enabled",True)
+    c.setdefault("featured",t[0] in FEATURED); c.setdefault("order",i+1)
+    c["category"]=t[2]; c["title"]=t[1]
+    c.setdefault("limits",{"maxFileMB":None,"dailyUses":None})
+cfg_path.write_text(json.dumps(CFG,indent=2))
+(ROOT/"assets/config.js").write_text("window.TN_CONFIG="+json.dumps(CFG)+";\n")
+
+def admin_page():
+    return head("ToolNest Admin Panel","Control ToolNest tools, tiers and limits.","/admin.html")+header()+"""
+<main class="admin-wrap">
+<div id="loginBox" class="login-box"><div style="font-size:44px">🛠</div><h1>Admin Panel</h1>
+<p class="muted">Enter the admin password to control tools, tiers and limits.<br>
+Client-side gate only until a backend is connected. Default password: <b>toolnest-admin</b> (change it below after login).</p>
+<label class="f" style="text-align:left">Password</label><input type="password" id="pw" autocomplete="current-password">
+<div class="row" style="justify-content:center"><button class="btn" id="loginBtn">Login</button></div>
+<p class="muted" id="loginErr"></p></div>
+<div id="dash" style="display:none">
+<div class="section-head"><h2>🛠 ToolNest Admin</h2><span>Changes apply across the site immediately on this device. Export the config and commit it as tools.config.json to make changes permanent for everyone.</span></div>
+<div class="stats-strip" style="margin:18px 0" id="stats"></div>
+<div class="admin-bar">
+<input type="text" id="q" placeholder="Search tools..." style="max-width:240px">
+<select id="tierFilter" style="max-width:170px"><option value="">All tiers</option><option value="free">Free</option><option value="pro">Pro</option><option value="locked">Locked</option></select>
+<label class="muted">Preview as
+<select id="previewTier" style="width:auto"><option value="guest">Guest</option><option value="free">Free Account</option><option value="pro">Pro</option></select></label>
+<span class="spacer"></span>
+<button class="btn ghost" id="exportBtn">Export Config</button>
+<button class="btn ghost" id="importBtn">Import Config</button>
+<input type="file" id="importFile" accept="application/json" hidden>
+<button class="btn ghost" id="resetCfg">Reset Overrides</button>
+<button class="btn ghost" id="resetUsage">Reset Usage</button>
+<button class="btn ghost" id="logoutBtn">Logout</button></div>
+<div class="table-scroll"><table class="admin-table"><thead><tr>
+<th>Tool</th><th>Category</th><th>Tier</th><th>Enabled</th><th>Featured</th><th>Order</th><th>Max file MB</th><th>Daily uses</th><th>Used today</th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<div class="panel" style="margin-top:24px"><h2 style="margin-top:0">Change Admin Password</h2>
+<p class="muted">Stored as a SHA-256 hash in the config override on this device. Export the config to make it permanent.</p>
+<div class="cols"><div><label class="f">New password</label><input type="password" id="newPw"></div>
+<div><label class="f">Confirm</label><input type="password" id="newPw2"></div></div>
+<div class="row"><button class="btn" id="pwBtn">Change Password</button></div></div>
+<p class="muted">Security note: this panel and tier locking run in the browser because ToolNest is a static site. They control the experience, not access to code. Real paid locking needs the backend described in README.md.</p>
+</div></main>
+<script>
+function cfg(){return window.TN_LAYERS.config;}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+return [].slice.call(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+function save(){localStorage.setItem('tn-config-override',JSON.stringify(cfg()));renderStats();}
+function showDash(){document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';render();}
+document.getElementById('loginBtn').onclick=async function(){
+var h=await sha(document.getElementById('pw').value);
+if(h===cfg().site.adminPasswordHash){sessionStorage.setItem('tn-admin','1');showDash();}
+else document.getElementById('loginErr').textContent='Wrong password.';};
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginBtn').click();});
+document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeItem('tn-admin');location.reload();};
+function renderStats(){var tools=cfg().tools;var slugs=Object.keys(tools);
+var by=function(f){return slugs.filter(function(s){return f(tools[s])}).length;};
+var u=window.TN_LAYERS.usage();var usedToday=Object.values(u.counts).reduce(function(a,b){return a+b},0);
+document.getElementById('stats').innerHTML=
+[['Total tools',slugs.length],['Free',by(function(c){return c.tier==='free'})],
+['Pro',by(function(c){return c.tier==='pro'})],['Locked',by(function(c){return c.tier==='locked'})],
+['Disabled',by(function(c){return c.enabled===false})],['Featured',by(function(c){return c.featured})],
+['Uses today (this device)',usedToday]]
+.map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');}
+function render(){renderStats();
+document.getElementById('previewTier').value=localStorage.getItem('tn-user-tier')||'guest';
+var q=document.getElementById('q').value.toLowerCase();var tf=document.getElementById('tierFilter').value;
+var u=window.TN_LAYERS.usage();var tools=cfg().tools;
+var slugs=Object.keys(tools).sort(function(a,b){return (tools[a].order||999)-(tools[b].order||999);});
+var html='';
+slugs.forEach(function(slug){var c=tools[slug];
+if(q&&(c.title+' '+slug+' '+c.category).toLowerCase().indexOf(q)<0)return;
+if(tf&&c.tier!==tf)return;
+html+='<tr data-slug="'+slug+'"><td><b>'+c.title+'</b><br><small class="muted">'+slug+'</small></td><td>'+c.category+'</td>'+
+'<td><select class="f-tier"><option value="free"'+(c.tier==='free'?' selected':'')+'>Free</option><option value="pro"'+(c.tier==='pro'?' selected':'')+'>Pro</option><option value="locked"'+(c.tier==='locked'?' selected':'')+'>Locked</option></select></td>'+
+'<td><label class="switch"><input type="checkbox" class="f-enabled"'+(c.enabled!==false?' checked':'')+'><i></i></label></td>'+
+'<td><label class="switch"><input type="checkbox" class="f-featured"'+(c.featured?' checked':'')+'><i></i></label></td>'+
+'<td><input type="number" class="f-order" value="'+(c.order||'')+'"></td>'+
+'<td><input type="number" class="f-mb" placeholder="plan" value="'+(c.limits&&c.limits.maxFileMB||'')+'"></td>'+
+'<td><input type="number" class="f-daily" placeholder="∞" value="'+(c.limits&&c.limits.dailyUses||'')+'"></td>'+
+'<td>'+(u.counts[slug]||0)+'</td></tr>';});
+document.getElementById('rows').innerHTML=html||'<tr><td colspan="9">No tools match.</td></tr>';
+document.querySelectorAll('#rows tr[data-slug]').forEach(function(tr){var slug=tr.dataset.slug;var c=cfg().tools[slug];
+tr.querySelector('.f-tier').onchange=function(){c.tier=this.value;save();toast(c.title+' is now '+this.value);};
+tr.querySelector('.f-enabled').onchange=function(){c.enabled=this.checked;save();};
+tr.querySelector('.f-featured').onchange=function(){c.featured=this.checked;save();};
+tr.querySelector('.f-order').onchange=function(){c.order=+this.value||999;save();};
+tr.querySelector('.f-mb').onchange=function(){c.limits=c.limits||{};c.limits.maxFileMB=this.value?+this.value:null;save();};
+tr.querySelector('.f-daily').onchange=function(){c.limits=c.limits||{};c.limits.dailyUses=this.value?+this.value:null;save();};});}
+document.getElementById('q').oninput=render;
+document.getElementById('tierFilter').onchange=render;
+document.getElementById('previewTier').onchange=function(){localStorage.setItem('tn-user-tier',this.value);toast('Previewing as '+this.value);};
+document.getElementById('exportBtn').onclick=function(){
+downloadBlob(new Blob([JSON.stringify(cfg(),null,2)],{type:'application/json'}),'tools.config.json');
+toast('Commit this as tools.config.json and rebuild to deploy');};
+document.getElementById('importBtn').onclick=function(){document.getElementById('importFile').click();};
+document.getElementById('importFile').onchange=function(){var f=this.files[0];if(!f)return;
+f.text().then(function(t){try{var parsed=JSON.parse(t);if(!parsed.tools)throw new Error('No tools key');
+localStorage.setItem('tn-config-override',JSON.stringify(parsed));location.reload();}
+catch(e){toast('Invalid config: '+e.message);}});};
+document.getElementById('resetCfg').onclick=function(){if(confirm('Remove all local config overrides?')){localStorage.removeItem('tn-config-override');location.reload();}};
+document.getElementById('resetUsage').onclick=function(){localStorage.removeItem('tn-usage');render();toast('Usage counters reset');};
+document.getElementById('pwBtn').onclick=async function(){var a=document.getElementById('newPw').value,b=document.getElementById('newPw2').value;
+if(a.length<6){toast('Password must be at least 6 characters');return;}
+if(a!==b){toast('Passwords do not match');return;}
+cfg().site.adminPasswordHash=await sha(a);save();toast('Admin password changed');};
+if(sessionStorage.getItem('tn-admin')==='1')showDash();
+</script>"""+footer()
+(ROOT/"admin.html").write_text(admin_page())
+
+print("built",len(TOOLS),"tools + admin")
