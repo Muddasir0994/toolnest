@@ -1226,7 +1226,7 @@ def footer():
 <div><h4>Categories</h4><ul>{catlinks}</ul></div>
 <div><h4>Generators</h4><ul>{genlinks}</ul></div></div>
 <div class="copy">© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
-<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script><script src="assets/advanced.js"></script></body></html>'''
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script><script src="assets/advanced.js"></script><script src="assets/spec.js"></script></body></html>'''
 def tool_page(t):
     slug,title,cat,icon,desc,summary,takes,ui,js,faqs=t
     faq_schema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
