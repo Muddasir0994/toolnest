@@ -80,3 +80,9 @@ Every tool page loads `assets/advanced.js`: a general power layer (paste, copy/d
 QR Code Generator was rebuilt on qrcode-generator 1.4.4 with UTF-8 support, quiet-zone margin, contrast warnings, error-correction choice, logo overlay (auto H), frame text, PNG up to 2048 px and vector SVG.
 Deploy with `python3 deploy_single.py` (one commit, one Pages build). The old per-file deploy_push.py triggers dozens of Pages builds that fail/queue.
 Spec layer: `assets/spec.js` adds the feature-specification extras panel per tool.
+
+
+## New tools (2026-12-18)
+- AI Background Remover: @imgly/background-removal ISNet in browser, model downloads once (Fast ~40MB / Quality ~80MB) then cached, photo never uploaded.
+- Image Enhancement: canvas adjustments, presets, classic 2x, plus real AI ESRGAN 2x via UpscalerJS/TensorFlow.js (about 2.4MB first download, tiled, cancel, classic fallback).
+- PWA manifest + versioned service worker (network-first), 404/about/privacy/contact pages, canonicals point to GitHub Pages URL.

@@ -670,6 +670,30 @@
         "maxFileMB": null,
         "dailyUses": null
       }
+    },
+    "background-remover": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 55,
+      "category": "Image Tools",
+      "title": "AI Background Remover",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-enhancement": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 56,
+      "category": "Image Tools",
+      "title": "Image Enhancement",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
     }
   }
 }

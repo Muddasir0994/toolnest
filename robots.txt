@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Sitemap: https://toolnest.onrender.com/sitemap.xml
+Disallow: /toolnest/admin.html
+Sitemap: https://muddasir0994.github.io/toolnest/sitemap.xml

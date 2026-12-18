@@ -23,7 +23,7 @@ files = sorted(p.name for p in ROOT.glob("*.html")) + [
     "assets/style.css", "assets/app.js", "assets/config.js", "assets/layers.js",
     "assets/advanced.js", "assets/spec.js", "tools.config.json", "README.md",
     "sitemap.xml", "robots.txt", "render.yaml", "logo.svg", "build.py",
-    "deploy_push.py", "deploy_single.py", ".nojekyll"]
+    "deploy_push.py", "deploy_single.py", ".nojekyll", "manifest.webmanifest", "sw.js"]
 
 s, ref = api("GET", f"/repos/{OWNER}/{REPO}/git/ref/heads/main")
 print("ref", s)
@@ -41,7 +41,7 @@ s, new_tree = api("POST", f"/repos/{OWNER}/{REPO}/git/trees",
 print("tree", s, new_tree.get("sha", "")[:8] if isinstance(new_tree, dict) else new_tree)
 if s not in (200, 201): sys.exit(1)
 s, new_commit = api("POST", f"/repos/{OWNER}/{REPO}/git/commits", {
-    "message": "ToolNest: advanced tools, QR rebuild, spec layer",
+    "message": "ToolNest: audit polish, BG remover, image enhancement + AI upscale, PWA",
     "tree": new_tree["sha"], "parents": [head_sha]})
 print("commit", s, new_commit.get("sha", "")[:8] if isinstance(new_commit, dict) else new_commit)
 if s not in (200, 201): sys.exit(1)
