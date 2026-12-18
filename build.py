@@ -552,13 +552,546 @@ document.getElementById('copy').onclick=function(){copyText(document.getElementB
 document.getElementById('use').onclick=function(){document.getElementById('t').value=document.getElementById('o').value;toast('Result moved to input');};""",
 [("Does sorting handle numbers?","Yes, natural sorting puts item2 before item10.")])
 
+T("text-reverser","Text Reverser","Text Tools","text","Reverse text, words or lines instantly.",
+"Reverse text online for free: flip characters, word order, line order, or reverse each word. Works live as you type, right in your browser.",
+["Four reverse modes","Live result as you type","One-click copy"],
+'<label class="f">Your text</label><textarea id="t" placeholder="Type something to reverse...">Hello World</textarea><div class="row" id="btns"></div><label class="f">Result</label><textarea id="o" readonly></textarea><div class="row"><button class="btn" id="copy">Copy Result</button><button class="btn ghost" id="swap">Use Result as Input</button></div>',
+"""var modes={'Reverse Text':function(s){return Array.from(s).reverse().join('')},
+'Reverse Words':function(s){return s.split(/\\s+/).reverse().join(' ')},
+'Reverse Lines':function(s){return s.split(/\\r?\\n/).reverse().join('\\n')},
+'Reverse Each Word':function(s){return s.replace(/\\S+/g,function(w){return Array.from(w).reverse().join('')})}};
+var cur='Reverse Text';var box=document.getElementById('btns');
+function run(){document.getElementById('o').value=modes[cur](document.getElementById('t').value);}
+Object.keys(modes).forEach(function(k){var b=document.createElement('button');b.className='btn ghost';b.textContent=k;
+b.onclick=function(){cur=k;run();};box.appendChild(b);});
+document.getElementById('t').oninput=run;run();
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('swap').onclick=function(){document.getElementById('t').value=document.getElementById('o').value;run();};""",
+[("Does it handle emojis?","Yes, characters are reversed as whole symbols, so emojis stay intact.")])
+T("fancy-text-generator","Fancy Text Generator","Text Tools","text","Turn plain text into stylish Unicode fonts for bios and posts.",
+"Generate fancy text online for free: bold, italic, script, fraktur, circled, upside-down and more stylish Unicode styles. Copy any style for Instagram, WhatsApp, TikTok or game names.",
+["15+ stylish fonts","Copy each style in one tap","Works in bios and chats"],
+'<label class="f">Your text</label><input type="text" id="t" value="ToolNest" placeholder="Type your name or text"><div id="out"></div>',
+"""function rangeMap(upper,lower,digit,exc){exc=exc||{};return function(s){return Array.from(s).map(function(ch){
+if(exc[ch])return exc[ch];var c=ch.charCodeAt(0);
+if(c>=65&&c<=90&&upper)return String.fromCodePoint(upper+c-65);
+if(c>=97&&c<=122&&lower)return String.fromCodePoint(lower+c-97);
+if(c>=48&&c<=57&&digit!==null&&digit!==undefined)return String.fromCodePoint(digit+c-48);
+return ch;}).join('');};}
+var scriptExc={B:'\\u212C',E:'\\u2130',F:'\\u2131',H:'\\u210B',I:'\\u2110',L:'\\u2112',M:'\\u2133',R:'\\u211B',e:'\\u212F',g:'\\u210A',o:'\\u2134'};
+var frakExc={C:'\\u212D',H:'\\u210C',I:'\\u2111',R:'\\u211C',Z:'\\u2128'};
+var dblExc={C:'\\u2102',H:'\\u210D',N:'\\u2115',P:'\\u2119',Q:'\\u211A',R:'\\u211D',Z:'\\u2124'};
+var flipMap={a:'\\u0250',b:'q',c:'\\u0254',d:'p',e:'\\u01DD',f:'\\u025F',g:'\\u0183',h:'\\u0265',i:'\\u0131',j:'\\u027E',k:'\\u029E',l:'l',m:'\\u026F',n:'u',o:'o',p:'d',q:'b',r:'\\u0279',s:'s',t:'\\u0287',u:'n',v:'\\u028C',w:'\\u028D',x:'x',y:'\\u028E',z:'z',A:'\\u2200',B:'B',C:'\\u0186',D:'D',E:'\\u018E',F:'\\u2132',G:'\\u2141',H:'H',I:'I',J:'\\u017F',K:'K',L:'\\u2142',M:'W',N:'N',O:'O',P:'\\u0500',Q:'Q',R:'R',S:'S',T:'\\u22A5',U:'\\u2229',V:'\\u039B',W:'M',X:'X',Y:'\\u2144',Z:'Z','1':'\\u21C2','2':'\\u1105','3':'\\u0190','4':'\\u3123','5':'\\u03DB','6':'9','7':'L','8':'8','9':'6','0':'0','?':'\\u00BF','!':'\\u00A1','.':'\\u02D9',',':"'",\"'\":',','\"':',,','(' :')',')':'(','[':']',']':'[','{':'}','}':'{'};
+var smallMap={a:'\\u1D00',b:'\\u0299',c:'\\u1D04',d:'\\u1D05',e:'\\u1D07',f:'\\uA730',g:'\\u0262',h:'\\u029C',i:'\\u026A',j:'\\u1D0A',k:'\\u1D0B',l:'\\u029F',m:'\\u1D0D',n:'\\u0274',o:'\\u1D0F',p:'\\u1D18',q:'\\u01EB',r:'\\u0280',s:'\\uA731',t:'\\u1D1B',u:'\\u1D1C',v:'\\u1D20',w:'\\u1D21',x:'x',y:'\\u028F',z:'\\u1D22'};
+var styles=[
+['Bold',rangeMap(0x1D400,0x1D41A,0x1D7CE)],
+['Italic',rangeMap(0x1D434,0x1D44E,null,{h:'\\u210E'})],
+['Bold Italic',rangeMap(0x1D468,0x1D482,null)],
+['Script',rangeMap(0x1D49C,0x1D4B6,null,scriptExc)],
+['Bold Script',rangeMap(0x1D4D0,0x1D4EA,null)],
+['Fraktur',rangeMap(0x1D504,0x1D51E,null,frakExc)],
+['Double Struck',rangeMap(0x1D538,0x1D552,0x1D7D8,dblExc)],
+['Monospace',rangeMap(0x1D670,0x1D68A,0x1D7F6)],
+['Sans Serif',rangeMap(0x1D5A0,0x1D5BA,0x1D7E2)],
+['Sans Bold',rangeMap(0x1D5D4,0x1D5EE,0x1D7EC)],
+['Circled',function(s){return Array.from(s).map(function(ch){var c=ch.charCodeAt(0);
+if(c>=65&&c<=90)return String.fromCodePoint(0x24B6+c-65);
+if(c>=97&&c<=122)return String.fromCodePoint(0x24D0+c-97);
+if(c>=49&&c<=57)return String.fromCodePoint(0x2460+c-49);
+if(ch==='0')return '\\u24EA';return ch;}).join('');}],
+['Small Caps',function(s){return Array.from(s.toLowerCase()).map(function(ch){return smallMap[ch]||ch;}).join('');}],
+['Upside Down',function(s){return Array.from(s).reverse().map(function(ch){return flipMap[ch]||ch;}).join('');}],
+['Strikethrough',function(s){return Array.from(s).map(function(ch){return ch===' '?ch:ch+'\\u0336';}).join('');}],
+['Underline',function(s){return Array.from(s).map(function(ch){return ch===' '?ch:ch+'\\u0332';}).join('');}],
+['Spaced Out',function(s){return Array.from(s).join(' ');} ]];
+function render(){var v=document.getElementById('t').value||'ToolNest';var out=document.getElementById('out');out.innerHTML='';
+styles.forEach(function(st){var txt=st[1](v);var d=document.createElement('div');d.className='fancyrow';
+var left=document.createElement('div');left.className='fx';var sm=document.createElement('small');sm.textContent=st[0];
+var span=document.createElement('span');span.textContent=txt;left.appendChild(sm);left.appendChild(span);
+var b=document.createElement('button');b.className='btn ghost';b.textContent='Copy';
+b.onclick=function(){copyText(txt);};d.appendChild(left);d.appendChild(b);out.appendChild(d);});}
+document.getElementById('t').oninput=render;render();""",
+[("Where can I use fancy text?","In Instagram and TikTok bios, WhatsApp names and messages, game usernames and anywhere Unicode text is accepted."),("Is it a real font?","No, these are special Unicode characters that look like fonts, so they paste anywhere without installing anything.")])
+T("basic-grammar-checker","Basic Grammar Checker","Text Tools","text","Fix capitalization, spacing and repeated words in your text.",
+"Check basic grammar online for free: capitalization, double spaces, repeated words, punctuation spacing and a/an mistakes, with a corrected version you can copy. Simple rule checks in your browser, no AI claims.",
+["Instant issue list","Corrected text to copy","Private, nothing uploaded"],
+'<label class="f">Your text</label><textarea id="t" placeholder="Paste your text here...">i went to the the market yesterday.  it was a amazing day ,and we bought alot of things</textarea><div class="row"><button class="btn" id="go">Check Grammar</button><button class="btn ghost" id="copy">Copy Corrected</button></div><div id="issues"></div><label class="f">Corrected text</label><textarea id="o" readonly></textarea>',
+"""function checkGrammar(s){var issues=[];var out=s;
+function fix(re,label,fn){var found=out.match(re);if(found){issues.push(label+' ('+found.length+'x)');out=out.replace(re,fn);}}
+fix(/\\b(\\w+)\\s+\\1\\b/gi,'Repeated word removed',function(m,w){return w;});
+fix(/ {2,}/g,'Double spaces fixed',function(){return ' ';});
+fix(/\\s+([,.!?;:])/g,'Space before punctuation removed',function(m,p){return p;});
+fix(/([,.!?;:])([A-Za-z])/g,'Missing space after punctuation added',function(m,p,c){return p+' '+c;});
+fix(/\\ba\\s+([aeiouAEIOU])/g,'"a" changed to "an" before a vowel sound',function(m,v){return 'an '+v;});
+fix(/\\ban\\s+([^aeiouAEIOU\\s])/g,'"an" changed to "a"',function(m,c){return 'a '+c;});
+fix(/\\bi\\b/g,'"i" capitalized to "I"',function(){return 'I';});
+fix(/\\balot\\b/gi,'"alot" corrected to "a lot"',function(){return 'a lot';});
+fix(/(^|[.!?]\\s+)([a-z])/g,'Sentence start capitalized',function(m,pre,c){return pre+c.toUpperCase();});
+fix(/([.!?]){2,}/g,'Repeated punctuation cleaned',function(m){return m[0];});
+out=out.trim();
+if(out&&!/[.!?]$/.test(out)){issues.push('Missing full stop at the end, added');out+='.';}
+return {issues:issues,text:out};}
+document.getElementById('go').onclick=function(){var r=checkGrammar(document.getElementById('t').value);
+document.getElementById('o').value=r.text;
+document.getElementById('issues').innerHTML=r.issues.length?r.issues.map(function(i){return '<div class=\"issue\">⚠ '+i+'</div>';}).join(''):'<div class=\"okbox\">✓ No basic issues found. Nice writing!</div>';};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('go').click();""",
+[("What does it check?","Capitalization, repeated words, double spaces, punctuation spacing, a/an usage and missing full stops. It is a simple rule checker, not a full AI grammar service."),("Is my text uploaded?","No, checking happens in your browser.")])
+T("image-cropper","Image Cropper","Image Tools","image","Crop images with a drag box and aspect-ratio presets.",
+"Crop images online for free: drag the crop box, resize it, lock aspect ratios like 1:1 or 16:9, and download the cropped image. Everything happens in your browser.",
+["Drag and resize crop box","1:1, 4:3, 16:9 presets","Private, no upload"],
+'<div class="drop" id="drop"><b>Drop an image here or click to choose</b><small>JPG, PNG or WebP</small></div><input type="file" id="files" accept="image/*" hidden><label class="f">Aspect ratio</label><select id="ratio"><option value="0">Free</option><option value="1">1:1 Square</option><option value="1.333">4:3</option><option value="1.778">16:9</option><option value="1.5">3:2</option><option value="0.563">9:16 Story</option><option value="0.8">4:5 Portrait</option></select><div class="stage" id="stage" style="display:none"><img id="img" alt="Image to crop"><div class="cropbox" id="box"><div class="handle" id="handle"></div></div></div><div class="result" id="info"></div><div class="row"><button class="btn" id="go">Crop & Download</button></div>',
+"""var imgEl=document.getElementById('img'),stage=document.getElementById('stage'),box=document.getElementById('box');
+var nat={w:0,h:0};var drop=document.getElementById('drop'),inp=document.getElementById('files');
+drop.onclick=function(){inp.click();};
+function loadFile(f){if(!f)return;imgEl.onload=function(){nat.w=imgEl.naturalWidth;nat.h=imgEl.naturalHeight;
+stage.style.display='block';requestAnimationFrame(resetBox);};imgEl.src=URL.createObjectURL(f);}
+inp.onchange=function(){loadFile(inp.files[0]);};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=function(){drop.classList.remove('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');loadFile(e.dataTransfer.files[0]);};
+function ratio(){return parseFloat(document.getElementById('ratio').value);}
+function resetBox(){var W=stage.clientWidth,H=imgEl.clientHeight;var w=W*0.7,h=H*0.7;var r=ratio();
+if(r){if(w/h>r)w=h*r;else h=w/r;}
+setBox((W-w)/2,(H-h)/2,w,h);}
+function setBox(x,y,w,h){var W=stage.clientWidth,H=imgEl.clientHeight;var r=ratio();
+w=Math.max(30,Math.min(w,W));h=Math.max(30,Math.min(h,H));
+if(r){h=w/r;if(h>H){h=H;w=h*r;}}
+x=Math.max(0,Math.min(x,W-w));y=Math.max(0,Math.min(y,H-h));
+box.style.left=x+'px';box.style.top=y+'px';box.style.width=w+'px';box.style.height=h+'px';
+var sx=nat.w/W,sy=nat.h/H;
+document.getElementById('info').textContent='Crop size: '+Math.round(w*sx)+' x '+Math.round(h*sy)+' px (original '+nat.w+' x '+nat.h+')';}
+document.getElementById('ratio').onchange=resetBox;
+function drag(e,mode){e.preventDefault();var startX=(e.touches?e.touches[0]:e).clientX,startY=(e.touches?e.touches[0]:e).clientY;
+var b={x:box.offsetLeft,y:box.offsetTop,w:box.offsetWidth,h:box.offsetHeight};
+function move(ev){var p=ev.touches?ev.touches[0]:ev;var dx=p.clientX-startX,dy=p.clientY-startY;
+if(mode==='move')setBox(b.x+dx,b.y+dy,b.w,b.h);else setBox(b.x,b.y,b.w+dx,ratio()?b.h:b.h+dy);}
+function up(){window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);
+window.removeEventListener('touchmove',move);window.removeEventListener('touchend',up);}
+window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+window.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',up);}
+box.addEventListener('mousedown',function(e){if(e.target.id!=='handle')drag(e,'move');});
+box.addEventListener('touchstart',function(e){if(e.target.id!=='handle')drag(e,'move');},{passive:false});
+document.getElementById('handle').addEventListener('mousedown',function(e){drag(e,'size');});
+document.getElementById('handle').addEventListener('touchstart',function(e){drag(e,'size');},{passive:false});
+document.getElementById('go').onclick=function(){if(!nat.w){toast('Choose an image first');return;}
+var W=stage.clientWidth,H=imgEl.clientHeight;var sx=nat.w/W,sy=nat.h/H;
+var c=document.createElement('canvas');c.width=Math.round(box.offsetWidth*sx);c.height=Math.round(box.offsetHeight*sy);
+c.getContext('2d').drawImage(imgEl,box.offsetLeft*sx,box.offsetTop*sy,c.width,c.height,0,0,c.width,c.height);
+c.toBlob(function(b){downloadBlob(b,'cropped.png');},'image/png');};""",
+[("Can I crop a square profile photo?","Yes, choose the 1:1 aspect ratio, drag the box over the face and download."),("Is my image uploaded?","No, cropping happens in your browser.")])
+T("passport-photo-maker","Passport Photo Maker","Image Tools","image","Make passport and ID photos at home with printable sheets.",
+"Make passport photos online for free: Pakistan, US, UK, EU and India size presets, drag and zoom to frame your face, then download a single photo or a printable 4x6 sheet with multiple copies.",
+["Pakistan, US, UK, EU sizes","Printable 4x6 sheet","Private, no upload"],
+'<div class="drop" id="drop"><b>Drop your photo here or click to choose</b><small>Use a clear front-facing photo</small></div><input type="file" id="files" accept="image/*" hidden><div class="cols"><div><label class="f">Photo size</label><select id="preset"><option value="35,45">Pakistan / UK / EU Passport 35 x 45 mm</option><option value="51,51">USA Passport & Visa 2 x 2 inch</option><option value="35,45">India Passport 35 x 45 mm</option><option value="33,48">China Visa 33 x 48 mm</option><option value="40,60">CNIC / ID Card 40 x 60 mm</option></select></div><div><label class="f">Background</label><select id="bg"><option value="#ffffff">White</option><option value="#dbeafe">Light Blue</option><option value="#e5e7eb">Light Grey</option><option value="#dc2626">Red</option></select></div></div><label class="f">Zoom</label><input type="range" id="zoom" min="50" max="300" value="100"><div class="passframe" id="frame" style="display:none"><img id="img" alt="Passport photo preview"></div><div class="result" id="info">Drag the photo to position your face in the frame.</div><div class="row"><button class="btn" id="single">Download Single Photo</button><button class="btn ghost" id="sheet">Download 4x6 Print Sheet</button></div>',
+"""var imgEl=document.getElementById('img'),frame=document.getElementById('frame');
+var nat={w:0,h:0},off={x:0,y:0};var drop=document.getElementById('drop'),inp=document.getElementById('files');
+drop.onclick=function(){inp.click();};
+function preset(){var p=document.getElementById('preset').value.split(',');return {w:+p[0],h:+p[1]};}
+function layout(){var pr=preset();var fw=Math.min(320,window.innerWidth-70);var fh=fw*pr.h/pr.w;
+frame.style.width=fw+'px';frame.style.height=fh+'px';frame.style.background=document.getElementById('bg').value;
+if(!nat.w)return;var z=document.getElementById('zoom').value/100;
+var scale=Math.max(fw/nat.w,fh/nat.h)*z;
+imgEl.style.width=(nat.w*scale)+'px';imgEl.style.height=(nat.h*scale)+'px';
+off.x=Math.min(0,Math.max(fw-nat.w*scale,off.x));off.y=Math.min(0,Math.max(fh-nat.h*scale,off.y));
+if(nat.w*scale<fw)off.x=(fw-nat.w*scale)/2;if(nat.h*scale<fh)off.y=(fh-nat.h*scale)/2;
+imgEl.style.left=off.x+'px';imgEl.style.top=off.y+'px';
+document.getElementById('info').textContent='Size: '+pr.w+' x '+pr.h+' mm at 300 DPI ('+Math.round(pr.w/25.4*300)+' x '+Math.round(pr.h/25.4*300)+' px). Drag to position, zoom to frame the face.';}
+function loadFile(f){if(!f)return;imgEl.onload=function(){nat.w=imgEl.naturalWidth;nat.h=imgEl.naturalHeight;
+frame.style.display='block';off={x:-9999,y:-9999};layout();off.x=(frame.clientWidth-imgEl.clientWidth)/2;off.y=0;layout();};
+imgEl.src=URL.createObjectURL(f);}
+inp.onchange=function(){loadFile(inp.files[0]);};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=function(){drop.classList.remove('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');loadFile(e.dataTransfer.files[0]);};
+document.getElementById('preset').onchange=layout;document.getElementById('bg').onchange=layout;
+document.getElementById('zoom').oninput=layout;
+function dragStart(e){e.preventDefault();var p0=e.touches?e.touches[0]:e;var sx=p0.clientX,sy=p0.clientY,ox=off.x,oy=off.y;
+function move(ev){var p=ev.touches?ev.touches[0]:ev;off.x=ox+(p.clientX-sx);off.y=oy+(p.clientY-sy);layout();}
+function up(){window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);
+window.removeEventListener('touchmove',move);window.removeEventListener('touchend',up);}
+window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+window.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',up);}
+frame.addEventListener('mousedown',dragStart);frame.addEventListener('touchstart',dragStart,{passive:false});
+function renderPhoto(){var pr=preset();var W=Math.round(pr.w/25.4*300),H=Math.round(pr.h/25.4*300);
+var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+x.fillStyle=document.getElementById('bg').value;x.fillRect(0,0,W,H);
+var fw=frame.clientWidth,fh=frame.clientHeight;var k=W/fw;
+x.drawImage(imgEl,off.x*k,off.y*k,imgEl.clientWidth*k,imgEl.clientHeight*k);return c;}
+document.getElementById('single').onclick=function(){if(!nat.w){toast('Choose a photo first');return;}
+renderPhoto().toBlob(function(b){downloadBlob(b,'passport-photo.jpg');},'image/jpeg',0.95);};
+document.getElementById('sheet').onclick=function(){if(!nat.w){toast('Choose a photo first');return;}
+var photo=renderPhoto();var c=document.createElement('canvas');c.width=1800;c.height=1200;
+var x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,1800,1200);
+var gap=24,cols=Math.floor((1800+gap)/(photo.width+gap)),rows=Math.floor((1200+gap)/(photo.height+gap));
+var mx=(1800-(cols*photo.width+(cols-1)*gap))/2,my=(1200-(rows*photo.height+(rows-1)*gap))/2;
+for(var r=0;r<rows;r++)for(var col=0;col<cols;col++)
+x.drawImage(photo,mx+col*(photo.width+gap),my+r*(photo.height+gap));
+c.toBlob(function(b){downloadBlob(b,'passport-photo-sheet-4x6.jpg');toast(cols*rows+' copies on the sheet');},'image/jpeg',0.95);};
+layout();""",
+[("Which size for a Pakistani passport?","35 x 45 mm. The same size is used for UK and EU passports."),("How do I print it?","Download the 4x6 print sheet and print it as a standard 4x6 inch photo, then cut along the copies."),("Does it change my background?","It fills empty areas with the chosen colour, but it does not remove an existing background. Use a photo taken against a plain wall for best results.")])
+T("image-watermark","Image Watermark Tool","Image Tools","image","Add text or logo watermarks to protect your images.",
+"Add a watermark to images online for free: text or your logo, any position, opacity and rotation, with an optional tiled pattern. Download the protected image at full quality.",
+["Text or logo watermark","Tiled pattern option","Full-resolution download"],
+'<div class="drop" id="drop"><b>Drop an image here or click to choose</b><small>The image you want to protect</small></div><input type="file" id="files" accept="image/*" hidden><div class="cols"><div><label class="f">Watermark text</label><input type="text" id="txt" value="© Your Name"></div><div><label class="f">Or logo image</label><input type="file" id="logo" accept="image/*"></div></div><div class="cols"><div><label class="f">Position</label><select id="pos"><option value="br">Bottom Right</option><option value="bl">Bottom Left</option><option value="tr">Top Right</option><option value="tl">Top Left</option><option value="c">Center</option></select></div><div><label class="f">Text color</label><input type="color" id="color" value="#ffffff"></div></div><div class="cols"><div><label class="f">Opacity: <span id="ov">60</span>%</label><input type="range" id="opacity" min="5" max="100" value="60"></div><div><label class="f">Size: <span id="sv">5</span>%</label><input type="range" id="size" min="2" max="20" value="5"></div></div><div class="checks"><label><input type="checkbox" id="tile"> Tile across whole image</label></div><canvas class="preview-canvas" id="cv" style="display:none"></canvas><div class="row"><button class="btn" id="go">Download Watermarked Image</button></div>',
+"""var base=null,logoImg=null;var drop=document.getElementById('drop'),inp=document.getElementById('files');
+drop.onclick=function(){inp.click();};
+function loadBase(f){if(!f)return;var i=new Image();i.onload=function(){base=i;draw();};i.src=URL.createObjectURL(f);}
+inp.onchange=function(){loadBase(inp.files[0]);};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=function(){drop.classList.remove('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');loadBase(e.dataTransfer.files[0]);};
+document.getElementById('logo').onchange=function(){var f=this.files[0];if(!f){logoImg=null;draw();return;}
+var i=new Image();i.onload=function(){logoImg=i;draw();};i.src=URL.createObjectURL(f);};
+['txt','pos','color','opacity','size','tile'].forEach(function(id){
+document.getElementById(id).addEventListener('input',function(){
+document.getElementById('ov').textContent=document.getElementById('opacity').value;
+document.getElementById('sv').textContent=document.getElementById('size').value;draw();});});
+function drawTo(c){var x=c.getContext('2d');c.width=base.naturalWidth;c.height=base.naturalHeight;
+x.drawImage(base,0,0);var op=document.getElementById('opacity').value/100;
+var sizePct=document.getElementById('size').value/100;var tile=document.getElementById('tile').checked;
+x.globalAlpha=op;
+function stamp(cx,cy){if(logoImg){var w=c.width*sizePct*3,h=w*logoImg.naturalHeight/logoImg.naturalWidth;
+x.drawImage(logoImg,cx-w/2,cy-h/2,w,h);}
+else{var fs=Math.max(14,c.width*sizePct);x.font='700 '+fs+'px Arial';x.textAlign='center';x.textBaseline='middle';
+x.fillStyle=document.getElementById('color').value;
+x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=fs/8;
+x.fillText(document.getElementById('txt').value||'© Watermark',cx,cy);x.shadowBlur=0;}}
+if(tile){x.save();x.translate(c.width/2,c.height/2);x.rotate(-0.42);x.translate(-c.width/2,-c.height/2);
+var stepX=c.width/3,stepY=c.height/3;
+for(var ty=-c.height;ty<c.height*2;ty+=stepY)for(var tx=-c.width;tx<c.width*2;tx+=stepX)stamp(tx,ty);
+x.restore();}
+else{var pos=document.getElementById('pos').value;var m=c.width*0.06;
+var pts={br:[c.width-m*2.2,c.height-m*0.8],bl:[m*2.2,c.height-m*0.8],tr:[c.width-m*2.2,m*0.8],tl:[m*2.2,m*0.8],c:[c.width/2,c.height/2]};
+stamp(pts[pos][0],pts[pos][1]);}
+x.globalAlpha=1;}
+function draw(){if(!base)return;var c=document.getElementById('cv');c.style.display='block';drawTo(c);}
+document.getElementById('go').onclick=function(){if(!base){toast('Choose an image first');return;}
+var c=document.createElement('canvas');drawTo(c);
+c.toBlob(function(b){downloadBlob(b,'watermarked.jpg');},'image/jpeg',0.95);};""",
+[("Can I use my logo instead of text?","Yes, upload a logo image (PNG with transparency works best) and it replaces the text."),("What is tiling?","The watermark repeats diagonally across the whole image, which makes it much harder to crop out.")])
+T("pdf-compressor","PDF Compressor","PDF Tools","pdf","Reduce PDF file size with quality modes, right in your browser.",
+"Compress PDF files online for free: choose Balanced, Small or Tiny quality, or a lossless repack that keeps text selectable. See the size before and after, and download. Files never leave your device.",
+["Before and after sizes","Lossless mode keeps text","Private, no upload"],
+'<div class="drop" id="drop"><b>Drop a PDF here or click to choose</b><small>Best for scanned or image-heavy PDFs</small></div><input type="file" id="files" accept="application/pdf" hidden><label class="f">Compression mode</label><select id="mode"><option value="lossless">Lossless repack (keeps text selectable, small saving)</option><option value="balanced" selected>Balanced 150 DPI (good quality, big saving on scans)</option><option value="small">Small 110 DPI (smaller file)</option><option value="tiny">Tiny 85 DPI (smallest, softer text)</option></select><div class="result" id="out"></div><div class="row"><button class="btn" id="go">Compress PDF</button></div><p class="muted">Honest note: Balanced, Small and Tiny rebuild each page as an image, so text is no longer selectable or searchable. For text documents, try Lossless first.</p>',
+"""var file=null;var drop=document.getElementById('drop'),inp=document.getElementById('files');
+drop.onclick=function(){inp.click();};
+function setFile(f){file=f;if(f)document.getElementById('out').innerHTML='<b>'+f.name+'</b>: '+fmtBytes(f.size);}
+inp.onchange=function(){setFile(inp.files[0]);};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over');};
+drop.ondragleave=function(){drop.classList.remove('over');};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');setFile(e.dataTransfer.files[0]);};
+var MODES={balanced:{dpi:150,q:0.72},small:{dpi:110,q:0.55},tiny:{dpi:85,q:0.42}};
+document.getElementById('go').onclick=async function(){if(!file){toast('Choose a PDF first');return;}
+var out=document.getElementById('out');var mode=document.getElementById('mode').value;
+try{var bytes;
+if(mode==='lossless'){out.textContent='Repacking...';
+var doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+bytes=await doc.save({useObjectStreams:true});}
+else{var cfg=MODES[mode];
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+var outDoc=await PDFLib.PDFDocument.create();
+for(var i=1;i<=pdf.numPages;i++){tnProgress(out,(i-1)/pdf.numPages*100,'Compressing page '+i+' of '+pdf.numPages+'...');
+var page=await pdf.getPage(i);var vp1=page.getViewport({scale:1});
+var scale=cfg.dpi/72;var vp=page.getViewport({scale:scale});
+var c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+await page.render({canvasContext:ctx,viewport:vp}).promise;
+var jpg=await new Promise(function(res){c.toBlob(function(b){b.arrayBuffer().then(res);},'image/jpeg',cfg.q);});
+var img=await outDoc.embedJpg(jpg);
+var p=outDoc.addPage([vp1.width,vp1.height]);p.drawImage(img,{x:0,y:0,width:vp1.width,height:vp1.height});}
+bytes=await outDoc.save({useObjectStreams:true});}
+var pct=Math.round((1-bytes.length/file.size)*100);
+out.innerHTML='Original: '+fmtBytes(file.size)+'<br>Compressed: <b>'+fmtBytes(bytes.length)+'</b> ('+(pct>0?pct+'% smaller':'no saving with this mode, try a stronger mode or Lossless')+')';
+downloadBlob(new Blob([bytes],{type:'application/pdf'}),'compressed.pdf');
+}catch(e){out.innerHTML='<div class=\"errbox\">Could not compress: '+e.message+'</div>';}};""",
+[("Which mode should I choose?","Scanned or photo PDFs shrink most with Balanced or Small. For text documents, Lossless keeps the text selectable with a modest saving."),("Will quality drop?","Balanced at 150 DPI looks sharp on screen and prints acceptably. Tiny is for when size matters more than sharpness."),("Are my files uploaded?","No, compression happens in your browser.")])
+T("gpa-calculator","GPA & CGPA Calculator","Calculators","calc","Calculate semester GPA and overall CGPA from credit hours.",
+"Calculate GPA and CGPA online for free: add subjects with credit hours and grades on a 4.0 scale, combine with your previous CGPA, and see your result instantly.",
+["Credit-hour weighted","Combine previous CGPA","Add unlimited subjects"],
+'<div id="rows"></div><div class="row"><button class="btn ghost" id="add">+ Add Subject</button><button class="btn" id="go">Calculate GPA</button></div><div class="cols"><div><label class="f">Previous CGPA (optional)</label><input type="number" id="pcgpa" step="0.01" min="0" max="4" placeholder="e.g. 3.25"></div><div><label class="f">Previous credit hours</label><input type="number" id="pcredits" min="0" placeholder="e.g. 60"></div></div><div class="stats" id="out"></div>',
+"""var GRADES=[['A',4.0],['A-',3.7],['B+',3.3],['B',3.0],['B-',2.7],['C+',2.3],['C',2.0],['C-',1.7],['D+',1.3],['D',1.0],['F',0.0]];
+var rows=document.getElementById('rows');
+function addRow(name,credits,grade){var d=document.createElement('div');d.className='gparow';
+var opts=GRADES.map(function(g){return '<option value=\"'+g[1]+'\"'+(g[0]===grade?' selected':'')+'>'+g[0]+' ('+g[1].toFixed(1)+')</option>';}).join('');
+d.innerHTML='<div><label class=\"f\">Subject</label><input type=\"text\" class=\"subj\" value=\"'+(name||'')+'\" placeholder=\"Subject name\"></div>'+
+'<div><label class=\"f\">Credit hours</label><input type=\"number\" class=\"cr\" min=\"0\" step=\"0.5\" value=\"'+(credits||3)+'\"></div>'+
+'<div><label class=\"f\">Grade</label><select class=\"gr\">'+opts+'</select></div>'+
+'<button class=\"btn ghost del\" title=\"Remove subject\">✕</button>';
+d.querySelector('.del').onclick=function(){d.remove();calc();};
+d.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calc);});
+rows.appendChild(d);}
+function calc(){var pts=0,cr=0;
+rows.querySelectorAll('.gparow').forEach(function(r){var c=parseFloat(r.querySelector('.cr').value)||0;
+var g=parseFloat(r.querySelector('.gr').value)||0;pts+=c*g;cr+=c;});
+var gpa=cr?pts/cr:0;var html=[['Semester GPA',gpa.toFixed(2)],['Credit hours',cr],['Grade points',pts.toFixed(1)]];
+var pc=parseFloat(document.getElementById('pcgpa').value),pcr=parseFloat(document.getElementById('pcredits').value);
+if(pc>=0&&pcr>0&&cr>0){var cgpa=(pc*pcr+pts)/(pcr+cr);html.push(['New CGPA',cgpa.toFixed(2)]);}
+document.getElementById('out').innerHTML=html.map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');}
+document.getElementById('add').onclick=function(){addRow('',3,'A');};
+document.getElementById('go').onclick=calc;
+document.getElementById('pcgpa').oninput=calc;document.getElementById('pcredits').oninput=calc;
+addRow('Subject 1',3,'A');addRow('Subject 2',3,'B+');addRow('Subject 3',2,'A-');addRow('Subject 4',3,'B');calc();""",
+[("How is GPA calculated?","Each grade point is multiplied by the subject credit hours, added up, then divided by total credit hours."),("How do I get my CGPA?","Enter your previous CGPA and completed credit hours, and the new CGPA combines both.")])
+T("date-difference-calculator","Date Difference Calculator","Calculators","calc","Find days between dates, and add or subtract days.",
+"Calculate the difference between two dates online for free in years, months, weeks and days. Also add or subtract days, weeks, months or years from any date.",
+["Years, months and days","Add or subtract time","Total days and weeks"],
+'<div class="cols"><div><label class="f">Start date</label><input type="date" id="d1"></div><div><label class="f">End date</label><input type="date" id="d2"></div></div><div class="stats" id="out"></div><h3>Add or subtract</h3><div class="cols"><div><label class="f">From date</label><input type="date" id="d3"></div><div><label class="f">Amount</label><input type="number" id="amt" value="30"></div></div><div class="cols"><div><label class="f">Unit</label><select id="unit"><option value="days">Days</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option></select></div><div><label class="f">Direction</label><select id="dir"><option value="1">Add</option><option value="-1">Subtract</option></select></div></div><div class="result" id="out2"></div>',
+"""function parseD(id){var v=document.getElementById(id).value;if(!v)return null;
+var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmt(d){return d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+function diff(){var a=parseD('d1'),b=parseD('d2');var out=document.getElementById('out');
+if(!a||!b){out.innerHTML='';return;}
+var sign=1;if(b<a){var t=a;a=b;b=t;sign=-1;}
+var totalDays=Math.round((b-a)/86400000);
+var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+var stats=[['Years, months, days',y+'y '+m+'m '+d+'d'],['Total days',totalDays.toLocaleString()],
+['Total weeks',(totalDays/7).toFixed(1)],['Total months',(y*12+m+(d/30)).toFixed(1)]];
+out.innerHTML=stats.map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('')+
+(sign<0?'<p class=\"muted\">End date is before start date, showing the gap.</p>':'');}
+function shift(){var a=parseD('d3');var out=document.getElementById('out2');
+if(!a){out.textContent='';return;}
+var amt=(parseInt(document.getElementById('amt').value)||0)*parseInt(document.getElementById('dir').value);
+var unit=document.getElementById('unit').value;var r=new Date(a);
+if(unit==='days')r.setDate(r.getDate()+amt);
+if(unit==='weeks')r.setDate(r.getDate()+amt*7);
+if(unit==='months')r.setMonth(r.getMonth()+amt);
+if(unit==='years')r.setFullYear(r.getFullYear()+amt);
+out.innerHTML='Result: <b>'+fmt(r)+'</b>';}
+var today=new Date();function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+document.getElementById('d1').value=iso(today);
+document.getElementById('d2').value=iso(new Date(today.getFullYear()+1,today.getMonth(),today.getDate()));
+document.getElementById('d3').value=iso(today);
+['d1','d2'].forEach(function(id){document.getElementById(id).oninput=diff;});
+['d3','amt','unit','dir'].forEach(function(id){document.getElementById(id).oninput=shift;});
+diff();shift();""",
+[("Does it count both start and end days?","It counts the exact gap. From Monday to Tuesday is 1 day. Add 1 if you need an inclusive count.")])
+T("scientific-calculator","Scientific Calculator","Calculators","calc","Trig, logs, powers and roots with a full keypad and history.",
+"Use a free scientific calculator online: sin, cos, tan, logarithms, powers, roots and factorial, with degrees/radians toggle and calculation history. Type expressions or tap the keypad.",
+["Degrees and radians","History of results","Keyboard friendly"],
+'<input class="calc-display" id="disp" value="" placeholder="0" autocomplete="off"><div class="row"><button class="btn ghost" id="deg">DEG</button><button class="btn ghost" id="clearHist">Clear History</button></div><div class="calc-keys" id="keys"></div><div class="result" id="hist"></div>',
+"""var DEG=true,history=[];
+function tokenize(s){var toks=[],i=0;s=s.replace(/\\s+/g,'');
+while(i<s.length){var ch=s[i];
+if(/[0-9.]/.test(ch)){var j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;
+toks.push({t:'num',v:parseFloat(s.slice(i,j))});i=j;}
+else if(/[a-zA-Z]/.test(ch)){var j2=i;while(j2<s.length&&/[a-zA-Z]/.test(s[j2]))j2++;
+toks.push({t:'name',v:s.slice(i,j2).toLowerCase()});i=j2;}
+else if('+-*/%^(),!'.indexOf(ch)>-1){toks.push({t:ch});i++;}
+else throw new Error('Unexpected character: '+ch);}
+return toks;}
+function evaluate(s){var toks=tokenize(s),pos=0;
+function peek(){return toks[pos];}function next(){return toks[pos++];}
+function expect(t){if(!peek()||peek().t!==t)throw new Error('Expected '+t);pos++;}
+function parseExpr(){var v=parseTerm();
+while(peek()&&(peek().t==='+'||peek().t==='-')){var op=next().t;var r=parseTerm();v=op==='+'?v+r:v-r;}
+return v;}
+function parseTerm(){var v=parseFactor();
+while(peek()&&(peek().t==='*'||peek().t==='/'||peek().t==='%')){var op=next().t;var r=parseFactor();
+v=op==='*'?v*r:op==='/'?v/r:v%r;}
+return v;}
+function parseFactor(){var v=parseUnary();
+if(peek()&&peek().t==='^'){next();v=Math.pow(v,parseFactor());}
+return v;}
+function parseUnary(){if(peek()&&peek().t==='-'){next();return -parseUnary();}
+if(peek()&&peek().t==='+'){next();return parseUnary();}
+return parsePostfix();}
+function fact(n){if(n<0||Math.floor(n)!==n)throw new Error('Factorial needs a whole number 0 or more');
+var r=1;for(var i=2;i<=n;i++)r*=i;return r;}
+function parsePostfix(){var v=parseAtom();
+while(peek()&&peek().t==='!'){next();v=fact(v);}
+return v;}
+function ang(x){return DEG?x*Math.PI/180:x;}
+function unAng(x){return DEG?x*180/Math.PI:x;}
+var FUNCS={sin:function(x){return Math.sin(ang(x));},cos:function(x){return Math.cos(ang(x));},
+tan:function(x){return Math.tan(ang(x));},asin:function(x){return unAng(Math.asin(x));},
+acos:function(x){return unAng(Math.acos(x));},atan:function(x){return unAng(Math.atan(x));},
+ln:function(x){return Math.log(x);},log:function(x){return Math.log10(x);},
+sqrt:function(x){return Math.sqrt(x);},abs:function(x){return Math.abs(x);},
+exp:function(x){return Math.exp(x);}};
+function parseAtom(){var tk=next();if(!tk)throw new Error('Incomplete expression');
+if(tk.t==='num')return tk.v;
+if(tk.t==='('){var v=parseExpr();expect(')');return v;}
+if(tk.t==='name'){if(tk.v==='pi')return Math.PI;if(tk.v==='e')return Math.E;
+if(FUNCS[tk.v]){expect('(');var arg=parseExpr();expect(')');return FUNCS[tk.v](arg);}
+throw new Error('Unknown name: '+tk.v);}
+throw new Error('Unexpected: '+tk.t);}
+var result=parseExpr();
+if(pos<toks.length)throw new Error('Extra characters at the end');
+return result;}
+var disp=document.getElementById('disp');
+function showHist(){document.getElementById('hist').innerHTML=history.length?
+'<b>History</b><br>'+history.map(function(h){return h;}).join('<br>'):'';}
+function equals(){var expr=disp.value.trim();if(!expr)return;
+try{var r=evaluate(expr);var txt=String(Math.round(r*1e12)/1e12);
+history.unshift(expr+' = <b>'+txt+'</b>');history=history.slice(0,10);showHist();disp.value=txt;}
+catch(e){toast('Error: '+e.message);}}
+var KEYS=['sin(','cos(','tan(','ln(','log(','7','8','9','/','sqrt(','4','5','6','*','^','1','2','3','-','(', '0','.','%','+',')','pi','e','!','C','='];
+var keysBox=document.getElementById('keys');
+KEYS.forEach(function(k){var b=document.createElement('button');b.textContent=k;
+if('+-*/%^'.indexOf(k)>-1&&k.length===1)b.className='op';
+if(k==='=')b.className='eq';
+b.onclick=function(){if(k==='=')equals();
+else if(k==='C'){disp.value='';}
+else{disp.value+=k;}disp.focus();};
+keysBox.appendChild(b);});
+disp.addEventListener('keydown',function(e){if(e.key==='Enter')equals();});
+document.getElementById('deg').onclick=function(){DEG=!DEG;this.textContent=DEG?'DEG':'RAD';toast(DEG?'Degrees mode':'Radians mode');};
+document.getElementById('clearHist').onclick=function(){history=[];showHist();};""",
+[("How do I calculate sin 30 degrees?","Keep DEG mode on and type sin(30), then press equals. The answer is 0.5."),("What does ^ mean?","Power. 2^10 means 2 to the power 10, which is 1024.")])
+T("currency-converter","Currency Converter","Calculators","calc","Convert USD, PKR, EUR, GBP and 150+ currencies with live rates.",
+"Convert currencies online for free with live exchange rates: US Dollar, Pakistani Rupee, Euro, Pound, Dirham, Riyal and more. Rates update daily and the rate date is always shown.",
+["Live daily rates","PKR, USD, EUR, GBP, AED, SAR","Rate date always shown"],
+'<div class="cols"><div><label class="f">Amount</label><input type="number" id="amt" value="100" min="0" step="any"></div><div><label class="f">From</label><select id="from"></select></div></div><div class="row"><button class="btn ghost" id="swap">⇅ Swap</button></div><label class="f">To</label><select id="to"></select><div class="stats" id="out"></div><div class="result" id="rate"></div><div class="result" id="popular"></div>',
+"""var CURR={USD:'US Dollar',PKR:'Pakistani Rupee',EUR:'Euro',GBP:'British Pound',AED:'UAE Dirham',SAR:'Saudi Riyal',INR:'Indian Rupee',BDT:'Bangladeshi Taka',CNY:'Chinese Yuan',JPY:'Japanese Yen',CAD:'Canadian Dollar',AUD:'Australian Dollar',CHF:'Swiss Franc',QAR:'Qatari Riyal',KWD:'Kuwaiti Dinar',OMR:'Omani Rial',BHD:'Bahraini Dinar',MYR:'Malaysian Ringgit',SGD:'Singapore Dollar',TRY:'Turkish Lira',ZAR:'South African Rand',NZD:'New Zealand Dollar',KRW:'South Korean Won',THB:'Thai Baht',IDR:'Indonesian Rupiah',PHP:'Philippine Peso',LKR:'Sri Lankan Rupee',NPR:'Nepalese Rupee',AFN:'Afghan Afghani',RUB:'Russian Ruble'};
+var FALLBACK={USD:1,PKR:276.51,EUR:0.9334,GBP:0.7825,AED:3.6725,SAR:3.75,INR:92.39,BDT:122.5,CNY:7.18,JPY:155.2,CAD:1.4,AUD:1.53,CHF:0.885,QAR:3.64,KWD:0.308,OMR:0.385,BHD:0.376,MYR:4.42,SGD:1.34,TRY:34.9,ZAR:18.1,NZD:1.69,KRW:1395,THB:34.6,IDR:15900,PHP:58.9,LKR:296,NPR:147.8,AFN:66.5,RUB:98.5};
+var rates=null,rateDate='saved rates (18 Dec 2026), live fetch failed';
+function fillSelect(id,sel){var el=document.getElementById(id);
+Object.keys(CURR).forEach(function(c){var o=document.createElement('option');o.value=c;
+o.textContent=c+' - '+CURR[c];if(c===sel)o.selected=true;el.appendChild(o);});}
+fillSelect('from','USD');fillSelect('to','PKR');
+function convert(){if(!rates)return;
+var amt=parseFloat(document.getElementById('amt').value)||0;
+var f=document.getElementById('from').value,t=document.getElementById('to').value;
+var r=rates[t]/rates[f];var res=amt*r;
+document.getElementById('out').innerHTML='<div class=\"stat\"><b>'+res.toLocaleString(undefined,{maximumFractionDigits:2})+' '+t+'</b><span>'+amt.toLocaleString()+' '+f+'</span></div>';
+document.getElementById('rate').innerHTML='1 '+f+' = <b>'+r.toLocaleString(undefined,{maximumFractionDigits:6})+' '+t+'</b><br>1 '+t+' = '+(1/r).toLocaleString(undefined,{maximumFractionDigits:6})+' '+f+'<br><span class=\"muted\">Rates: '+rateDate+'. For guidance only, banks and exchanges may differ.</span>';
+var pops=['PKR','USD','EUR','GBP','AED','SAR'];
+document.getElementById('popular').innerHTML='<b>'+amt.toLocaleString()+' '+f+' in popular currencies</b><br>'+
+pops.filter(function(c){return c!==f;}).map(function(c){
+return c+': <b>'+(amt*rates[c]/rates[f]).toLocaleString(undefined,{maximumFractionDigits:2})+'</b>';}).join(' · ');}
+['amt','from','to'].forEach(function(id){document.getElementById(id).addEventListener('input',convert);});
+document.getElementById('swap').onclick=function(){var f=document.getElementById('from'),t=document.getElementById('to');
+var v=f.value;f.value=t.value;t.value=v;convert();};
+function useRates(r,date){rates=r;rateDate=date;convert();}
+try{var cached=JSON.parse(localStorage.getItem('tn-rates')||'null');
+if(cached&&Date.now()-cached.at<12*3600*1000)useRates(cached.rates,cached.date);}catch(e){}
+fetch('https://open.er-api.com/v6/latest/USD').then(function(res){return res.json();}).then(function(d){
+if(d&&d.rates){var date='live, updated '+d.time_last_update_utc;
+useRates(d.rates,date);
+try{localStorage.setItem('tn-rates',JSON.stringify({rates:d.rates,date:date,at:Date.now()}));}catch(e){}}
+else if(!rates)useRates(FALLBACK,rateDate);
+}).catch(function(){if(!rates)useRates(FALLBACK,rateDate);});""",
+[("Where do rates come from?","A free exchange-rate service updated daily. The update date is shown under every result, and saved rates are used if you are offline."),("Is this the bank rate?","No, it is the mid-market rate. Banks and money changers add their own margin.")])
+T("html-entity-converter","HTML Entity Converter","Developer Tools","code","Encode text to HTML entities or decode entities back to text.",
+"Encode and decode HTML entities online for free: turn <, >, & and special characters into safe entities like &amp;lt;, or decode entities back into readable text.",
+["Encode and decode","Numeric entity option","One-click copy"],
+'<label class="f">Input</label><textarea id="t" placeholder="Paste text or HTML entities..."><p>Tom & Jerry © 2026</p></textarea><div class="checks"><label><input type="checkbox" id="numeric"> Encode all non-ASCII as numeric entities</label></div><div class="row"><button class="btn" id="enc">Encode</button><button class="btn ghost" id="dec">Decode</button><button class="btn ghost" id="copy">Copy Result</button></div><label class="f">Result</label><textarea id="o" readonly></textarea>',
+"""var NAMED={'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'};
+function encodeEntities(s,numeric){return Array.from(s).map(function(ch){
+if(NAMED[ch])return NAMED[ch];
+var c=ch.codePointAt(0);
+if(numeric&&c>127)return '&#'+c+';';
+return ch;}).join('');}
+function decodeEntities(s){var ta=document.createElement('textarea');ta.innerHTML=s;return ta.value;}
+document.getElementById('enc').onclick=function(){
+document.getElementById('o').value=encodeEntities(document.getElementById('t').value,document.getElementById('numeric').checked);};
+document.getElementById('dec').onclick=function(){
+document.getElementById('o').value=decodeEntities(document.getElementById('t').value);};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('enc').click();""",
+[("When do I need HTML entities?","When showing code or special characters inside a web page, so the browser displays them instead of treating them as HTML.")])
+T("css-minifier","CSS Minifier","Developer Tools","code","Minify CSS safely and see exactly how much size you save.",
+"Minify CSS online for free: remove comments and extra whitespace, keep calc() and strings safe, and see original versus minified size with percentage saved.",
+["Safe with calc() and strings","Size saving shown","Copy or download"],
+'<label class="f">Your CSS</label><textarea id="t" style="min-height:220px" placeholder="Paste CSS here...">/* Header styles */\n.header {\n  background : #5b4bdb ;\n  padding : 20px 0px ;\n  width : calc(100% - 40px) ;\n}\n.header a { color : #ffffff ; text-decoration : none ; }</textarea><div class="row"><button class="btn" id="go">Minify CSS</button><button class="btn ghost" id="copy">Copy</button><button class="btn ghost" id="dl">Download .min.css</button></div><div class="stats" id="stats"></div><label class="f">Minified CSS</label><textarea id="o" readonly style="min-height:160px"></textarea>',
+"""function minifyCSS(css){var strings=[];var s=css.replace(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/g,function(m){
+strings.push(m);return '\\u0001'+(strings.length-1)+'\\u0001';});
+s=s.replace(/\\/\\*[\\s\\S]*?\\*\\//g,'');
+s=s.replace(/\\s+/g,' ');
+s=s.replace(/\\s*([{}:;,>~+])\\s*/g,'$1');
+s=s.replace(/;}/g,'}');
+s=s.replace(/\\b0(px|em|rem|%|vh|vw|s|ms)\\b/g,'0');
+s=s.replace(/\\s+!important/g,'!important');
+s=s.trim();
+s=s.replace(/\\u0001(\\d+)\\u0001/g,function(m,i){return strings[+i];});
+return s;}
+function run(){var src=document.getElementById('t').value;var out=minifyCSS(src);
+document.getElementById('o').value=out;
+var saved=src.length?Math.round((1-out.length/src.length)*100):0;
+document.getElementById('stats').innerHTML=[['Original',fmtBytes(src.length)],['Minified',fmtBytes(out.length)],['Saved',saved+'%']]
+.map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');}
+document.getElementById('go').onclick=run;
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('dl').onclick=function(){downloadBlob(new Blob([document.getElementById('o').value],{type:'text/css'}),'style.min.css')};
+run();""",
+[("Is minified CSS safe?","Comments and whitespace are removed while strings and calc() spacing are preserved. Always keep your original file.")])
+T("javascript-minifier","JavaScript Minifier","Developer Tools","code","Conservatively minify JavaScript and verify it still parses.",
+"Minify JavaScript online for free with a conservative, safe approach: comments and blank lines removed, line structure kept so nothing breaks, and the result is parse-checked before you download.",
+["Conservative and safe","Parse check included","Size saving shown"],
+'<label class="f">Your JavaScript</label><textarea id="t" style="min-height:220px" placeholder="Paste JavaScript here...">// Greet the user\nfunction greet(name) {\n    const message = "Hello, " + name;\n\n    return message;\n}\n\nconsole.log(greet("World"));</textarea><div class="row"><button class="btn" id="go">Minify JavaScript</button><button class="btn ghost" id="copy">Copy</button><button class="btn ghost" id="dl">Download .min.js</button></div><div class="stats" id="stats"></div><div class="result" id="check"></div><label class="f">Minified JavaScript</label><textarea id="o" readonly style="min-height:160px"></textarea><p class="muted">This is a conservative minifier: it removes comments, blank lines and indentation but keeps line breaks, so automatic semicolon behaviour cannot break your code. For maximum compression use a build tool like Terser.</p>',
+"""function minifyJS(src){var out='',i=0,n=src.length;
+while(i<n){var ch=src[i],nx=src[i+1];
+if(ch==='/'&&nx==='/'){while(i<n&&src[i]!=='\\n')i++;}
+else if(ch==='/'&&nx==='*'){i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/')){if(src[i]==='\\n')out+='\\n';i++;}i+=2;}
+else if(ch==='\"'||ch===\"'\"||ch==='`'){var q=ch;out+=ch;i++;
+while(i<n){out+=src[i];if(src[i]==='\\\\'){i++;if(i<n)out+=src[i];}
+else if(src[i]===q){i++;break;}i++;}}
+else{out+=ch;i++;}}
+out=out.split('\\n').map(function(l){return l.replace(/\\s+$/,'').replace(/^\\s+/,'');})
+.filter(function(l){return l.length>0;}).join('\\n');
+return out;}
+function run(){var src=document.getElementById('t').value;var out=minifyJS(src);
+document.getElementById('o').value=out;
+var saved=src.length?Math.round((1-out.length/src.length)*100):0;
+document.getElementById('stats').innerHTML=[['Original',fmtBytes(src.length)],['Minified',fmtBytes(out.length)],['Saved',saved+'%']]
+.map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+try{new Function(out);document.getElementById('check').innerHTML='<div class=\"okbox\">✓ Parse check passed: the minified code is valid JavaScript.</div>';}
+catch(e){document.getElementById('check').innerHTML='<div class=\"errbox\">⚠ Parse check failed: '+e.message+'. Keep your original code.</div>';}}
+document.getElementById('go').onclick=run;
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};
+document.getElementById('dl').onclick=function(){downloadBlob(new Blob([document.getElementById('o').value],{type:'text/javascript'}),'script.min.js')};
+run();""",
+[("Why is the saving smaller than other minifiers?","Safety first: line breaks are kept so automatic semicolon insertion cannot change behaviour, and variable names are never renamed.")])
+T("json-validator","JSON Validator","Developer Tools","code","Validate JSON, find the exact error line, and browse the tree.",
+"Validate JSON online for free: instant valid or invalid result, the exact line and column of any error, key and depth statistics, and a collapsible tree view of your data.",
+["Exact error line and column","Collapsible tree view","Key and depth stats"],
+'<label class="f">Your JSON</label><textarea id="t" style="min-height:220px" placeholder="Paste JSON here...">{\\n  "name": "ToolNest",\\n  "tools": 54,\\n  "free": true,\\n  "categories": ["PDF", "Image", "Text"]\\n}</textarea><div class="row"><button class="btn" id="go">Validate JSON</button><button class="btn ghost" id="pretty">Pretty Print</button><button class="btn ghost" id="copy">Copy</button></div><div id="msg"></div><div class="stats" id="stats"></div><div class="result tree" id="tree"></div>',
+"""function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function statsOf(v){var keys=0,depth=0;
+function walk(x,d){depth=Math.max(depth,d);
+if(Array.isArray(x))x.forEach(function(i){walk(i,d+1);});
+else if(x&&typeof x==='object'){Object.keys(x).forEach(function(k){keys++;walk(x[k],d+1);});}}
+walk(v,1);return {keys:keys,depth:depth};}
+function treeHTML(v,key){var label=key!==undefined?'<b>'+esc(key)+'</b>: ':'';
+if(Array.isArray(v)){if(!v.length)return label+'[]';
+return '<details open><summary>'+label+'Array ('+v.length+')</summary>'+
+v.map(function(i,idx){return treeHTML(i,idx);}).join('')+'</details>';}
+if(v&&typeof v==='object'){var ks=Object.keys(v);if(!ks.length)return label+'{}';
+return '<details open><summary>'+label+'Object ('+ks.length+' keys)</summary>'+
+ks.map(function(k){return treeHTML(v[k],k);}).join('')+'</details>';}
+return '<div>'+label+esc(JSON.stringify(v))+'</div>';}
+function validate(){var s=document.getElementById('t').value;var msg=document.getElementById('msg');
+try{var v=JSON.parse(s);var st=statsOf(v);
+msg.innerHTML='<div class=\"okbox\">✓ Valid JSON</div>';
+document.getElementById('stats').innerHTML=[['Type',Array.isArray(v)?'Array':typeof v],['Keys',st.keys],['Depth',st.depth],['Size',fmtBytes(s.length)]]
+.map(function(x){return '<div class=\"stat\"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+document.getElementById('tree').innerHTML=treeHTML(v);
+return v;}
+catch(e){var m=/position (\\d+)/.exec(e.message);var where='';
+if(m){var pos=+m[1];var upto=s.slice(0,pos);var line=upto.split('\\n').length;
+var col=pos-upto.lastIndexOf('\\n');where=' at line '+line+', column '+col;}
+msg.innerHTML='<div class=\"errbox\">✕ Invalid JSON'+where+'<br>'+esc(e.message)+'</div>';
+document.getElementById('stats').innerHTML='';document.getElementById('tree').innerHTML='';
+return undefined;}}
+document.getElementById('go').onclick=validate;
+document.getElementById('pretty').onclick=function(){var v=validate();
+if(v!==undefined)document.getElementById('t').value=JSON.stringify(v,null,2);};
+document.getElementById('copy').onclick=function(){copyText(document.getElementById('t').value)};
+validate();""",
+[("How do I find the error?","The message shows the line and column where parsing failed. Common causes are trailing commas, single quotes and unquoted keys.")])
+
 CDN={"pdf-merge":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
 "pdf-split":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
 "pdf-to-images":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>',
 "qr-code-generator":'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>',
 "markdown-to-html":'<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>',
 "pdf-rotate":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
-"image-to-pdf":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>'}
+"image-to-pdf":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
+"pdf-compressor":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>'}
 def head(title,desc,path,tool=""):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
@@ -716,7 +1249,7 @@ urls=[DOMAIN+"/"]+[f"{DOMAIN}/{t[0]}.html" for t in TOOLS]
 (ROOT/"logo.svg").write_text(LOGO)
 
 # ---- Layers config: tools.config.json is the single source of truth ----
-FEATURED={"pdf-merge","image-compressor","qr-code-generator","password-generator","word-counter","online-notepad"}
+FEATURED={"pdf-merge","image-compressor","qr-code-generator","password-generator","word-counter","online-notepad","currency-converter","passport-photo-maker"}
 cfg_path=ROOT/"tools.config.json"
 try: CFG=json.loads(cfg_path.read_text())
 except Exception: CFG={}
