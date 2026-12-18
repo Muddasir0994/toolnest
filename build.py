@@ -241,16 +241,130 @@ T("markdown-to-html","Markdown to HTML","Developer Tools","code","Convert Markdo
 t.oninput=upd;t.value='# Hello\\n\\nThis is **bold** and this is a [link](https://example.com).\\n\\n- One\\n- Two';upd();
 document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};""",
 [("Which Markdown flavor?","Standard Markdown including headings, lists, links, images and code blocks.")])
-T("qr-code-generator","QR Code Generator","Generators","qr","Create a QR code for any link or text and download it.",
-"Generate QR codes online for free for links, Wi-Fi details or plain text, then download a crisp PNG. Codes are created in your browser and never expire.",
-["Free, never expires","Download PNG","Links, text, anything"],
-'<label class="f">Link or text</label><input type="text" id="t" placeholder="https://example.com"><div class="cols"><div><label class="f">Code color</label><input type="color" id="fg" value="#17182b" style="height:50px"></div><div><label class="f">Background</label><input type="color" id="bg" value="#ffffff" style="height:50px"></div></div><label class="f">Size</label><select id="sz"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select><div class="row"><button class="btn" id="go">Generate QR Code</button><button class="btn ghost" id="dl">Download PNG</button></div><div class="result" id="out" style="text-align:center"></div>',
-"""var qr=null;function gen(){var v=document.getElementById('t').value.trim();if(!v){toast('Enter a link or text');return;}
-var out=document.getElementById('out');out.innerHTML='';var sz=+document.getElementById('sz').value;qr=new QRCode(out,{text:v,width:sz,height:sz,colorDark:document.getElementById('fg').value,colorLight:document.getElementById('bg').value,correctLevel:QRCode.CorrectLevel.M});var el=out.querySelector('img,canvas');if(el){el.style.maxWidth='320px';el.style.width='100%';el.style.height='auto';el.style.borderRadius='12px';}}
-document.getElementById('go').onclick=gen;document.getElementById('t').value='https://example.com';gen();
-document.getElementById('dl').onclick=function(){var img=document.querySelector('#out img');var c=document.querySelector('#out canvas');
-if(c){c.toBlob(function(b){downloadBlob(b,'qr-code.png')});}else if(img){fetch(img.src).then(function(r){return r.blob()}).then(function(b){downloadBlob(b,'qr-code.png')});}else toast('Generate a QR code first');};""",
-[("Do these QR codes expire?","No. The data is inside the code itself, so it works forever."),("Can I use it commercially?","Yes, the QR codes you create are yours to use anywhere.")])
+T("qr-code-generator","QR Code Generator","Generators","qr","Create a QR code for a link, Wi-Fi, WhatsApp, email or text and download it crisp.",
+"Generate QR codes online for free for links, Wi-Fi, WhatsApp chats, email, SMS and contact cards. Download a crisp high-resolution PNG up to 2048 px or a vector SVG. Codes are created in your browser and never expire.",
+["URL, Wi-Fi, WhatsApp, email, SMS, vCard","Crisp PNG up to 2048 px and vector SVG","Logo, frame text and quiet-zone margin"],
+'''<label class="f">QR type</label><select id="qtype"><option value="url">Link / URL</option><option value="text">Plain text</option><option value="wifi">Wi-Fi network</option><option value="whatsapp">WhatsApp chat</option><option value="email">Email</option><option value="sms">SMS</option><option value="vcard">Contact card (vCard)</option><option value="geo">Location</option></select>
+<div id="qfields"></div>
+<div class="cols"><div><label class="f">Code color</label><input type="color" id="fg" value="#17182b" style="height:50px"></div>
+<div><label class="f">Background</label><input type="color" id="bg" value="#ffffff" style="height:50px"></div>
+<div><label class="f">PNG size</label><select id="sz"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option><option value="2048">2048 px print</option></select></div>
+<div><label class="f">Error correction</label><select id="ec"><option value="L">L low, smallest code</option><option value="M" selected>M medium</option><option value="Q">Q high</option><option value="H">H highest, best with logo</option></select></div>
+<div><label class="f">Quiet-zone margin (modules)</label><input type="number" id="margin" value="4" min="0" max="12"></div>
+<div><label class="f">Frame text below (optional)</label><input type="text" id="frame" placeholder="Scan me"></div></div>
+<label class="f">Center logo (optional, PNG/JPG)</label><input type="file" id="logo" accept="image/*">
+<div class="result qr-warn" id="warn" aria-live="polite"></div>
+<div class="row"><button class="btn" id="go">Generate QR Code</button><button class="btn ghost" id="dl">Download PNG</button><button class="btn ghost" id="dlsvg">Download SVG</button><button class="btn ghost" id="copyimg">Copy Image</button></div>
+<div class="result" id="out" style="text-align:center"></div>''',
+"""var FIELDS={
+url:[['url','Link','https://example.com']],
+text:[['text','Text','Hello from ToolNest']],
+wifi:[['ssid','Wi-Fi name (SSID)','MyNetwork'],['pass','Password',''],['enc','Security: WPA, WEP or nopass','WPA']],
+whatsapp:[['phone','WhatsApp number with country code','923001234567'],['msg','Prefilled message','Assalam o Alaikum']],
+email:[['to','Email address','hello@example.com'],['subject','Subject',''],['body','Message','']],
+sms:[['phone','Phone number','+923001234567'],['msg','Message','']],
+vcard:[['name','Full name',''],['phone','Phone',''],['email','Email',''],['org','Organization',''],['url','Website','']],
+geo:[['lat','Latitude','31.5204'],['lng','Longitude','74.3587']]};
+var logoImg=null,lastQR=null,lastPayload='';
+function renderFields(){var type=document.getElementById('qtype').value;
+document.getElementById('qfields').innerHTML=FIELDS[type].map(function(f){
+return '<label class="f">'+f[1]+'</label><input type="text" id="qf-'+f[0]+'" placeholder="'+f[2]+'">';}).join('');
+document.querySelectorAll('#qfields input').forEach(function(n){n.oninput=gen;});}
+function fv(id){var n=document.getElementById('qf-'+id);return n?n.value.trim():'';}
+function escQR(s){return s.replace(/([\\;,:"])/g,'\\$1');}
+function payload(){var type=document.getElementById('qtype').value;
+if(type==='url'){var u=fv('url');return u&&!/^https?:\\/\\//i.test(u)&&u.indexOf('.')>-1?'https://'+u:u;}
+if(type==='text')return fv('text');
+if(type==='wifi')return 'WIFI:T:'+(fv('enc')||'WPA')+';S:'+escQR(fv('ssid'))+';P:'+escQR(fv('pass'))+';;';
+if(type==='whatsapp'){var p=fv('phone').replace(/[^0-9]/g,'');
+return 'https://wa.me/'+p+(fv('msg')?'?text='+encodeURIComponent(fv('msg')):'');}
+if(type==='email')return 'mailto:'+fv('to')+'?subject='+encodeURIComponent(fv('subject'))+'&body='+encodeURIComponent(fv('body'));
+if(type==='sms')return 'SMSTO:'+fv('phone')+':'+fv('msg');
+if(type==='geo')return 'geo:'+fv('lat')+','+fv('lng');
+if(type==='vcard')return 'BEGIN:VCARD\\nVERSION:3.0\\nFN:'+fv('name')+'\\nTEL:'+fv('phone')+'\\nEMAIL:'+fv('email')+'\\nORG:'+fv('org')+'\\nURL:'+fv('url')+'\\nEND:VCARD';
+return '';}
+function lum(hex){var c=[1,3,5].map(function(i){var v=parseInt(hex.slice(i,i+2),16)/255;
+return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});
+return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function contrast(a,b){var x=lum(a),y=lum(b);
+return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+function gen(){var out=document.getElementById('out'),warn=document.getElementById('warn');
+var text=payload();lastPayload=text;
+if(!text){out.innerHTML='<p class="muted">Fill the fields above to generate your QR code.</p>';warn.innerHTML='';lastQR=null;return;}
+var fg=document.getElementById('fg').value,bg=document.getElementById('bg').value;
+var ec=document.getElementById('ec').value,notes=[];
+var ratio=contrast(fg,bg);
+if(ratio<3)notes.push('⚠ Low contrast ('+ratio.toFixed(1)+':1). Many scanners will fail. Use a dark code on a light background.');
+else if(lum(fg)>lum(bg))notes.push('⚠ Code is lighter than the background. Some scanners cannot read inverted QR codes.');
+if(logoImg&&ec!=='H'){ec='H';notes.push('Error correction raised to H automatically because a logo covers the center.');}
+var margin=Math.max(0,Math.min(12,+document.getElementById('margin').value||0));
+if(margin<2)notes.push('⚠ Margin under 2 modules can make scanning unreliable. 4 is standard.');
+warn.innerHTML=notes.length?'<div class="issue">'+notes.join('<br>')+'</div>':'';
+try{
+if(typeof qrcode==='undefined')throw new Error('QR library still loading. Wait a moment and press Generate.');
+if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])
+qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+var qr=qrcode(0,ec);qr.addData(text,'Byte');qr.make();lastQR=qr;
+var count=qr.getModuleCount(),size=+document.getElementById('sz').value;
+var scale=Math.max(1,Math.floor(size/(count+margin*2)));
+var dim=scale*(count+margin*2);
+var frame=document.getElementById('frame').value.trim();
+var frameH=frame?Math.round(dim*0.16):0;
+var c=document.createElement('canvas');c.width=dim;c.height=dim+frameH;c.className='qr-crisp';
+var ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle=fg;
+for(var r=0;r<count;r++)for(var col=0;col<count;col++)
+if(qr.isDark(r,col))ctx.fillRect((col+margin)*scale,(r+margin)*scale,scale,scale);
+if(logoImg){var ls=dim*0.22,x=(dim-ls)/2,y=(dim-ls)/2,pad=ls*0.12;
+ctx.fillStyle=bg;ctx.beginPath();
+if(ctx.roundRect)ctx.roundRect(x-pad,y-pad,ls+pad*2,ls+pad*2,ls*0.18);else ctx.rect(x-pad,y-pad,ls+pad*2,ls+pad*2);
+ctx.fill();ctx.drawImage(logoImg,x,y,ls,ls);}
+if(frame){ctx.fillStyle=fg;ctx.font='700 '+Math.round(frameH*0.52)+'px Arial';
+ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(frame,dim/2,dim+frameH/2);}
+out.innerHTML='';out.appendChild(c);
+out.insertAdjacentHTML('beforeend','<p class="muted">'+count+'×'+count+' modules · PNG '+dim+'×'+(dim+frameH)+' px · error correction '+ec+' · contrast '+ratio.toFixed(1)+':1</p>');
+}catch(e){
+lastQR=null;
+var bytes=new Blob([text]).size;
+out.innerHTML='<div class="errbox">Could not create this QR code: '+((e&&e.message)||e)+
+'. Your content is '+bytes+' bytes. Shorten the text, or lower error correction to L for more capacity.</div>';}}
+document.getElementById('qtype').onchange=function(){renderFields();gen();};
+['fg','bg','sz','ec','margin','frame'].forEach(function(id){
+document.getElementById(id).oninput=gen;document.getElementById(id).onchange=gen;});
+document.getElementById('logo').onchange=function(){var f=this.files[0];
+if(!f){logoImg=null;gen();return;}
+var img=new Image();img.onload=function(){logoImg=img;gen();};
+img.onerror=function(){toast('Could not read that logo image');};
+img.src=URL.createObjectURL(f);};
+document.getElementById('go').onclick=gen;
+document.getElementById('dl').onclick=function(){var c=document.querySelector('#out canvas');
+if(!c){toast('Generate a QR code first');return;}
+c.toBlob(function(b){downloadBlob(b,'qr-code.png');},'image/png');};
+document.getElementById('copyimg').onclick=async function(){var c=document.querySelector('#out canvas');
+if(!c){toast('Generate a QR code first');return;}
+try{var blob=await new Promise(function(r){c.toBlob(r,'image/png');});
+await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+toast('QR image copied ✓');}catch(e){toast('Copy image not supported here, use Download PNG');}};
+document.getElementById('dlsvg').onclick=function(){
+if(!lastQR){toast('Generate a QR code first');return;}
+var fg=document.getElementById('fg').value,bg=document.getElementById('bg').value;
+var margin=Math.max(0,Math.min(12,+document.getElementById('margin').value||0));
+var count=lastQR.getModuleCount(),dim=count+margin*2;
+var frame=document.getElementById('frame').value.trim();
+var frameH=frame?Math.round(dim*0.16):0;
+var path='';
+for(var r=0;r<count;r++)for(var col=0;col<count;col++)
+if(lastQR.isDark(r,col))path+='M'+(col+margin)+' '+(r+margin)+'h1v1h-1z';
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+dim+' '+(dim+frameH)+'">'+
+'<rect width="'+dim+'" height="'+(dim+frameH)+'" fill="'+bg+'"/>'+
+'<path d="'+path+'" fill="'+fg+'"/>'+
+(frame?'<text x="'+(dim/2)+'" y="'+(dim+frameH*0.68)+'" font-family="Arial" font-weight="700" font-size="'+(frameH*0.52)+'" fill="'+fg+'" text-anchor="middle">'+frame.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>':'')+
+'</svg>';
+downloadBlob(new Blob([svg],{type:'image/svg+xml'}),'qr-code.svg');};
+renderFields();
+var first=document.getElementById('qf-url');if(first)first.value='https://example.com';
+gen();""",
+[("Do these QR codes expire?","No. The data is inside the code itself, so it works forever."),("Can I use it commercially?","Yes, the QR codes you create are yours to use anywhere."),("Why will my QR code not scan?","Use a dark code on a light background, keep the 4-module quiet-zone margin, and avoid very long text which makes modules tiny. This tool warns you about low contrast."),("PNG or SVG?","PNG up to 2048 px suits print. SVG is vector and stays perfectly sharp at any size.")])
 T("password-generator","Password Generator","Generators","lock","Create strong, random passwords with one click.",
 "Generate strong random passwords online for free using your browser secure random generator. Choose length and character types. Passwords are never sent anywhere.",
 ["Cryptographically secure random","Length 8 to 64","Never leaves your device"],
@@ -1084,14 +1198,7 @@ document.getElementById('copy').onclick=function(){copyText(document.getElementB
 validate();""",
 [("How do I find the error?","The message shows the line and column where parsing failed. Common causes are trailing commas, single quotes and unquoted keys.")])
 
-CDN={"pdf-merge":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
-"pdf-split":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
-"pdf-to-images":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>',
-"qr-code-generator":'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>',
-"markdown-to-html":'<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>',
-"pdf-rotate":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
-"image-to-pdf":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>',
-"pdf-compressor":'<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>'}
+CDN={"pdf-merge": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "pdf-split": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "pdf-to-images": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "pdf-rotate": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "image-to-pdf": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script>", "pdf-compressor": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "qr-code-generator": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js\"></script>", "markdown-to-html": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js\"></script>", "image-compressor": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-resizer": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-converter": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-watermark": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "favicon-generator": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>"}
 def head(title,desc,path,tool=""):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
@@ -1119,7 +1226,7 @@ def footer():
 <div><h4>Categories</h4><ul>{catlinks}</ul></div>
 <div><h4>Generators</h4><ul>{genlinks}</ul></div></div>
 <div class="copy">© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
-<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>'''
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script><script src="assets/advanced.js"></script></body></html>'''
 def tool_page(t):
     slug,title,cat,icon,desc,summary,takes,ui,js,faqs=t
     faq_schema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
