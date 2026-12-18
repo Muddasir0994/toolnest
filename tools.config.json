@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "site": {
+    "name": "ToolNest",
+    "proPrice": "$4.99/month",
+    "adminPasswordHash": "34130fada05f82baa424398d3def64b9895ab331ec0cea7591314716d8befa40"
+  },
+  "tiers": {
+    "guest": {
+      "label": "Guest",
+      "maxFileMB": 50,
+      "dailyUses": null
+    },
+    "free": {
+      "label": "Free Account",
+      "maxFileMB": 100,
+      "dailyUses": null
+    },
+    "pro": {
+      "label": "Pro",
+      "maxFileMB": 500,
+      "dailyUses": null
+    }
+  },
+  "tools": {
+    "pdf-merge": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 1,
+      "category": "PDF Tools",
+      "title": "PDF Merge",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "pdf-split": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 2,
+      "category": "PDF Tools",
+      "title": "PDF Split",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "pdf-to-images": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 3,
+      "category": "PDF Tools",
+      "title": "PDF to Images",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-compressor": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 4,
+      "category": "Image Tools",
+      "title": "Image Compressor",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-resizer": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 5,
+      "category": "Image Tools",
+      "title": "Image Resizer",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-converter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 6,
+      "category": "Image Tools",
+      "title": "JPG to PNG Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "word-counter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 7,
+      "category": "Text Tools",
+      "title": "Word Counter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "online-notepad": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 8,
+      "category": "Text Tools",
+      "title": "Online Notepad",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "case-converter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 9,
+      "category": "Text Tools",
+      "title": "Text Case Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "remove-duplicate-lines": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 10,
+      "category": "Text Tools",
+      "title": "Remove Duplicate Lines",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "lorem-ipsum-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 11,
+      "category": "Generators",
+      "title": "Lorem Ipsum Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "diff-checker": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 12,
+      "category": "Text Tools",
+      "title": "Diff Checker",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "json-formatter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 13,
+      "category": "Developer Tools",
+      "title": "JSON Formatter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "base64-encode-decode": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 14,
+      "category": "Developer Tools",
+      "title": "Base64 Encode / Decode",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "url-encode-decode": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 15,
+      "category": "Developer Tools",
+      "title": "URL Encode / Decode",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "markdown-to-html": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 16,
+      "category": "Developer Tools",
+      "title": "Markdown to HTML",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "qr-code-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 17,
+      "category": "Generators",
+      "title": "QR Code Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "password-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 18,
+      "category": "Generators",
+      "title": "Password Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "age-calculator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 19,
+      "category": "Calculators",
+      "title": "Age Calculator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "percentage-calculator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 20,
+      "category": "Calculators",
+      "title": "Percentage Calculator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "bmi-calculator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 21,
+      "category": "Calculators",
+      "title": "BMI Calculator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "unit-converter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 22,
+      "category": "Calculators",
+      "title": "Unit Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "color-picker": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 23,
+      "category": "Generators",
+      "title": "Color Picker",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "character-counter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 24,
+      "category": "Text Tools",
+      "title": "Character Counter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "pdf-rotate": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 25,
+      "category": "PDF Tools",
+      "title": "PDF Rotate",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-to-pdf": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 26,
+      "category": "PDF Tools",
+      "title": "Image to PDF",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "favicon-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 27,
+      "category": "Image Tools",
+      "title": "Favicon Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "hash-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 28,
+      "category": "Developer Tools",
+      "title": "Hash Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "uuid-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 29,
+      "category": "Developer Tools",
+      "title": "UUID Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "timestamp-converter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 30,
+      "category": "Developer Tools",
+      "title": "Timestamp Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "json-to-csv": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 31,
+      "category": "Developer Tools",
+      "title": "JSON to CSV Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "regex-tester": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 32,
+      "category": "Developer Tools",
+      "title": "Regex Tester",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "gradient-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 33,
+      "category": "Developer Tools",
+      "title": "CSS Gradient Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "box-shadow-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 34,
+      "category": "Developer Tools",
+      "title": "Box Shadow Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "meta-tag-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 35,
+      "category": "Developer Tools",
+      "title": "Meta Tag Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "slug-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 36,
+      "category": "Text Tools",
+      "title": "URL Slug Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "word-frequency": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 37,
+      "category": "Text Tools",
+      "title": "Word Frequency Counter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "find-and-replace": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 38,
+      "category": "Text Tools",
+      "title": "Find and Replace",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "sort-lines": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 39,
+      "category": "Text Tools",
+      "title": "Sort Lines &amp; Clean Text",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    }
+  }
+}
