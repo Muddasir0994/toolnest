@@ -34,7 +34,7 @@
 </div></main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What format is the output?", "acceptedAnswer": {"@type": "Answer", "text": "PNG, so quality stays sharp at the new size."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Resizer", "url": "https://toolnest.onrender.com/image-resizer.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script>var file=null,ratio=1;var drop=document.getElementById('drop'),inp=document.getElementById('files');drop.onclick=function(){inp.click()};
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script>var file=null,ratio=1;var drop=document.getElementById('drop'),inp=document.getElementById('files');drop.onclick=function(){inp.click()};
 inp.onchange=function(){file=inp.files[0];if(!file)return;var img=new Image();img.onload=function(){ratio=img.naturalWidth/img.naturalHeight;document.getElementById('w').value=img.naturalWidth;document.getElementById('h').value=img.naturalHeight;document.getElementById('out').textContent='Original: '+img.naturalWidth+' x '+img.naturalHeight+' px';};img.src=URL.createObjectURL(file);};
 document.getElementById('w').oninput=function(){if(document.getElementById('lock').checked&&this.value)document.getElementById('h').value=Math.round(this.value/ratio)};
 document.getElementById('h').oninput=function(){if(document.getElementById('lock').checked&&this.value)document.getElementById('w').value=Math.round(this.value*ratio)};
@@ -47,4 +47,4 @@ var img=new Image();img.onload=function(){var c=document.createElement('canvas')
 <div><h4>Categories</h4><ul><li><a href="index.html#calculators">Calculators</a></li><li><a href="index.html#developer-tools">Developer Tools</a></li><li><a href="index.html#generators">Generators</a></li><li><a href="index.html#image-tools">Image Tools</a></li><li><a href="index.html#pdf-tools">PDF Tools</a></li><li><a href="index.html#text-tools">Text Tools</a></li></ul></div>
 <div><h4>Generators</h4><ul><li><a href="lorem-ipsum-generator.html">Lorem Ipsum Generator</a></li><li><a href="qr-code-generator.html">QR Code Generator</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="color-picker.html">Color Picker</a></li></ul></div></div>
 <div class="copy">© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
-<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script><script src="assets/advanced.js"></script></body></html>
