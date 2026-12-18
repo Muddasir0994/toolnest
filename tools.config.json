@@ -694,6 +694,18 @@
         "maxFileMB": null,
         "dailyUses": null
       }
+    },
+    "temp-mail": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 57,
+      "category": "Generators",
+      "title": "Temp Mail",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
     }
   }
 }
