@@ -1,7 +1,7 @@
 # ToolNest
 
 Free online tools that run entirely in the browser. Built by `build.py` into
-static HTML (54 tools + hub + admin), hosted on GitHub Pages.
+static HTML (59 tools + hub + admin), hosted on GitHub Pages.
 
 ## Layers system (tiers, locking, limits)
 

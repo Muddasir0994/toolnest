@@ -112,7 +112,7 @@
       "enabled": true,
       "featured": true,
       "order": 8,
-      "category": "Text Tools",
+      "category": "Utility Tools",
       "title": "Online Notepad",
       "limits": {
         "maxFileMB": null,
@@ -208,7 +208,7 @@
       "enabled": true,
       "featured": false,
       "order": 16,
-      "category": "Developer Tools",
+      "category": "Text Tools",
       "title": "Markdown to HTML",
       "limits": {
         "maxFileMB": null,
@@ -292,7 +292,7 @@
       "enabled": true,
       "featured": false,
       "order": 23,
-      "category": "Generators",
+      "category": "Utility Tools",
       "title": "Color Picker",
       "limits": {
         "maxFileMB": null,
@@ -412,7 +412,7 @@
       "enabled": true,
       "featured": false,
       "order": 33,
-      "category": "Developer Tools",
+      "category": "Generators",
       "title": "CSS Gradient Generator",
       "limits": {
         "maxFileMB": null,
@@ -424,7 +424,7 @@
       "enabled": true,
       "featured": false,
       "order": 34,
-      "category": "Developer Tools",
+      "category": "Generators",
       "title": "Box Shadow Generator",
       "limits": {
         "maxFileMB": null,
@@ -700,8 +700,32 @@
       "enabled": true,
       "featured": true,
       "order": 57,
-      "category": "Generators",
+      "category": "Utility Tools",
       "title": "Temp Mail",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "online-timer": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 58,
+      "category": "Utility Tools",
+      "title": "Online Timer & Stopwatch",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "tally-counter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 59,
+      "category": "Utility Tools",
+      "title": "Tally Counter",
       "limits": {
         "maxFileMB": null,
         "dailyUses": null

@@ -41,7 +41,7 @@ s, new_tree = api("POST", f"/repos/{OWNER}/{REPO}/git/trees",
 print("tree", s, new_tree.get("sha", "")[:8] if isinstance(new_tree, dict) else new_tree)
 if s not in (200, 201): sys.exit(1)
 s, new_commit = api("POST", f"/repos/{OWNER}/{REPO}/git/commits", {
-    "message": "ToolNest: design tarteeb aur tawazun, rang mehdood, animation naram",
+    "message": "ToolNest: navbar header footer categories proper, Timer aur Counter tools, kul 59",
     "tree": new_tree["sha"], "parents": [head_sha]})
 print("commit", s, new_commit.get("sha", "")[:8] if isinstance(new_commit, dict) else new_commit)
 if s not in (200, 201): sys.exit(1)

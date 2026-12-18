@@ -49,13 +49,13 @@ m.querySelector('.modal-x').onclick=close;m.onclick=function(e){if(e.target===m)
 m.querySelector('#tnProSoon').onclick=function(){toast('Thanks! Pro launch updates coming soon.');close();};
 m.querySelector('#tnProPreview').onclick=function(){localStorage.setItem('tn-user-tier','pro');toast('Pro preview on (testing only)');location.reload();};}
 window.TN_LAYERS.showUpgrade=showUpgrade;
-function planChip(){var nav=document.querySelector('.nav nav');if(!nav||document.getElementById('tnPlan'))return;
+function planChip(){var nav=document.querySelector('.nav-actions');if(!nav||document.getElementById('tnPlan'))return;
 var t=userTier();var b=document.createElement('button');b.id='tnPlan';b.className='iconbtn plan-'+t;
 b.textContent=t==='pro'?'★ Pro':t==='free'?'Free Account':'Guest';
 b.title='Your plan. Click for Pro details.';
 b.onclick=function(){if(userTier()==='pro'){if(confirm('Pro preview is on. Turn it off and return to Guest?')){localStorage.setItem('tn-user-tier','guest');location.reload();}}else showUpgrade();};
-nav.insertBefore(b,nav.firstChild);}
-function badgeCards(){document.querySelectorAll('#grid .card').forEach(function(card){
+var tb=document.getElementById('themeBtn');nav.insertBefore(b,tb||nav.firstChild);}
+function badgeCards(){document.querySelectorAll('#allTools .card').forEach(function(card){
 var slug=card.dataset.slug,c=toolCfg(slug);var media=card.querySelector('.media');
 card.querySelectorAll('.tier-badge,.feat-badge').forEach(function(x){x.remove();});
 card.classList.toggle('is-disabled',c.enabled===false);
@@ -64,14 +64,14 @@ else if(c.tier==='pro')media.insertAdjacentHTML('beforeend','<span class="tier-b
 else if(c.tier==='locked')media.insertAdjacentHTML('beforeend','<span class="tier-badge tb-locked">🔒 Locked</span>');
 if(c.featured)media.insertAdjacentHTML('beforeend','<span class="feat-badge">Featured</span>');});
 /* order */
-var grid=document.getElementById('grid');
-if(grid){[].slice.call(grid.children).sort(function(a,b){return (toolCfg(a.dataset.slug).order||999)-(toolCfg(b.dataset.slug).order||999);}).forEach(function(c){grid.appendChild(c);});}
+document.querySelectorAll('.tool-grid').forEach(function(grid){
+[].slice.call(grid.children).sort(function(a,b){return (toolCfg(a.dataset.slug).order||999)-(toolCfg(b.dataset.slug).order||999);}).forEach(function(c){grid.appendChild(c);});});
 /* featured row */
 var fsec=document.getElementById('featuredSection'),fgrid=document.getElementById('featuredGrid');
 if(fsec&&fgrid){fgrid.innerHTML='';var n=0;
 Object.keys(CFG.tools||{}).filter(function(s){return CFG.tools[s].featured&&CFG.tools[s].enabled!==false;})
 .sort(function(a,b){return (CFG.tools[a].order||999)-(CFG.tools[b].order||999);})
-.forEach(function(slug){var c=document.querySelector('#grid .card[data-slug="'+slug+'"]');if(c){var cl=c.cloneNode(true);cl.classList.add('in');fgrid.appendChild(cl);n++;}});
+.forEach(function(slug){var c=document.querySelector('#allTools .card[data-slug="'+slug+'"]');if(c){var cl=c.cloneNode(true);cl.classList.add('in');fgrid.appendChild(cl);n++;}});
 fsec.classList.toggle('show',n>0);}}
 function apply(){planChip();badgeCards();
 var slug=document.body.dataset.tool;

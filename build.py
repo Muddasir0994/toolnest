@@ -15,8 +15,9 @@ ICONS={
 "qr":'<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="#fff"/><g fill="#17182b"><rect x="14" y="14" width="12" height="12"/><rect x="38" y="14" width="12" height="12"/><rect x="14" y="38" width="12" height="12"/><rect x="34" y="34" width="6" height="6"/><rect x="44" y="40" width="6" height="6"/><rect x="36" y="46" width="6" height="6"/></g><g fill="#fff"><rect x="18" y="18" width="4" height="4"/><rect x="42" y="18" width="4" height="4"/><rect x="18" y="42" width="4" height="4"/></g></svg>',
 "lock":'<svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="30" rx="6" fill="#f59e0b"/><path d="M20 28v-8a12 12 0 0 1 24 0v8" stroke="#fff" stroke-width="6" fill="none"/><circle cx="32" cy="42" r="5" fill="#241b63"/></svg>',
 "mail":'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="7" fill="#fff"/><path d="M8 18l24 19 24-19" stroke="#be185d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="9" fill="#f59e0b"/><text x="50" y="19" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Arial">1</text></svg>',
-"color":'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#ef4444"/><circle cx="42" cy="26" r="7" fill="#f59e0b"/><circle cx="30" cy="42" r="7" fill="#10b981"/><circle cx="44" cy="42" r="5" fill="#5b4bdb"/></svg>'}
-GRAD={"PDF Tools":"linear-gradient(135deg,#dc2626,#f97316)","Image Tools":"linear-gradient(135deg,#059669,#10b981)","Text Tools":"linear-gradient(135deg,#5b4bdb,#8b5cf6)","Developer Tools":"linear-gradient(135deg,#0f766e,#06b6d4)","Calculators":"linear-gradient(135deg,#b45309,#f59e0b)","Generators":"linear-gradient(135deg,#4338ca,#7c3aed)"}
+"color":'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#ef4444"/><circle cx="42" cy="26" r="7" fill="#f59e0b"/><circle cx="30" cy="42" r="7" fill="#10b981"/><circle cx="44" cy="42" r="5" fill="#5b4bdb"/></svg>',
+"utility":'<svg viewBox="0 0 64 64"><path d="M42 8a13 13 0 0 0-12 18L12 44a7 7 0 1 0 10 10l18-18a13 13 0 0 0 18-12l-10 10-9-3-3-9z" fill="#fff"/><circle cx="17" cy="49" r="3.4" fill="#0f766e"/></svg>'}
+GRAD={"PDF Tools":"linear-gradient(135deg,#dc2626,#f97316)","Image Tools":"linear-gradient(135deg,#059669,#10b981)","Text Tools":"linear-gradient(135deg,#5b4bdb,#8b5cf6)","Developer Tools":"linear-gradient(135deg,#0f766e,#06b6d4)","Calculators":"linear-gradient(135deg,#b45309,#f59e0b)","Generators":"linear-gradient(135deg,#4338ca,#7c3aed)","Utility Tools":"linear-gradient(135deg,#0f766e,#14b8a6)"}
 
 _uid=[0]
 def _art(gid,c1,c2,inner):
@@ -73,6 +74,13 @@ def _cat_art():
  '<g fill="#fff"><rect x="89" y="51" width="12" height="12"/><rect x="135" y="51" width="12" height="12"/><rect x="89" y="97" width="12" height="12"/></g>'
  '<circle cx="228" cy="66" r="24" fill="none" stroke="#fde68a" stroke-width="11"/><path d="M244 84l34 34M264 104l14-14M276 116l12-12" stroke="#fde68a" stroke-width="11" stroke-linecap="round"/>'
  '<g fill="#fde68a"><path d="M216 22l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z"/><path d="M282 132l2.6 6.6 6.6 2.6-6.6 2.6-2.6 6.6-2.6-6.6-6.6-2.6 6.6-2.6z"/><circle cx="46" cy="40" r="4"/></g>'),
+"Utility Tools":_art("ga-util","#0f766e","#14b8a6",
+ '<rect x="56" y="34" width="150" height="92" rx="13" fill="#fff"/>'
+ '<path d="M62 46l69 52 69-52" stroke="#0f766e" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+ '<circle cx="232" cy="52" r="25" fill="#f59e0b" stroke="#fff" stroke-width="5"/>'
+ '<text x="232" y="62" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="#fff">1</text>'
+ '<rect x="216" y="92" width="52" height="52" rx="13" fill="rgba(255,255,255,.92)"/>'
+ '<circle cx="232" cy="108" r="8" fill="#ef4444"/><circle cx="252" cy="108" r="8" fill="#f59e0b"/><circle cx="242" cy="128" r="8" fill="#5b4bdb"/>'),
     }
 # slug,title,cat,icon,desc,summary,takeaways,ui,js,faqs
 TOOLS=[]
@@ -154,7 +162,7 @@ document.getElementById('sample').onclick=function(){t.value='ToolNest gives you
 document.getElementById('clear').onclick=function(){t.value='';upd();t.focus();};
 document.getElementById('copy').onclick=function(){copyText(t.value)};""",
 [("How is reading time calculated?","At an average reading speed of 200 words per minute.")])
-T("online-notepad","Online Notepad","Text Tools","text","A simple notepad that auto-saves in your browser.",
+T("online-notepad","Online Notepad","Utility Tools","text","A simple notepad that auto-saves in your browser.",
 "Write notes online with automatic saving in your browser, word count, and one-click download as a text file. No account needed and nothing is uploaded.",
 ["Auto-saves as you type","Download as .txt","Works offline after load"],
 '<label class="f">Title</label><input type="text" id="title" placeholder="My note"><label class="f">Note</label><textarea id="t" style="min-height:300px" placeholder="Start writing..."></textarea><div class="row"><button class="btn" id="dl">Download .txt</button><button class="btn ghost" id="copy">Copy</button><button class="btn ghost" id="clear">Clear</button></div><div class="result" id="out"></div>',
@@ -240,7 +248,7 @@ T("url-encode-decode","URL Encode / Decode","Developer Tools","code","Encode or 
 document.getElementById('dec').onclick=function(){try{document.getElementById('o').value=decodeURIComponent(document.getElementById('t').value)}catch(e){toast('That is not valid URL encoding')}};
 document.getElementById('copy').onclick=function(){copyText(document.getElementById('o').value)};""",
 [("When do I need URL encoding?","When putting text with spaces or symbols inside a link or query string.")])
-T("markdown-to-html","Markdown to HTML","Developer Tools","code","Convert Markdown into clean HTML with live preview.",
+T("markdown-to-html","Markdown to HTML","Text Tools","code","Convert Markdown into clean HTML with live preview.",
 "Convert Markdown to HTML online for free with a live preview. Paste Markdown, see how it renders, and copy the HTML code.",
 ["Live preview","Copy-ready HTML","Headings, lists, links, code"],
 '<label class="f">Markdown</label><textarea id="t" placeholder="# Hello&#10;&#10;This is **bold** text."></textarea><div class="row"><button class="btn" id="copy">Copy HTML</button></div><label class="f">Preview</label><div class="result" id="prev"></div><label class="f">HTML code</label><textarea id="o" readonly></textarea>',
@@ -437,7 +445,7 @@ else r=v*U[cat.value][from.value]/U[cat.value][to.value];
 o.innerHTML='<div class="big">'+v+' '+from.value+' = '+parseFloat(r.toFixed(8))+' '+to.value+'</div>';}
 cat.onchange=fill;from.onchange=upd;to.onchange=upd;document.getElementById('v').oninput=upd;fill();""",
 [("Which units are included?","Meters, miles, feet, kilograms, pounds, Celsius, Fahrenheit, bytes to terabytes and more.")])
-T("color-picker","Color Picker","Generators","color","Pick any color and get HEX, RGB and HSL codes.",
+T("color-picker","Color Picker","Utility Tools","color","Pick any color and get HEX, RGB and HSL codes.",
 "Pick colors online for free and copy HEX, RGB and HSL codes instantly, with a shade palette generated from your color.",
 ["HEX, RGB and HSL","Shade palette","One-click copy"],
 '<label class="f">Choose a color</label><input type="color" id="c" value="#5b4bdb" style="height:64px;padding:4px"><div class="result" id="out"></div><div class="row" id="shades"></div>',
@@ -573,7 +581,7 @@ catch(e){out.innerHTML='<b style="color:#dc2626">Invalid pattern:</b> '+esc(e.me
 ['pat','t'].forEach(function(id){document.getElementById(id).oninput=run});['fg','fi','fm'].forEach(function(id){document.getElementById(id).onchange=run});
 document.getElementById('pat').value=presets.Email;document.getElementById('t').value='Contact ali@example.com or sara@test.org for details.';run();""",
 [("Which regex flavor?","JavaScript regular expressions, the same as in web browsers and Node.")])
-T("gradient-generator","CSS Gradient Generator","Developer Tools","color","Design linear and radial gradients and copy the CSS.",
+T("gradient-generator","CSS Gradient Generator","Generators","color","Design linear and radial gradients and copy the CSS.",
 "Create CSS gradients online for free: pick two or three colors, set the angle, preview live and copy production-ready CSS for your website or app.",
 ["Two or three color stops","Angle control","Copy-ready CSS"],
 '<div class="cols"><div><label class="f">Color 1</label><input type="color" id="c1" value="#5b4bdb" style="height:56px"></div><div><label class="f">Color 2</label><input type="color" id="c2" value="#ec4899" style="height:56px"></div></div><div class="cols"><div><label class="f">Color 3 (optional)</label><input type="color" id="c3" value="#f59e0b" style="height:56px"></div><div><label class="f">Angle: <span id="av">135</span> degrees</label><input type="range" id="ang" min="0" max="360" value="135"></div></div><div class="checks"><label><input type="checkbox" id="use3"> Use third color</label><label><input type="checkbox" id="radial"> Radial</label></div><div id="prev" style="height:180px;border-radius:16px;margin-top:16px;box-shadow:var(--shadow)"></div><label class="f">CSS</label><textarea id="o" readonly style="min-height:80px;font-family:monospace"></textarea><div class="row"><button class="btn" id="copy">Copy CSS</button><button class="btn ghost" id="rand">Random Gradient</button></div>',
@@ -588,7 +596,7 @@ document.getElementById('rand').onclick=function(){function rc(){return '#'+Math
 document.getElementById('c1').value=rc();document.getElementById('c2').value=rc();document.getElementById('ang').value=Math.floor(Math.random()*360);upd();};
 upd();""",
 [("Where do I paste the CSS?","In any element style, for example a hero section or button background.")])
-T("box-shadow-generator","Box Shadow Generator","Developer Tools","color","Design CSS box shadows with sliders and live preview.",
+T("box-shadow-generator","Box Shadow Generator","Generators","color","Design CSS box shadows with sliders and live preview.",
 "Generate CSS box-shadow online for free: adjust offset, blur, spread, color and opacity with sliders, preview on a card, and copy the CSS.",
 ["All shadow controls","Live card preview","Copy-ready CSS"],
 '<div class="cols"><div><label class="f">Horizontal: <span id="xv">0</span>px</label><input type="range" id="x" min="-50" max="50" value="0"><label class="f">Vertical: <span id="yv">18</span>px</label><input type="range" id="y" min="-50" max="50" value="18"><label class="f">Blur: <span id="bv">36</span>px</label><input type="range" id="blur" min="0" max="100" value="36"></div><div><label class="f">Spread: <span id="sv">-12</span>px</label><input type="range" id="spread" min="-50" max="50" value="-12"><label class="f">Opacity: <span id="ov">35</span>%</label><input type="range" id="op" min="0" max="100" value="35"><label class="f">Shadow color</label><input type="color" id="col" value="#3c2da0" style="height:48px"></div></div><div class="checks"><label><input type="checkbox" id="inset"> Inset shadow</label></div><div style="padding:44px 20px;text-align:center"><div id="prev" style="display:inline-block;background:var(--surface);border-radius:18px;padding:34px 54px;font-weight:800">Preview Card</div></div><label class="f">CSS</label><textarea id="o" readonly style="min-height:80px;font-family:monospace"></textarea><div class="row"><button class="btn" id="copy">Copy CSS</button></div>',
@@ -1224,7 +1232,7 @@ T("image-enhancement","Image Enhancement","Image Tools","image","Enhance photos 
 ("Are my photos uploaded?","No. Adjustments, classic upscale and AI upscale all run on your device."),
 ("Can I enhance many photos at once?","Yes. Choose multiple images, set your adjustments, then Batch Download All applies the same settings and gives a ZIP.")])
 
-T("temp-mail","Temp Mail","Generators","mail","Get a free disposable email address and read its inbox instantly.",
+T("temp-mail","Temp Mail","Utility Tools","mail","Get a free disposable email address and read its inbox instantly.",
 "Create a free temporary email address online in one tap and read incoming mail right here, with auto-refresh, custom username, QR code and one-tap code copying. Powered by Guerrilla Mail. Disposable mail is for sign-ups and one-time codes only, never for bank or important accounts, and messages are stored by the third-party mail service, not privately on your device.",
 ["Instant disposable address, no sign-up","Auto-refresh inbox with code copy","Custom username and QR code"],
 '<div class="result" id="note"><b>Disposable email, powered by Guerrilla Mail.</b> Use it for sign-ups and one-time codes you do not want in your real inbox. <b>Never</b> use it for bank, government or important accounts: anyone who knows the address may read it, mail is stored by the Guerrilla Mail service (not private, not on your device), some sites block disposable domains, and one-time codes sometimes never arrive. Addresses last about 60 minutes.</div>\n<div class="cols"><div><label class="f" for="addr">Your temporary email address</label><input type="text" id="addr" readonly value="Creating your address..." style="font-weight:700;font-size:17px">\n<div class="row"><button class="btn" id="copyAddr">Copy Address</button><button class="btn ghost" id="newAddr">New Random Address</button></div>\n<label class="f" for="custom">Custom username (optional)</label><input type="text" id="custom" placeholder="e.g. myname123" maxlength="30" autocomplete="off">\n<div class="row"><button class="btn ghost" id="setCustom">Use This Username</button></div>\n<p class="muted" id="expiry" aria-live="polite"></p></div>\n<div style="text-align:center"><canvas id="qrCv" width="180" height="180" aria-label="QR code of your temporary email address" style="max-width:180px;width:100%;height:auto;background:#fff;border-radius:12px;padding:6px"></canvas><p class="muted">Scan to copy the address on another device</p></div></div>\n<div class="row"><button class="btn" id="refresh">Refresh Inbox</button><span class="muted" id="pollNote" aria-live="polite"></span></div>\n<div class="result" id="status" aria-live="polite">Connecting to Guerrilla Mail...</div>\n<h3>Inbox</h3><div id="inbox"><p class="muted">No messages yet. Give the address above to a site and wait a few seconds.</p></div>\n<div id="msgView" style="display:none"><div class="row"><button class="btn ghost" id="backBtn">Back to Inbox</button><button class="btn ghost" id="delBtn">Delete This Message</button><button class="btn ghost" id="copyCode" style="display:none">Copy Code</button></div>\n<h3 id="msgSubject"></h3><p class="muted" id="msgMeta"></p><div id="msgAtt"></div><div class="result" id="msgBody" style="overflow-wrap:anywhere"></div></div>\n<h3>Previous Addresses (this browser only)</h3><p class="muted">Saved only in this browser so you can reopen a recent inbox. They expire after about 60 minutes and anyone using this browser could open them, so do not use them for anything important.</p><div id="history"><p class="muted">None yet.</p></div>\n<p class="muted">Email service: <a href="https://www.guerrillamail.com" target="_blank" rel="noopener noreferrer">Guerrilla Mail</a>. ToolNest does not receive or store your mail.</p>',
@@ -1233,6 +1241,196 @@ T("temp-mail","Temp Mail","Generators","mail","Get a free disposable email addre
 ("Why did my one-time code not arrive?","Some sites block disposable domains, and some codes are delayed or filtered. Wait a minute, press Refresh Inbox, and if it still does not come, use your real email for that site."),
 ("How long does the address last?","About 60 minutes. Previous addresses are saved only in this browser so you can reopen a recent inbox before it expires."),
 ("Who provides the email service?","Guerrilla Mail. ToolNest only shows the inbox in your browser and does not receive or store your mail. Links in disposable mail can be phishing, so check the sender before tapping.")])
+
+T("online-timer","Online Timer & Stopwatch","Utility Tools","utility","Countdown timer, stopwatch with laps and Pomodoro focus timer.",
+"Free online timer, stopwatch and Pomodoro clock in one tool: set a countdown with presets, time laps with fastest and slowest splits, or run 25/5 focus rounds with an alarm, fullscreen display and screen wake lock. No sign-up, works on mobile.",
+["Timer, stopwatch and Pomodoro in one","Alarm beep and flashing tab title","Fullscreen big display, space to pause"],
+'<div class="mode-tabs" role="tablist" aria-label="Timer mode"><button data-mode="timer" class="on">⏳ Timer</button><button data-mode="stopwatch">⏱ Stopwatch</button><button data-mode="pomodoro">🍅 Pomodoro</button></div>\n<div class="timer-stage"><div class="timer-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="tnRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="13"/><circle class="prog" id="ring" cx="100" cy="100" r="88" fill="none" stroke-width="13" stroke-dasharray="553" stroke-dashoffset="0"/></svg>\n<div class="timer-face"><div class="timer-time" id="display" aria-live="off">05:00</div><div class="timer-label" id="phaseLabel">Countdown timer</div></div></div>\n<div id="timerOpts"><div class="timer-presets"><button data-min="1">1 min</button><button data-min="5">5 min</button><button data-min="10">10 min</button><button data-min="15">15 min</button><button data-min="30">30 min</button><button data-min="60">1 hour</button></div>\n<div class="cols" style="max-width:520px;margin:14px auto 0"><div><label class="f" for="th">Hours</label><input type="number" id="th" min="0" max="99" value="0"></div><div><label class="f" for="tm">Minutes</label><input type="number" id="tm" min="0" max="59" value="5"></div><div><label class="f" for="ts">Seconds</label><input type="number" id="ts" min="0" max="59" value="0"></div></div></div>\n<div id="pomoOpts" style="display:none"><div class="cols" style="max-width:560px;margin:14px auto 0"><div><label class="f" for="pw">Focus minutes</label><input type="number" id="pw" min="1" max="180" value="25"></div><div><label class="f" for="pb">Break minutes</label><input type="number" id="pb" min="1" max="60" value="5"></div><div><label class="f" for="pr">Rounds</label><input type="number" id="pr" min="1" max="20" value="4"></div></div><p class="muted" id="pomoInfo">Round 1 of 4 · Focus</p></div>\n<div class="timer-controls"><button class="btn" id="startBtn">▶ Start</button><button class="btn ghost" id="lapBtn" style="display:none">Lap</button><button class="btn ghost" id="resetBtn">Reset</button><button class="btn ghost" id="fsBtn">⛶ Fullscreen</button></div>\n<div class="checks" style="justify-content:center"><label><input type="checkbox" id="mute"> Mute alarm</label><label><input type="checkbox" id="wake" checked> Keep screen awake</label></div>\n<p class="muted">Press <b>Space</b> to start or pause. The alarm beeps and the tab title flashes when time is up.</p>\n<div class="lap-list" id="laps"></div><div class="row" id="lapActions" style="display:none;justify-content:center"><button class="btn ghost" id="copyLaps">Copy Laps</button></div></div>',
+"""
+var mode='timer',running=false,endAt=0,remainMs=5*60*1000,totalMs=remainMs,elapsedBase=0,startedAt=0,tick=null,laps=[],lastLapAt=0;
+var pomo={phase:'focus',round:1};
+var baseTitle=document.title,flashTimer=null,wakeLock=null;
+function el(id){return document.getElementById(id);}
+function fmt(ms){ms=Math.max(0,Math.round(ms));var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
+var mm=(h>0&&m<10?'0':'')+m,ss=(sec<10?'0':'')+sec;
+if(mode==='stopwatch'){var cs=Math.floor(ms%1000/10);return (h>0?h+':':'')+mm+':'+ss+'.'+(cs<10?'0':'')+cs;}
+return (h>0?h+':':'')+mm+':'+ss;}
+function ringFrac(f){el('ring').style.strokeDashoffset=String(553*(1-Math.max(0,Math.min(1,f))));}
+function draw(){var ms,label;
+if(mode==='stopwatch'){ms=elapsedBase+(running?Date.now()-startedAt:0);label='Stopwatch';
+ringFrac((ms%60000)/60000);}
+else{ms=running?Math.max(0,endAt-Date.now()):remainMs;
+label=mode==='pomodoro'?(pomo.phase==='focus'?'Focus · Round '+pomo.round:'Break · Round '+pomo.round):'Countdown timer';
+ringFrac(totalMs?ms/totalMs:0);}
+el('display').textContent=fmt(ms);el('phaseLabel').textContent=label;
+el('startBtn').textContent=running?'⏸ Pause':((mode==='stopwatch'?elapsedBase>0:remainMs<totalMs)?'▶ Resume':'▶ Start');}
+function beep(){if(el('mute').checked)return;try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+[0,0.35,0.7].forEach(function(d){var o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
+o.frequency.value=880;o.type='sine';var t=ctx.currentTime+d;g.gain.setValueAtTime(0.0001,t);
+g.gain.exponentialRampToValueAtTime(0.35,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+o.start(t);o.stop(t+0.32);});}catch(e){}}
+function flashTitle(msg){stopFlash();var on=false;
+flashTimer=setInterval(function(){document.title=on?baseTitle:msg;on=!on;},700);
+setTimeout(stopFlash,15000);}
+function stopFlash(){if(flashTimer)clearInterval(flashTimer);flashTimer=null;document.title=baseTitle;}
+function wake(on){try{if(on&&el('wake').checked&&navigator.wakeLock){
+navigator.wakeLock.request('screen').then(function(w){wakeLock=w;}).catch(function(){});}
+else if(!on&&wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}}
+function stopTick(){if(tick)clearInterval(tick);tick=null;}
+function finish(){running=false;stopTick();wake(false);remainMs=0;draw();beep();
+if(mode==='pomodoro'){var rounds=Math.max(1,+el('pr').value||4);
+if(pomo.phase==='focus'){pomo.phase='break';setPomo();flashTitle('☕ Break time!');toast('Focus done. Break time!');start();}
+else if(pomo.round<rounds){pomo.round++;pomo.phase='focus';setPomo();flashTitle('🍅 Focus time!');toast('Break over. Round '+pomo.round+' focus.');start();}
+else{pomo={phase:'focus',round:1};setPomo();flashTitle('✅ Pomodoro complete!');toast('All rounds complete. Well done!');}}
+else{flashTitle('⏰ Time is up!');toast('Time is up!');}}
+function loop(){if(mode==='stopwatch'){draw();return;}
+if(Date.now()>=endAt){finish();return;}draw();}
+function start(){stopFlash();
+if(mode==='stopwatch'){startedAt=Date.now();}
+else{if(remainMs<=0)resetTimer(false);endAt=Date.now()+remainMs;}
+running=true;wake(true);stopTick();tick=setInterval(loop,mode==='stopwatch'?31:120);draw();}
+function pause(){if(mode==='stopwatch')elapsedBase+=Date.now()-startedAt;
+else remainMs=Math.max(0,endAt-Date.now());
+running=false;stopTick();wake(false);draw();}
+function setFromInputs(){var h=Math.max(0,+el('th').value||0),m=Math.max(0,+el('tm').value||0),sec=Math.max(0,+el('ts').value||0);
+totalMs=remainMs=Math.max(1000,(h*3600+m*60+sec)*1000);draw();}
+function setPomo(){var mins=pomo.phase==='focus'?Math.max(1,+el('pw').value||25):Math.max(1,+el('pb').value||5);
+totalMs=remainMs=mins*60000;
+el('pomoInfo').textContent='Round '+pomo.round+' of '+Math.max(1,+el('pr').value||4)+' · '+(pomo.phase==='focus'?'Focus':'Break');
+draw();}
+function resetTimer(redraw){running=false;stopTick();wake(false);stopFlash();
+if(mode==='stopwatch'){elapsedBase=0;laps=[];lastLapAt=0;renderLaps();}
+else if(mode==='pomodoro'){pomo={phase:'focus',round:1};setPomo();}
+else setFromInputs();
+if(redraw!==false)draw();}
+function setMode(m){mode=m;running=false;stopTick();wake(false);stopFlash();
+document.querySelectorAll('.mode-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m);});
+el('timerOpts').style.display=m==='timer'?'':'none';
+el('pomoOpts').style.display=m==='pomodoro'?'':'none';
+el('lapBtn').style.display=m==='stopwatch'?'':'none';
+el('laps').style.display=m==='stopwatch'?'':'none';
+el('lapActions').style.display=(m==='stopwatch'&&laps.length)?'':'none';
+resetTimer();}
+document.querySelectorAll('.mode-tabs button').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode);};});
+document.querySelectorAll('.timer-presets button').forEach(function(b){b.onclick=function(){
+var mins=+b.dataset.min;el('th').value=Math.floor(mins/60);el('tm').value=mins%60;el('ts').value=0;
+running=false;stopTick();setFromInputs();};});
+['th','tm','ts'].forEach(function(id){el(id).onchange=function(){if(!running)setFromInputs();};});
+['pw','pb','pr'].forEach(function(id){el(id).onchange=function(){if(!running&&mode==='pomodoro')setPomo();};});
+el('startBtn').onclick=function(){running?pause():start();};
+el('resetBtn').onclick=function(){resetTimer();toast('Reset');};
+el('fsBtn').onclick=function(){var panel=document.querySelector('.panel');
+if(document.fullscreenElement)document.exitFullscreen();
+else if(panel.requestFullscreen)panel.requestFullscreen().catch(function(){toast('Fullscreen not supported here');});};
+function renderLaps(){var box=el('laps');
+el('lapActions').style.display=laps.length?'':'none';
+if(!laps.length){box.innerHTML='';return;}
+var splits=laps.map(function(l,i){return l-(i?laps[i-1]:0);});
+var fast=Math.min.apply(null,splits),slow=Math.max.apply(null,splits);
+box.innerHTML=laps.map(function(l,i){var cls=laps.length>1?(splits[i]===fast?' fast':splits[i]===slow?' slow':''):'';
+var tag=laps.length>1?(splits[i]===fast?' · fastest':splits[i]===slow?' · slowest':''):'';
+return '<div class="lap-row'+cls+'"><b>Lap '+(i+1)+'</b><span>'+fmt(l)+'</span><span class="lap-split">+'+fmt(splits[i])+tag+'</span></div>';}).join('');}
+el('lapBtn').onclick=function(){if(mode!=='stopwatch')return;
+var now=elapsedBase+(running?Date.now()-startedAt:0);
+if(now<=0){toast('Start the stopwatch first');return;}
+laps.push(now);renderLaps();};
+el('copyLaps').onclick=function(){var lines=laps.map(function(l,i){
+return 'Lap '+(i+1)+': '+fmt(l)+' (+'+fmt(l-(i?laps[i-1]:0))+')';});
+copyText(lines.join('\\n'));};
+document.addEventListener('keydown',function(e){
+if(e.code==='Space'&&!/input|textarea|select|button/i.test(document.activeElement.tagName)){
+e.preventDefault();running?pause():start();}});
+document.addEventListener('visibilitychange',function(){
+if(!document.hidden&&running)wake(true);});
+draw();
+""",
+[("Does the timer keep working if I switch tabs?","Yes. It counts from the real clock, so it stays accurate in a background tab, and the tab title flashes when time is up. Browsers may delay the beep in a hidden tab, so keep the tab visible for important timings."),
+("What is Pomodoro mode?","25 minutes of focus, then a 5 minute break, repeated for your chosen rounds. It moves to the next phase automatically and counts your rounds."),
+("Can I keep the screen on?","Yes, tick Keep screen awake and the tool uses the Wake Lock API where the browser supports it, useful for workouts and cooking.")])
+T("tally-counter","Tally Counter","Utility Tools","calc","Tap counter with multiple named counters for tasbeeh, people and stock.",
+"Free online tally counter with a big tap button: count tasbeeh, people, stock or laps with multiple named counters in different colours, custom steps, a running total, history log and CSV export. Counts save on your device, no sign-up.",
+["Multiple named counters, each its own colour","Big tap button with vibration on mobile","Saves automatically, export to CSV"],
+'<div class="row" style="margin-top:0"><button class="btn" id="addCounter">＋ Add Counter</button>\n<button class="btn ghost" id="exportCsv">Export CSV</button><button class="btn ghost" id="copyAll">Copy Counts</button>\n<button class="btn ghost" id="resetAll">Reset All</button></div>\n<div class="checks"><label><input type="checkbox" id="vibrate" checked> Vibrate on tap (mobile)</label></div>\n<p class="muted">Tap the big button to count. The highlighted counter is active: <b>Space</b> or <b>↑</b> adds, <b>↓</b> subtracts. Counters save on this device automatically. Perfect for tasbeeh, counting people, stock and laps.</p>\n<div class="counter-grid" id="counters"></div>\n<div class="counter-total" id="total"></div>\n<h3 style="margin-top:28px">History</h3><div id="history"><p class="muted">No counts yet.</p></div>\n<div class="row"><button class="btn ghost" id="clearHistory">Clear History</button></div>',
+"""
+var COLORS=['linear-gradient(140deg,#5b21b6,#7c3aed)','linear-gradient(140deg,#047857,#10b981)',
+'linear-gradient(140deg,#b45309,#f59e0b)','linear-gradient(140deg,#be123c,#f43f5e)',
+'linear-gradient(140deg,#0f766e,#06b6d4)','linear-gradient(140deg,#1d4ed8,#3b82f6)',
+'linear-gradient(140deg,#a21caf,#d946ef)','linear-gradient(140deg,#334155,#64748b)'];
+var state={counters:[],history:[],active:0};
+try{var saved=JSON.parse(localStorage.getItem('tn-counters')||'null');
+if(saved&&saved.counters&&saved.counters.length)state=saved;}catch(e){}
+if(!state.counters.length)state.counters=[{name:'Counter 1',count:0,step:1,color:0}];
+function el(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem('tn-counters',JSON.stringify(state));}catch(e){}}
+function escH(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function buzz(){if(el('vibrate').checked&&navigator.vibrate)navigator.vibrate(18);}
+function log(name,delta,value){state.history.unshift({t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}),
+name:name,delta:delta,value:value});state.history=state.history.slice(0,100);}
+function render(){var box=el('counters');
+box.innerHTML=state.counters.map(function(c,i){
+return '<div class="counter-card'+(i===state.active?' active':'')+'" data-i="'+i+'" style="background:'+COLORS[c.color%COLORS.length]+'">'
++'<input class="cname" data-name="'+i+'" value="'+escH(c.name)+'" maxlength="40" aria-label="Counter name" placeholder="Name">'
++'<button class="counter-del" data-del="'+i+'" aria-label="Delete counter">✕</button>'
++'<div class="counter-num">'+c.count+'</div>'
++'<button class="counter-tap" data-tap="'+i+'">＋ '+c.step+'</button>'
++'<div class="counter-row"><button data-minus="'+i+'">− '+c.step+'</button>'
++'<input type="number" data-step="'+i+'" value="'+c.step+'" min="1" max="100000" aria-label="Step size">'
++'<button data-reset="'+i+'">Reset</button></div></div>';}).join('');
+var total=state.counters.reduce(function(a,c){return a+c.count;},0);
+el('total').innerHTML='Total of all counters: <b>'+total+'</b>';
+el('history').innerHTML=state.history.length?state.history.slice(0,30).map(function(h){
+return '<div class="lap-row"><b>'+escH(h.t)+'</b><span>'+escH(h.name)+'</span><span class="lap-split">'
++(h.delta>0?'+':'')+h.delta+' → '+h.value+'</span></div>';}).join('')
+:'<p class="muted">No counts yet.</p>';
+box.querySelectorAll('[data-tap]').forEach(function(b){b.onclick=function(){bump(+b.dataset.tap,1);};});
+box.querySelectorAll('[data-minus]').forEach(function(b){b.onclick=function(){bump(+b.dataset.minus,-1);};});
+box.querySelectorAll('[data-reset]').forEach(function(b){b.onclick=function(){var i=+b.dataset.reset;
+if(state.counters[i].count===0)return;
+if(confirm('Reset "'+state.counters[i].name+'" to 0?')){
+log(state.counters[i].name,-state.counters[i].count,0);state.counters[i].count=0;save();render();}};});
+box.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var i=+b.dataset.del;
+if(state.counters.length<2){toast('Keep at least one counter');return;}
+if(confirm('Delete counter "'+state.counters[i].name+'"?')){
+state.counters.splice(i,1);state.active=Math.max(0,Math.min(state.active,state.counters.length-1));
+save();render();}};});
+box.querySelectorAll('[data-name]').forEach(function(inp){inp.onchange=function(){
+state.counters[+inp.dataset.name].name=inp.value.trim()||'Counter';save();render();};
+inp.onfocus=function(){state.active=+inp.dataset.name;};});
+box.querySelectorAll('[data-step]').forEach(function(inp){inp.onchange=function(){
+var v=Math.max(1,Math.min(100000,Math.abs(+inp.value)||1));
+state.counters[+inp.dataset.step].step=v;save();render();};});
+box.querySelectorAll('.counter-card').forEach(function(card){
+card.addEventListener('click',function(){state.active=+card.dataset.i;
+box.querySelectorAll('.counter-card').forEach(function(x){x.classList.toggle('active',+x.dataset.i===state.active);});});});
+save();}
+function bump(i,dir){var c=state.counters[i];if(!c)return;state.active=i;
+var delta=dir*c.step;c.count+=delta;log(c.name,delta,c.count);buzz();render();}
+el('addCounter').onclick=function(){if(state.counters.length>=12){toast('Maximum 12 counters');return;}
+state.counters.push({name:'Counter '+(state.counters.length+1),count:0,step:1,
+color:state.counters.length%COLORS.length});
+state.active=state.counters.length-1;render();
+var names=document.querySelectorAll('.cname');var last=names[names.length-1];
+if(last){last.focus();last.select();}};
+el('resetAll').onclick=function(){if(confirm('Reset ALL counters to 0?')){
+state.counters.forEach(function(c){if(c.count)log(c.name,-c.count,0);c.count=0;});render();toast('All counters reset');}};
+el('clearHistory').onclick=function(){state.history=[];render();};
+el('copyAll').onclick=function(){copyText(state.counters.map(function(c){
+return c.name+': '+c.count;}).join('\\n'));};
+el('exportCsv').onclick=function(){var rows=[['Counter','Count','Step']].concat(
+state.counters.map(function(c){return [c.name,c.count,c.step];}));
+var csv=rows.map(function(r){return r.map(function(x){
+return '"'+String(x).replace(/"/g,'""')+'"';}).join(',');}).join('\\n');
+downloadBlob(new Blob([csv],{type:'text/csv'}),'counters.csv');};
+document.addEventListener('keydown',function(e){
+if(/input|textarea|select/i.test(document.activeElement.tagName))return;
+if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();bump(state.active,1);}
+else if(e.key==='ArrowDown'){e.preventDefault();bump(state.active,-1);}});
+render();
+""",
+[("Can I use it as a tasbeeh counter?","Yes. Rename a counter to your zikr, tap the big button for each count, and add more counters for different azkar. Counts save on your device."),
+("Are my counts saved if I close the page?","Yes, counters and history are stored in your browser on this device and restored when you return."),
+("Can I count more than one thing at once?","Yes, add up to 12 counters, each with its own name, colour and step size, and see the total of all counters.")])
 
 CDN={"pdf-merge": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "pdf-split": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "pdf-to-images": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "pdf-rotate": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "image-to-pdf": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script>", "pdf-compressor": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js\"></script><script src=\"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js\"></script>", "qr-code-generator": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js\"></script>", "markdown-to-html": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js\"></script>", "image-compressor": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-resizer": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-converter": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-watermark": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "favicon-generator": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "image-enhancement": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js\"></script>", "temp-mail": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js\"></script>"}
 def head(title,desc,path,tool=""):
@@ -1249,23 +1447,86 @@ def head(title,desc,path,tool=""):
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,{html.escape(LOGO,quote=True)}">
 <link rel="stylesheet" href="assets/style.css"></head><body data-tool="{tool}">'''
-def header():
-    return f'''<header class="site"><div class="wrap nav"><a class="logo" href="index.html">{logo()}<span>Tool<em>Nest</em><small>Free online tools</small></span></a>
-<nav><a href="index.html">All Tools</a><a href="index.html#generators">Generators</a><a href="index.html#developer-tools">Developer</a><a href="index.html#pdf-tools">PDF</a><a href="index.html#image-tools">Images</a><a href="index.html#text-tools">Text</a>
-<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">🌙 Dark</button></nav></div></header>'''
+
+# name, slug, icon, short description (order = display order everywhere)
+CATS=[
+ ("PDF Tools","pdf-tools","pdf","Merge, split, rotate and compress PDF files"),
+ ("Image Tools","image-tools","image","Compress, resize, crop and enhance photos"),
+ ("Text Tools","text-tools","text","Count, clean, convert and compare text"),
+ ("Developer Tools","developer-tools","code","JSON, encoding, regex, hash and code tools"),
+ ("Calculators","calculators","calc","Age, BMI, GPA, currency and unit maths"),
+ ("Generators","generators","qr","QR codes, passwords, gradients and shadows"),
+ ("Utility Tools","utility-tools","utility","Temp mail, notepad and everyday helpers"),
+]
+CAT_SLUG={c[0]:c[1] for c in CATS}
+def cat_count(name): return sum(1 for t in TOOLS if t[2]==name)
+def cat_link(name): return f"index.html?cat={CAT_SLUG[name]}#all-tools"
+def header(active=""):
+    mega="".join(
+      f'<a class="mega-item{" on" if active==name else ""}" href="{cat_link(name)}">'
+      f'<span class="mega-ic" style="background:{GRAD[name]}">{ICONS[icon]}</span>'
+      f'<span class="mega-tx"><b>{name}</b><small>{desc}</small></span>'
+      f'<span class="mega-n">{cat_count(name)}</span></a>'
+      for name,slug,icon,desc in CATS)
+    drawer_cats="".join(
+      f'<a class="drawer-cat{" on" if active==name else ""}" href="{cat_link(name)}">'
+      f'<span class="mega-ic" style="background:{GRAD[name]}">{ICONS[icon]}</span>{name}'
+      f'<span class="mega-n">{cat_count(name)}</span></a>'
+      for name,slug,icon,desc in CATS)
+    def on(key): return ' class="on" aria-current="page"' if active==key else ""
+    cat_on=' class="navdrop-btn on"' if active in CAT_SLUG else ' class="navdrop-btn"'
+    return f'''<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html" aria-label="ToolNest home">{logo()}<span>Tool<em>Nest</em><small>Free online tools</small></span></a>
+<nav class="mainnav" aria-label="Main">
+<a href="index.html"{on("home")}>Home</a>
+<div class="navdrop"><button{cat_on} id="catBtn" aria-haspopup="true" aria-expanded="false">Categories <span aria-hidden="true">▾</span></button>
+<div class="mega" role="menu" aria-label="Tool categories">{mega}
+<a class="mega-all" href="index.html#all-tools">Browse all {len(TOOLS)} tools →</a></div></div>
+<a href="index.html#featuredSection">Popular</a>
+<a href="about.html"{on("about")}>About</a>
+<a href="contact.html"{on("contact")}>Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="iconbtn icon-only" id="navSearch" aria-label="Search tools" title="Search tools">⌕</button>
+<a class="iconbtn admin-link" href="admin.html" title="Admin panel">⚙<span> Admin</span></a>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">🌙 Dark</button>
+<button class="iconbtn icon-only burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+</div></div>
+<div class="drawer" id="drawer" hidden>
+<nav aria-label="Mobile">
+<a href="index.html"{on("home")}>Home</a>
+<a href="index.html#featuredSection">★ Popular Tools</a>
+<a href="index.html#all-tools">All {len(TOOLS)} Tools</a>
+<div class="drawer-head">Categories</div>{drawer_cats}
+<div class="drawer-head">Company</div>
+<a href="about.html"{on("about")}>About</a>
+<a href="privacy.html"{on("privacy")}>Privacy</a>
+<a href="contact.html"{on("contact")}>Contact</a>
+<a href="admin.html">⚙ Admin Panel</a>
+</nav></div></header>'''
 def footer():
-    cats=sorted(set(t[2] for t in TOOLS))
-    links="".join(f'<li><a href="{t[0]}.html">{t[1]}</a></li>' for t in TOOLS[:6])
-    genlinks="".join(f'<li><a href="{t[0]}.html">{t[1]}</a></li>' for t in TOOLS if t[2]=="Generators")
-    catlinks="".join(f'<li><a href="index.html#{c.lower().replace(" ","-")}">{c}</a></li>' for c in cats)
+    pop=["pdf-merge","background-remover","qr-code-generator","image-compressor","temp-mail","word-counter","password-generator"]
+    by_slug={t[0]:t for t in TOOLS}
+    links="".join(f'<li><a href="{x}.html">{by_slug[x][1]}</a></li>' for x in pop if x in by_slug)
+    catlinks="".join(
+      f'<li><a href="{cat_link(name)}"><span class="foot-dot" style="background:{GRAD[name]}"></span>{name}'
+      f'<span class="foot-n">{cat_count(name)}</span></a></li>' for name,slug,icon,desc in CATS)
     return f'''<footer class="site"><div class="wrap"><div class="foot-grid">
-<div><a class="logo" href="index.html">{logo()}<span>Tool<em>Nest</em><small>Free online tools</small></span></a>
+<div class="foot-brand"><a class="logo" href="index.html">{logo()}<span>Tool<em>Nest</em><small>Free online tools</small></span></a>
 <p>Free online tools that run in your browser. Your files are never uploaded, so your documents and images stay private.</p>
-<div class="foot-badges"><span>{len(TOOLS)} free tools</span><span>No sign-up</span><span>100% private</span></div></div>
+<div class="foot-badges"><span>{len(TOOLS)} free tools</span><span>{len(CATS)} categories</span><span>No sign-up</span><span>100% private</span></div></div>
+<div><h4>Categories</h4><ul class="foot-cats">{catlinks}</ul></div>
 <div><h4>Popular Tools</h4><ul>{links}</ul></div>
-<div><h4>Categories</h4><ul>{catlinks}</ul></div>
-<div><h4>Generators</h4><ul>{genlinks}</ul></div></div>
-<div class="copy"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a><br>© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
+<div><h4>Company</h4><ul>
+<li><a href="about.html">About ToolNest</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="index.html#all-tools">All Tools</a></li>
+<li><a href="admin.html">Admin Panel</a></li>
+</ul></div></div>
+<div class="copy"><span>© 2026 ToolNest · All tools are free to use</span>
+<span class="copy-note">🔒 Your files are processed in your browser and never leave your device</span></div>
+</div></footer>
 <script defer src="assets/config.js"></script><script defer src="assets/app.js"></script><script defer src="assets/layers.js"></script><script defer src="assets/advanced.js"></script><script defer src="assets/spec.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){{}});</script></body></html>'''
 def tool_page(t):
     slug,title,cat,icon,desc,summary,takes,ui,js,faqs=t
@@ -1276,9 +1537,9 @@ def tool_page(t):
     takes_html="".join(f"<li>{x}</li>" for x in takes)
     faq_html="".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faqs)
     ui=re.sub(r'<label class="f">((?:(?!</label>).)*)</label>\s*<(input|select|textarea)([^>]*\bid="([^"]+)")',r'<label class="f" for="\4">\1</label><\2\3',ui,flags=re.S)
-    return head(f"{title} Online Free | ToolNest",desc,f"/{slug}.html",slug)+header()+f'''
+    return head(f"{title} Online Free | ToolNest",desc,f"/{slug}.html",slug)+header(cat)+f'''
 <main class="tool"><div class="wrap">
-<div class="crumb"><a href="index.html">Home</a> › {cat} › {title}</div>
+<div class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>›</span> <a href="{cat_link(cat)}">{cat}</a> <span>›</span> <b aria-current="page">{title}</b></div>
 <div class="tool-banner" style="background:{GRAD[cat]}"><div class="tb-art">{_cat_art()[cat]}</div>
 <div class="tb-main"><div class="tb-orb">{ICONS[icon]}</div>
 <h1>{title}</h1><p>{desc} Free, no sign-up, and your files never leave your device.</p>
@@ -1327,14 +1588,21 @@ HERO_ART='''<svg class="hero-art" viewBox="0 0 540 420" role="img" aria-label="T
 <path d="M84 150c14-12 30-16 46-12-4 15-16 27-32 31z" fill="#34d399" opacity=".9"/>
 <path d="M470 250c-14-10-29-13-44-8 5 14 17 24 32 27z" fill="#34d399" opacity=".85"/></svg>'''
 def hub():
-    cats=["All Tools"]+sorted(set(t[2] for t in TOOLS))
-    catbtns="".join(f'<button class="catbtn{" on" if i==0 else ""}" data-cat="{c}">{c}</button>' for i,c in enumerate(cats))
-    cards="".join(card(t) for t in TOOLS)
-    anchors="".join(f'<span id="{c.lower().replace(" ","-")}"></span>' for c in cats[1:])
+    catbtns=(f'<button class="catbtn on" data-cat="All Tools">All Tools <span class="cat-n">{len(TOOLS)}</span></button>'
+      +"".join(f'<button class="catbtn" data-cat="{name}">{name} <span class="cat-n">{cat_count(name)}</span></button>'
+               for name,slug,icon,desc in CATS))
+    sections="".join(
+      f'<section class="cat-section" id="cat-{slug}" data-cat="{name}">'
+      f'<div class="cat-head"><span class="cat-orb" style="background:{GRAD[name]}">{ICONS[icon]}</span>'
+      f'<div><h3>{name}</h3><p>{desc}</p></div>'
+      f'<span class="cat-count">{cat_count(name)} tools</span></div>'
+      f'<div class="grid tool-grid">'+"".join(card(t) for t in TOOLS if t[2]==name)+'</div></section>'
+      for name,slug,icon,desc in CATS)
+    anchors=""
     mq="".join(f'<a href="{t[0]}.html">{t[1]}</a>' for t in TOOLS)
     marquee=f'<div class="marquee" aria-label="All tools"><div class="marquee-track">{mq}{mq}</div></div>' 
     return head("ToolNest: Free Online Tools, PDF, Image, Text and More",
-      "Free online tools: merge and split PDF, compress and resize images, QR code generator, word counter, password generator and more. No sign-up, files never uploaded.","/")+header()+f'''
+      "Free online tools: merge and split PDF, compress and resize images, QR code generator, word counter, password generator and more. No sign-up, files never uploaded.","/")+header("home")+f'''
 <section class="hero"><div class="hero-grid-bg"></div><div class="wrap hero-grid"><div>
 <span class="eyebrow"><i></i>{len(TOOLS)} free tools · No sign-up · Private</span>
 <h1>Free online tools for <span class="grad">everyday tasks</span></h1>
@@ -1348,17 +1616,16 @@ def hub():
 <svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 4 480 64 720 40 C960 16 1200 56 1440 28 L1440 64 L0 64Z"/></svg></section>
 <div class="wrap">{marquee}</div>
 <main><div class="wrap">
-<div class="stats-strip"><div class="stat"><b>{len(TOOLS)}</b><span>Free tools</span></div><div class="stat"><b>6</b><span>Categories</span></div><div class="stat"><b>100%</b><span>Private, in-browser</span></div><div class="stat"><b>$0</b><span>No sign-up ever</span></div></div>
-{anchors}
+<div class="stats-strip"><div class="stat"><b>{len(TOOLS)}</b><span>Free tools</span></div><div class="stat"><b>7</b><span>Categories</span></div><div class="stat"><b>100%</b><span>Private, in-browser</span></div><div class="stat"><b>$0</b><span>No sign-up ever</span></div></div>
 <section class="home-row" id="featuredSection"><div class="section-head"><div><span class="eyebrow2">★ Hand-picked</span><h2>Featured Tools</h2></div><span>Essentials people use every day</span></div><div class="grid" id="featuredGrid"></div></section>
 <section class="home-row" id="favSection"><div class="section-head"><div><span class="eyebrow2">Saved by you</span><h2>★ Your Favorites</h2></div><span>Kept on this device</span></div><div class="grid" id="favGrid"></div></section>
 <section class="home-row" id="recentSection"><div class="section-head"><div><span class="eyebrow2">Jump back in</span><h2>Recently Used</h2></div><span>Pick up where you left off</span></div><div class="grid" id="recentGrid"></div></section>
-<div class="section-head"><div><span class="eyebrow2">The full nest</span><h2>All Tools</h2></div><span id="count"></span></div>
-<div class="cats">{catbtns}</div>
-<div class="grid" id="grid">{cards}</div>
+<div class="section-head" id="all-tools"><div><span class="eyebrow2">The full nest</span><h2>All Tools by Category</h2></div><span id="count" aria-live="polite"></span></div>
+<div class="filterbar"><div class="cats" role="tablist" aria-label="Filter by category">{catbtns}</div></div>
+<div id="allTools">{sections}</div>
 <div class="result empty" id="none" style="display:none"><b>No tools found</b>Try another word, or browse a category above.</div>
 <div class="section-head"><div><span class="eyebrow2">Simple as 1, 2, 3</span><h2>How ToolNest works</h2></div></div>
-<div class="steps"><div class="step" data-n="1"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></div><h3>Pick a tool</h3><p>Search or browse {len(TOOLS)} tools across PDF, image, text, developer, calculator and generator categories. Star your favorites for one-tap access.</p></div>
+<div class="steps"><div class="step" data-n="1"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></div><h3>Pick a tool</h3><p>Search or browse {len(TOOLS)} tools across PDF, image, text, developer, calculator, generator and utility categories. Star your favorites for one-tap access.</p></div>
 <div class="step" data-n="2"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><h3>Add your file or text</h3><p>Drag and drop files or paste text. Everything is processed locally in your browser, so nothing is uploaded to a server.</p></div>
 <div class="step" data-n="3"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg></div><h3>Download the result</h3><p>Copy the output or download it with a proper file name, ready to use. No watermark, no limits, no account.</p></div></div>
 <div class="section-head"><div><span class="eyebrow2">Made for you</span><h2>Why ToolNest?</h2></div></div>
@@ -1368,25 +1635,37 @@ def hub():
 <div class="why-card w3"><div class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.1 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6"/></svg></div><h3>Truly free</h3><p>Every tool is free with no sign-up, no watermarks and no daily limits.</p></div>
 <div class="why-card w4"><div class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Beautiful on mobile</h3><p>Designed thumb-first for phones, with dark mode for comfortable night use.</p></div>
 </div>
-<div class="summary"><b>Summary:</b> ToolNest is a free toolbox of {len(TOOLS)} everyday utilities, from PDF and image tools to calculators and generators, that run entirely in your browser.</div>
+<div class="summary"><b>Summary:</b> ToolNest is a free toolbox of {len(TOOLS)} everyday utilities, from PDF and image tools to calculators, generators and everyday utilities, that run entirely in your browser.</div>
 <div class="takeaways"><h2>Key Takeaways</h2><ul><li>Private by design: files are processed on your device, never uploaded</li><li>Free with no sign-up, watermarks or limits</li><li>Fast on phone and computer, with dark mode</li></ul></div>
 </div></main>
 <script>
-var cards=[].slice.call(document.querySelectorAll('.card'));var activeCat='All Tools';
+var cards=[].slice.call(document.querySelectorAll('#allTools .card'));var activeCat='All Tools';
 function apply(){{var q=document.getElementById('search').value.toLowerCase().trim();var shown=0;
 cards.forEach(function(c){{var ok=(activeCat==='All Tools'||c.dataset.cat===activeCat)&&(!q||c.dataset.name.indexOf(q)>-1);c.style.display=ok?'':'none';if(ok)shown++;}});
+document.querySelectorAll('.cat-section').forEach(function(sec){{var any=[].slice.call(sec.querySelectorAll('.card')).some(function(c){{return c.style.display!=='none';}});sec.style.display=any?'':'none';}});
+document.body.classList.toggle('filtering',!!q||activeCat!=='All Tools');
 document.getElementById('none').style.display=shown?'none':'block';
-document.getElementById('count').textContent='Showing '+shown+' of '+cards.length+' tools';}}
+document.getElementById('count').textContent=(activeCat==='All Tools'&&!q)?cards.length+' tools in 7 categories':'Showing '+shown+' of '+cards.length+' tools';}}
 document.getElementById('search').oninput=apply;document.getElementById('searchBtn').onclick=apply;
-document.querySelectorAll('.catbtn').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.catbtn').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');activeCat=b.dataset.cat;apply();}}}});
-document.querySelectorAll('.popular button').forEach(function(b){{b.onclick=function(){{document.getElementById('search').value=b.dataset.q;apply();document.getElementById('grid').scrollIntoView({{behavior:'smooth'}});}}}});
+function setCat(cat,scroll){{activeCat=cat;document.querySelectorAll('.catbtn').forEach(function(x){{x.classList.toggle('on',x.dataset.cat===cat);}});apply();
+try{{var u=new URL(location.href);var slugMap={{{",".join(chr(39)+c[0]+chr(39)+":"+chr(39)+c[1]+chr(39) for c in CATS)}}};
+if(cat==='All Tools')u.searchParams.delete('cat');else u.searchParams.set('cat',slugMap[cat]);
+history.replaceState(null,'',u.pathname+u.search+'#all-tools');}}catch(e){{}}
+if(scroll)document.getElementById('all-tools').scrollIntoView({{behavior:'smooth'}});}}
+document.querySelectorAll('.catbtn').forEach(function(b){{b.onclick=function(){{setCat(b.dataset.cat,false);}}}});
+document.querySelectorAll('.popular button').forEach(function(b){{b.onclick=function(){{document.getElementById('search').value=b.dataset.q;apply();document.getElementById('all-tools').scrollIntoView({{behavior:'smooth'}});}}}});
 function cloneInto(slugs,gridId,sectionId){{var grid=document.getElementById(gridId);grid.innerHTML='';var n=0;
-slugs.forEach(function(slug){{var c=document.querySelector('#grid .card[data-slug="'+slug+'"]');if(c){{var cl=c.cloneNode(true);cl.classList.add('in');grid.appendChild(cl);n++;}}}});
+slugs.forEach(function(slug){{var c=document.querySelector('#allTools .card[data-slug="'+slug+'"]');if(c){{var cl=c.cloneNode(true);cl.classList.add('in');grid.appendChild(cl);n++;}}}});
 document.getElementById(sectionId).classList.toggle('show',n>0);}}
 window.tnRefreshHome=function(){{var favs=[];try{{favs=JSON.parse(localStorage.getItem('tn-favs')||'[]')}}catch(e){{}}
 var recent=[];try{{recent=JSON.parse(localStorage.getItem('tn-recent')||'[]')}}catch(e){{}}
 cloneInto(favs,'favGrid','favSection');cloneInto(recent,'recentGrid','recentSection');}};
-window.tnRefreshHome();apply();
+window.tnRefreshHome();
+(function(){{var slugMap={{{",".join(chr(39)+c[1]+chr(39)+":"+chr(39)+c[0]+chr(39) for c in CATS)}}};
+var want=new URLSearchParams(location.search).get('cat');
+if(!want&&location.hash.indexOf('#cat-')===0)want=location.hash.slice(5);
+if(want&&slugMap[want])setCat(slugMap[want],false);else apply();
+if(location.hash==='#search'){{var si=document.getElementById('search');si.scrollIntoView();setTimeout(function(){{si.focus();}},350);}}}})();
 </script>'''+footer()
 (ROOT/"index.html").write_text(hub())
 for t in TOOLS:(ROOT/f"{t[0]}.html").write_text(tool_page(t))
@@ -1397,9 +1676,9 @@ urls=[DOMAIN+"/"]+[f"{DOMAIN}/{t[0]}.html" for t in TOOLS]+[f"{DOMAIN}/{x}.html"
 (ROOT/"logo.svg").write_text(LOGO)
 
 def simple_page(slug,title,desc,body):
-    return head(f"{title} | ToolNest",desc,f"/{slug}.html")+header()+f'<main class="tool"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › {title}</div><h1>{title}</h1><div class="panel">{body}</div></div></main>'+footer()
+    return head(f"{title} | ToolNest",desc,f"/{slug}.html")+header(slug)+f'<main class="tool"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › {title}</div><h1>{title}</h1><div class="panel">{body}</div></div></main>'+footer()
 (ROOT/"about.html").write_text(simple_page("about","About ToolNest","About ToolNest: free online tools that run in your browser, private by design.",
-"<p>ToolNest is a free toolbox of everyday utilities: PDF, image, text, developer, calculator and generator tools. Everything runs in your browser, so your files are never uploaded.</p><p>Some tools download an AI model on first use (Background Remover, AI Upscale) and cache it on your device. The processing still happens locally.</p><p><a href=\"index.html\">Browse all tools</a></p>"))
+"<p>ToolNest is a free toolbox of everyday utilities: PDF, image, text, developer, calculator, generator and utility tools. Everything runs in your browser, so your files are never uploaded.</p><p>Some tools download an AI model on first use (Background Remover, AI Upscale) and cache it on your device. The processing still happens locally.</p><p><a href=\"index.html\">Browse all tools</a></p>"))
 (ROOT/"privacy.html").write_text(simple_page("privacy","Privacy Policy","ToolNest privacy: files are processed in your browser and never uploaded.",
 "<p><b>Your files stay on your device.</b> PDF, image and text tools process everything locally in your browser. We do not upload, store or sell your files or text.</p><p>Favorites, recently used tools, notepad notes, usage counters and admin settings are stored in your browser local storage on your device only.</p><p>Exceptions that use the network: Temp Mail uses the Guerrilla Mail service, so messages sent to your temporary address are received and stored by that third-party service, not privately on your device. Currency Converter fetches live exchange rates, AI tools download their model files once from a CDN, and fonts and libraries load from CDNs. Your photos and documents are not sent with those requests.</p><p>Hosting is GitHub Pages, which may log standard web server data such as IP address and browser type.</p>"))
 (ROOT/"contact.html").write_text(simple_page("contact","Contact","Contact ToolNest for feedback, bug reports and tool requests.",
@@ -1407,7 +1686,7 @@ def simple_page(slug,title,desc,body):
 (ROOT/"404.html").write_text(head("Page Not Found | ToolNest","This ToolNest page does not exist. Browse free online tools instead.","/404.html")+header()+
 '<main class="tool"><div class="wrap" style="text-align:center;padding:60px 0"><div style="font-size:76px">🪹</div><h1>404: This egg is empty</h1><p>The page you wanted is not in the nest. It may have moved, or the link may be wrong.</p><div class="row" style="justify-content:center"><a class="btn" href="index.html">Browse All Tools</a><a class="btn ghost" href="background-remover.html">Try AI Background Remover</a></div></div></main>'+footer())
 (ROOT/"manifest.webmanifest").write_text(json.dumps({"name":"ToolNest: Free Online Tools","short_name":"ToolNest","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#2a1668","theme_color":"#2a1668","icons":[{"src":"logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]},indent=2))
-(ROOT/"sw.js").write_text("""const V='toolnest-v2026-12-18-4';
+(ROOT/"sw.js").write_text("""const V='toolnest-v2026-12-18-5';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','./index.html','./assets/style.css','./assets/app.js','./assets/config.js','./assets/layers.js','./logo.svg'])).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
@@ -1416,7 +1695,7 @@ e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(V).then
 
 
 # ---- Layers config: tools.config.json is the single source of truth ----
-FEATURED={"temp-mail","background-remover","image-enhancement","pdf-merge","image-compressor","qr-code-generator","password-generator","word-counter","online-notepad","currency-converter","passport-photo-maker"}
+FEATURED={"online-timer","temp-mail","background-remover","image-enhancement","pdf-merge","image-compressor","qr-code-generator","password-generator","word-counter","online-notepad","currency-converter","passport-photo-maker"}
 cfg_path=ROOT/"tools.config.json"
 try: CFG=json.loads(cfg_path.read_text())
 except Exception: CFG={}
@@ -1436,7 +1715,7 @@ cfg_path.write_text(json.dumps(CFG,indent=2))
 (ROOT/"assets/config.js").write_text("window.TN_CONFIG="+json.dumps(CFG)+";\n")
 
 def admin_page():
-    return head("ToolNest Admin Panel","Control ToolNest tools, tiers and limits.","/admin.html")+header()+"""
+    return head("ToolNest Admin Panel","Control ToolNest tools, tiers and limits.","/admin.html")+header("admin")+"""
 <main class="admin-wrap">
 <div id="loginBox" class="login-box"><div class="login-ic">🛠</div><h1>Admin Panel</h1>
 <p class="muted">Enter the admin password to control tools, tiers and limits.<br>
