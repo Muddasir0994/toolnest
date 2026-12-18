@@ -34,7 +34,7 @@
 </div></main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use my logo instead of text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, upload a logo image (PNG with transparency works best) and it replaces the text."}}, {"@type": "Question", "name": "What is tiling?", "acceptedAnswer": {"@type": "Answer", "text": "The watermark repeats diagonally across the whole image, which makes it much harder to crop out."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Watermark Tool", "url": "https://toolnest.onrender.com/image-watermark.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script>var base=null,logoImg=null;var drop=document.getElementById('drop'),inp=document.getElementById('files');
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script>var base=null,logoImg=null;var drop=document.getElementById('drop'),inp=document.getElementById('files');
 drop.onclick=function(){inp.click();};
 function loadBase(f){if(!f)return;var i=new Image();i.onload=function(){base=i;draw();};i.src=URL.createObjectURL(f);}
 inp.onchange=function(){loadBase(inp.files[0]);};
@@ -76,4 +76,4 @@ c.toBlob(function(b){downloadBlob(b,'watermarked.jpg');},'image/jpeg',0.95);};</
 <div><h4>Categories</h4><ul><li><a href="index.html#calculators">Calculators</a></li><li><a href="index.html#developer-tools">Developer Tools</a></li><li><a href="index.html#generators">Generators</a></li><li><a href="index.html#image-tools">Image Tools</a></li><li><a href="index.html#pdf-tools">PDF Tools</a></li><li><a href="index.html#text-tools">Text Tools</a></li></ul></div>
 <div><h4>Generators</h4><ul><li><a href="lorem-ipsum-generator.html">Lorem Ipsum Generator</a></li><li><a href="qr-code-generator.html">QR Code Generator</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="color-picker.html">Color Picker</a></li></ul></div></div>
 <div class="copy">© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
-<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script><script src="assets/advanced.js"></script></body></html>
