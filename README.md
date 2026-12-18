@@ -78,3 +78,5 @@ python3 deploy_push.py  # push to GitHub (Pages serves main)
 ## Advanced layer (2026-12-18)
 Every tool page loads `assets/advanced.js`: a general power layer (paste, copy/download result, history, Ctrl+Enter/Ctrl+S, paste/drop files, accessibility labels) plus a per-tool Advanced panel (batch processing, ZIP downloads, PDF thumbnails, visual page picking, charts, previews and more). Locked/pro/disabled tools receive no advanced panel, so Layers locking cannot be bypassed through it.
 QR Code Generator was rebuilt on qrcode-generator 1.4.4 with UTF-8 support, quiet-zone margin, contrast warnings, error-correction choice, logo overlay (auto H), frame text, PNG up to 2048 px and vector SVG.
+Deploy with `python3 deploy_single.py` (one commit, one Pages build). The old per-file deploy_push.py triggers dozens of Pages builds that fail/queue.
+Spec layer: `assets/spec.js` adds the feature-specification extras panel per tool.
