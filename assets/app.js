@@ -9,7 +9,7 @@ if(b)b.onclick=function(){var d=document.documentElement.dataset.theme==='dark'?
 label();
 /* favorite stars on cards + tool banner */
 document.querySelectorAll('.favbtn').forEach(function(btn){
-function paint(){var on=favs().indexOf(btn.dataset.slug)>-1;btn.classList.toggle('on',on);btn.textContent=on?'★':'☆';btn.title=on?'Remove from favorites':'Save to favorites';}
+function paint(){var on=favs().indexOf(btn.dataset.slug)>-1;btn.classList.toggle('on',on);btn.textContent=btn.closest('.tb-actions')?(on?'★ Saved':'☆ Favorite'):(on?'★':'☆');btn.title=on?'Remove from favorites':'Save to favorites';}
 btn.onclick=function(e){e.preventDefault();e.stopPropagation();var f=favs();var i=f.indexOf(btn.dataset.slug);
 if(i>-1){f.splice(i,1);toast('Removed from favorites');}else{f.push(btn.dataset.slug);toast('Saved to favorites ★');}
 setFavs(f);paint();if(window.tnRefreshHome)window.tnRefreshHome();};
@@ -29,7 +29,7 @@ if(s&&(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagNam
 if(e.key==='Escape'&&s&&document.activeElement===s){s.value='';s.dispatchEvent(new Event('input'));s.blur();}});
 /* reveal on scroll */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.06});
-document.querySelectorAll('.card,.panel,.summary,.takeaways,.step').forEach(function(el){el.classList.add('reveal');io.observe(el);});}
+document.querySelectorAll('.card,.panel,.summary,.takeaways,.step,.why-card,.stat').forEach(function(el){el.classList.add('reveal');io.observe(el);});}
 /* back to top */
 var top=document.createElement('button');top.className='totop';top.textContent='↑';top.title='Back to top';
 top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(top);
