@@ -5,7 +5,7 @@ DOMAIN="https://muddasir0994.github.io/toolnest"
 def logo():
     _uid[0]+=1; u=str(_uid[0])
     return LOGO.replace('lg1','lg1'+u).replace('lg2','lg2'+u)
-LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1d8f"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="url(#lg1)" stroke="#f59e0b" stroke-width="2.5"/><ellipse cx="32" cy="27" rx="10.5" ry="13" fill="url(#lg2)"/><path d="M25 22c2-3 5-4.5 8-4" stroke="#fff7e0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 38c5 8 12 12 19 12s14-4 19-12" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M17 44c4.5 5 9.5 7.5 15 7.5S42.5 49 47 44" stroke="#fb7185" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 15c4-3.5 8-4 11-3-1 3.5-3.5 7-8 8.5z" fill="#34d399"/></svg>'
+LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1d8f"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="url(#lg1)" stroke="#f59e0b" stroke-width="2.5"/><ellipse cx="32" cy="27" rx="10.5" ry="13" fill="url(#lg2)"/><path d="M25 22c2-3 5-4.5 8-4" stroke="#fff7e0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 38c5 8 12 12 19 12s14-4 19-12" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M17 44c4.5 5 9.5 7.5 15 7.5S42.5 49 47 44" stroke="#d97706" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 15c4-3.5 8-4 11-3-1 3.5-3.5 7-8 8.5z" fill="#34d399"/></svg>'
 ICONS={
 "pdf":'<svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="5" fill="#fff"/><path d="M38 6l12 12H38z" fill="#fecaca"/><text x="32" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626" font-family="Arial">PDF</text></svg>',
 "image":'<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="6" fill="#fff"/><circle cx="20" cy="22" r="5" fill="#f59e0b"/><path d="M6 48 L24 30 L36 42 L44 34 L58 48 L58 54 L6 54Z" fill="#10b981"/></svg>',
@@ -16,7 +16,7 @@ ICONS={
 "lock":'<svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="30" rx="6" fill="#f59e0b"/><path d="M20 28v-8a12 12 0 0 1 24 0v8" stroke="#fff" stroke-width="6" fill="none"/><circle cx="32" cy="42" r="5" fill="#241b63"/></svg>',
 "mail":'<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="7" fill="#fff"/><path d="M8 18l24 19 24-19" stroke="#be185d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="9" fill="#f59e0b"/><text x="50" y="19" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Arial">1</text></svg>',
 "color":'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#ef4444"/><circle cx="42" cy="26" r="7" fill="#f59e0b"/><circle cx="30" cy="42" r="7" fill="#10b981"/><circle cx="44" cy="42" r="5" fill="#5b4bdb"/></svg>'}
-GRAD={"PDF Tools":"linear-gradient(135deg,#dc2626,#f97316)","Image Tools":"linear-gradient(135deg,#059669,#10b981)","Text Tools":"linear-gradient(135deg,#5b4bdb,#8b5cf6)","Developer Tools":"linear-gradient(135deg,#0f766e,#06b6d4)","Calculators":"linear-gradient(135deg,#b45309,#f59e0b)","Generators":"linear-gradient(135deg,#be185d,#ec4899)"}
+GRAD={"PDF Tools":"linear-gradient(135deg,#dc2626,#f97316)","Image Tools":"linear-gradient(135deg,#059669,#10b981)","Text Tools":"linear-gradient(135deg,#5b4bdb,#8b5cf6)","Developer Tools":"linear-gradient(135deg,#0f766e,#06b6d4)","Calculators":"linear-gradient(135deg,#b45309,#f59e0b)","Generators":"linear-gradient(135deg,#4338ca,#7c3aed)"}
 
 _uid=[0]
 def _art(gid,c1,c2,inner):
@@ -66,9 +66,9 @@ def _cat_art():
  '<circle cx="182" cy="104" r="9" fill="#f59e0b"/><rect x="121" y="122" width="70" height="14" rx="7" fill="#b45309"/>'
  '<circle cx="248" cy="52" r="27" fill="rgba(255,255,255,.92)"/><path d="M248 52 L248 25 A27 27 0 0 1 272 66Z" fill="#f97316"/>'
  '<text x="66" y="122" font-family="Arial" font-weight="900" font-size="34" fill="rgba(255,255,255,.9)">%</text>'),
-"Generators":_art("ga-gen","#9d174d","#ec4899",
+"Generators":_art("ga-gen","#3730a3","#7c3aed",
  '<rect x="66" y="28" width="104" height="104" rx="13" fill="#fff"/>'
- '<g fill="#831843"><rect x="80" y="42" width="30" height="30" rx="5"/><rect x="126" y="42" width="30" height="30" rx="5"/><rect x="80" y="88" width="30" height="30" rx="5"/>'
+ '<g fill="#312e81"><rect x="80" y="42" width="30" height="30" rx="5"/><rect x="126" y="42" width="30" height="30" rx="5"/><rect x="80" y="88" width="30" height="30" rx="5"/>'
  '<rect x="122" y="84" width="13" height="13"/><rect x="143" y="97" width="13" height="13"/><rect x="124" y="109" width="11" height="11"/></g>'
  '<g fill="#fff"><rect x="89" y="51" width="12" height="12"/><rect x="135" y="51" width="12" height="12"/><rect x="89" y="97" width="12" height="12"/></g>'
  '<circle cx="228" cy="66" r="24" fill="none" stroke="#fde68a" stroke-width="11"/><path d="M244 84l34 34M264 104l14-14M276 116l12-12" stroke="#fde68a" stroke-width="11" stroke-linecap="round"/>'
@@ -1316,7 +1316,7 @@ HERO_ART='''<svg class="hero-art" viewBox="0 0 540 420" role="img" aria-label="T
 <text x="270" y="238" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="#7c2d12">QR</text></g>
 <path d="M112 262c26 62 84 98 158 98s132-36 158-98c-30 16-58 22-84 14-22-6-44-6-74 2-30-8-52-8-74-2-26 8-54 2-84-14z" fill="url(#hn3)"/>
 <path d="M128 292c30 44 80 68 142 68s112-24 142-68" stroke="#f59e0b" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
-<path d="M156 324c28 26 68 40 114 40s86-14 114-40" stroke="#fb7185" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M156 324c28 26 68 40 114 40s86-14 114-40" stroke="#d97706" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
 <g stroke="#78350f" stroke-width="6" stroke-linecap="round"><path d="M150 272l34 26M210 288l26 30M330 288l-26 30M390 272l-34 26"/></g>
 <g><ellipse cx="416" cy="196" rx="34" ry="27" fill="#38bdf8" transform="rotate(-14 416 196)"/>
 <circle cx="444" cy="172" r="19" fill="#38bdf8"/><path d="M460 170l17 5-16 8z" fill="#f59e0b"/>
@@ -1407,7 +1407,7 @@ def simple_page(slug,title,desc,body):
 (ROOT/"404.html").write_text(head("Page Not Found | ToolNest","This ToolNest page does not exist. Browse free online tools instead.","/404.html")+header()+
 '<main class="tool"><div class="wrap" style="text-align:center;padding:60px 0"><div style="font-size:76px">🪹</div><h1>404: This egg is empty</h1><p>The page you wanted is not in the nest. It may have moved, or the link may be wrong.</p><div class="row" style="justify-content:center"><a class="btn" href="index.html">Browse All Tools</a><a class="btn ghost" href="background-remover.html">Try AI Background Remover</a></div></div></main>'+footer())
 (ROOT/"manifest.webmanifest").write_text(json.dumps({"name":"ToolNest: Free Online Tools","short_name":"ToolNest","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#2a1668","theme_color":"#2a1668","icons":[{"src":"logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]},indent=2))
-(ROOT/"sw.js").write_text("""const V='toolnest-v2026-12-18-3';
+(ROOT/"sw.js").write_text("""const V='toolnest-v2026-12-18-4';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','./index.html','./assets/style.css','./assets/app.js','./assets/config.js','./assets/layers.js','./logo.svg'])).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
