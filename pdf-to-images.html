@@ -34,7 +34,7 @@
 </div></main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What image format do I get?", "acceptedAnswer": {"@type": "Answer", "text": "PNG images at twice the page size for sharp quality."}}, {"@type": "Question", "name": "Are files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, rendering happens in your browser."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to Images", "url": "https://toolnest.onrender.com/pdf-to-images.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>var drop=document.getElementById('drop'),inp=document.getElementById('files');drop.onclick=function(){inp.click()};
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script>var drop=document.getElementById('drop'),inp=document.getElementById('files');drop.onclick=function(){inp.click()};
 inp.onchange=async function(){var f=inp.files[0];if(!f)return;var out=document.getElementById('out');out.innerHTML='Rendering...';
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;out.innerHTML='';
@@ -47,4 +47,4 @@ var url=c.toDataURL('image/png');var d=document.createElement('div');d.innerHTML
 <div><h4>Categories</h4><ul><li><a href="index.html#calculators">Calculators</a></li><li><a href="index.html#developer-tools">Developer Tools</a></li><li><a href="index.html#generators">Generators</a></li><li><a href="index.html#image-tools">Image Tools</a></li><li><a href="index.html#pdf-tools">PDF Tools</a></li><li><a href="index.html#text-tools">Text Tools</a></li></ul></div>
 <div><h4>Generators</h4><ul><li><a href="lorem-ipsum-generator.html">Lorem Ipsum Generator</a></li><li><a href="qr-code-generator.html">QR Code Generator</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="color-picker.html">Color Picker</a></li></ul></div></div>
 <div class="copy">© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
-<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script><script src="assets/advanced.js"></script></body></html>
