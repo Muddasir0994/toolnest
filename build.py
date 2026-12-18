@@ -2,7 +2,7 @@
 import pathlib, json, html
 ROOT=pathlib.Path(__file__).parent
 DOMAIN="https://toolnest.onrender.com"
-LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="15" fill="#241b63" stroke="#f59e0b" stroke-width="3"/><path d="M32 14 L50 24 L32 34 L14 24 Z" fill="#f59e0b"/><path d="M20 29 V42 C20 47 44 47 44 42 V29 L32 36 Z" fill="#fff"/><path d="M50 24 V38" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="42" r="3.5" fill="#f59e0b"/></svg>'
+LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1d8f"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="url(#lg1)" stroke="#f59e0b" stroke-width="2.5"/><ellipse cx="32" cy="27" rx="10.5" ry="13" fill="url(#lg2)"/><path d="M25 22c2-3 5-4.5 8-4" stroke="#fff7e0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 38c5 8 12 12 19 12s14-4 19-12" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M17 44c4.5 5 9.5 7.5 15 7.5S42.5 49 47 44" stroke="#fb7185" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 15c4-3.5 8-4 11-3-1 3.5-3.5 7-8 8.5z" fill="#34d399"/></svg>'
 ICONS={
 "pdf":'<svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="5" fill="#fff"/><path d="M38 6l12 12H38z" fill="#fecaca"/><text x="32" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626" font-family="Arial">PDF</text></svg>',
 "image":'<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="6" fill="#fff"/><circle cx="20" cy="22" r="5" fill="#f59e0b"/><path d="M6 48 L24 30 L36 42 L44 34 L58 48 L58 54 L6 54Z" fill="#10b981"/></svg>',
@@ -13,6 +13,60 @@ ICONS={
 "lock":'<svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="30" rx="6" fill="#f59e0b"/><path d="M20 28v-8a12 12 0 0 1 24 0v8" stroke="#fff" stroke-width="6" fill="none"/><circle cx="32" cy="42" r="5" fill="#241b63"/></svg>',
 "color":'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#ef4444"/><circle cx="42" cy="26" r="7" fill="#f59e0b"/><circle cx="30" cy="42" r="7" fill="#10b981"/><circle cx="44" cy="42" r="5" fill="#5b4bdb"/></svg>'}
 GRAD={"PDF Tools":"linear-gradient(135deg,#dc2626,#f97316)","Image Tools":"linear-gradient(135deg,#059669,#10b981)","Text Tools":"linear-gradient(135deg,#5b4bdb,#8b5cf6)","Developer Tools":"linear-gradient(135deg,#0f766e,#06b6d4)","Calculators":"linear-gradient(135deg,#b45309,#f59e0b)","Generators":"linear-gradient(135deg,#be185d,#ec4899)"}
+
+def _art(gid,c1,c2,inner):
+    return (f'<svg class="cat-art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>'
+    f'<rect width="320" height="160" fill="url(#{gid})"/>'
+    '<circle cx="292" cy="8" r="64" fill="rgba(255,255,255,.14)"/><circle cx="18" cy="152" r="52" fill="rgba(255,255,255,.12)"/>'
+    '<g fill="rgba(255,255,255,.35)"><circle cx="38" cy="30" r="3"/><circle cx="66" cy="18" r="2.2"/><circle cx="272" cy="132" r="3"/><circle cx="300" cy="104" r="2.2"/></g>'
+    + inner + '</svg>')
+CAT_ART={
+"PDF Tools":_art("ga-pdf","#b91c1c","#f97316",
+ '<g transform="rotate(-9 118 82)"><rect x="76" y="26" width="84" height="112" rx="9" fill="rgba(255,255,255,.55)"/></g>'
+ '<g transform="rotate(7 196 82)"><rect x="154" y="26" width="84" height="112" rx="9" fill="rgba(255,255,255,.75)"/></g>'
+ '<rect x="118" y="20" width="86" height="116" rx="9" fill="#fff"/><path d="M182 20l22 22h-22z" fill="#fecaca"/>'
+ '<text x="161" y="82" text-anchor="middle" font-family="Arial" font-weight="900" font-size="25" fill="#dc2626">PDF</text>'
+ '<path d="M134 98h54M134 110h40" stroke="#fca5a5" stroke-width="5" stroke-linecap="round"/>'
+ '<circle cx="238" cy="118" r="21" fill="#059669" stroke="#fff" stroke-width="4"/><path d="M228 118l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+"Image Tools":_art("ga-img","#047857","#10b981",
+ '<rect x="58" y="24" width="168" height="112" rx="12" fill="#fff"/>'
+ '<rect x="68" y="34" width="148" height="92" rx="8" fill="#bae6fd"/>'
+ '<circle cx="100" cy="60" r="13" fill="#fbbf24"/>'
+ '<path d="M68 126 L118 76 L152 106 L176 84 L216 126Z" fill="#059669"/><path d="M68 126 L104 92 L134 126Z" fill="#047857"/>'
+ '<g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M246 44h44M246 78h44M246 112h44"/></g>'
+ '<g fill="#fff"><circle cx="262" cy="44" r="8"/><circle cx="280" cy="78" r="8"/><circle cx="256" cy="112" r="8"/></g>'
+ '<g fill="#047857"><circle cx="262" cy="44" r="3.5"/><circle cx="280" cy="78" r="3.5"/><circle cx="256" cy="112" r="3.5"/></g>'),
+"Text Tools":_art("ga-txt","#5b21b6","#8b5cf6",
+ '<rect x="84" y="16" width="128" height="128" rx="10" fill="#fff"/>'
+ '<text x="112" y="66" font-family="Georgia,serif" font-weight="700" font-size="42" fill="#5b21b6">Aa</text>'
+ '<path d="M102 88h92M102 104h92M102 120h58" stroke="#c4b5fd" stroke-width="6" stroke-linecap="round"/>'
+ '<g transform="rotate(38 244 104)"><rect x="234" y="52" width="17" height="72" rx="4" fill="#f59e0b"/><path d="M234 124h17l-8.5 20z" fill="#fde68a"/><path d="M239 137h7l-3.5 7z" fill="#1b1533"/><rect x="234" y="52" width="17" height="12" fill="#fb7185"/></g>'
+ '<path d="M52 44v52M42 44h20M42 96h20" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-linecap="round"/>'),
+"Developer Tools":_art("ga-dev","#0f766e","#0891b2",
+ '<rect x="56" y="22" width="208" height="116" rx="13" fill="#0b2530"/>'
+ '<path d="M56 35a13 13 0 0 1 13-13h182a13 13 0 0 1 13 13v13H56z" fill="rgba(255,255,255,.14)"/>'
+ '<g><circle cx="76" cy="35" r="5.5" fill="#f87171"/><circle cx="94" cy="35" r="5.5" fill="#fbbf24"/><circle cx="112" cy="35" r="5.5" fill="#34d399"/></g>'
+ '<path d="M96 66 L76 84 L96 102 M224 66 L244 84 L224 102" stroke="#67e8f9" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+ '<path d="M122 70h52M122 86h76M122 102h38" stroke="#a5f3fc" stroke-width="6" stroke-linecap="round" opacity=".85"/>'
+ '<path d="M188 62l-14 48" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>'),
+"Calculators":_art("ga-cal","#b45309","#f59e0b",
+ '<rect x="104" y="14" width="104" height="132" rx="13" fill="#fff"/>'
+ '<rect x="118" y="28" width="76" height="30" rx="7" fill="#fef3c7"/>'
+ '<text x="186" y="51" text-anchor="end" font-family="Arial" font-weight="900" font-size="19" fill="#b45309">42%</text>'
+ '<g fill="#fde68a"><circle cx="130" cy="78" r="9"/><circle cx="156" cy="78" r="9"/><circle cx="182" cy="78" r="9"/>'
+ '<circle cx="130" cy="104" r="9"/><circle cx="156" cy="104" r="9"/></g>'
+ '<circle cx="182" cy="104" r="9" fill="#f59e0b"/><rect x="121" y="122" width="70" height="14" rx="7" fill="#b45309"/>'
+ '<circle cx="248" cy="52" r="27" fill="rgba(255,255,255,.92)"/><path d="M248 52 L248 25 A27 27 0 0 1 272 66Z" fill="#f97316"/>'
+ '<text x="66" y="122" font-family="Arial" font-weight="900" font-size="34" fill="rgba(255,255,255,.9)">%</text>'),
+"Generators":_art("ga-gen","#9d174d","#ec4899",
+ '<rect x="66" y="28" width="104" height="104" rx="13" fill="#fff"/>'
+ '<g fill="#831843"><rect x="80" y="42" width="30" height="30" rx="5"/><rect x="126" y="42" width="30" height="30" rx="5"/><rect x="80" y="88" width="30" height="30" rx="5"/>'
+ '<rect x="122" y="84" width="13" height="13"/><rect x="143" y="97" width="13" height="13"/><rect x="124" y="109" width="11" height="11"/></g>'
+ '<g fill="#fff"><rect x="89" y="51" width="12" height="12"/><rect x="135" y="51" width="12" height="12"/><rect x="89" y="97" width="12" height="12"/></g>'
+ '<circle cx="228" cy="66" r="24" fill="none" stroke="#fde68a" stroke-width="11"/><path d="M244 84l34 34M264 104l14-14M276 116l12-12" stroke="#fde68a" stroke-width="11" stroke-linecap="round"/>'
+ '<g fill="#fde68a"><path d="M216 22l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z"/><path d="M282 132l2.6 6.6 6.6 2.6-6.6 2.6-2.6 6.6-2.6-6.6-6.6-2.6 6.6-2.6z"/><circle cx="46" cy="40" r="4"/></g>'),
+}
 # slug,title,cat,icon,desc,summary,takeaways,ui,js,faqs
 TOOLS=[]
 def T(*a): TOOLS.append(a)
@@ -510,22 +564,28 @@ def head(title,desc,path,tool=""):
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{DOMAIN}{path}">
+<meta name="theme-color" content="#2a1668">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,{html.escape(LOGO,quote=True)}">
 <link rel="stylesheet" href="assets/style.css"></head><body data-tool="{tool}">'''
 def header():
-    return f'''<header class="site"><div class="wrap nav"><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em></span></a>
+    return f'''<header class="site"><div class="wrap nav"><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em><small>Free online tools</small></span></a>
 <nav><a href="index.html">All Tools</a><a href="index.html#generators">Generators</a><a href="index.html#developer-tools">Developer</a><a href="index.html#pdf-tools">PDF</a><a href="index.html#image-tools">Images</a><a href="index.html#text-tools">Text</a>
 <button class="iconbtn" id="themeBtn">🌙 Dark</button></nav></div></header>'''
 def footer():
     cats=sorted(set(t[2] for t in TOOLS))
-    links="".join(f'<li><a href="{t[0]}.html">{t[1]}</a></li>' for t in TOOLS[:8])
+    links="".join(f'<li><a href="{t[0]}.html">{t[1]}</a></li>' for t in TOOLS[:6])
+    genlinks="".join(f'<li><a href="{t[0]}.html">{t[1]}</a></li>' for t in TOOLS if t[2]=="Generators")
     catlinks="".join(f'<li><a href="index.html#{c.lower().replace(" ","-")}">{c}</a></li>' for c in cats)
     return f'''<footer class="site"><div class="wrap"><div class="foot-grid">
-<div><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em></span></a>
-<p>Free online tools that run in your browser. Your files are never uploaded, so your documents and images stay private.</p></div>
+<div><a class="logo" href="index.html">{LOGO}<span>Tool<em>Nest</em><small>Free online tools</small></span></a>
+<p>Free online tools that run in your browser. Your files are never uploaded, so your documents and images stay private.</p>
+<div class="foot-badges"><span>{len(TOOLS)} free tools</span><span>No sign-up</span><span>100% private</span></div></div>
 <div><h4>Popular Tools</h4><ul>{links}</ul></div>
-<div><h4>Categories</h4><ul>{catlinks}</ul></div></div>
-<div class="copy">© 2026 ToolNest. All tools are free to use.</div></div></footer>
+<div><h4>Categories</h4><ul>{catlinks}</ul></div>
+<div><h4>Generators</h4><ul>{genlinks}</ul></div></div>
+<div class="copy">© 2026 ToolNest · All tools are free to use · Your files never leave your device</div></div></footer>
 <script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>'''
 def tool_page(t):
     slug,title,cat,icon,desc,summary,takes,ui,js,faqs=t
@@ -538,9 +598,11 @@ def tool_page(t):
     return head(f"{title} Online Free | ToolNest",desc,f"/{slug}.html",slug)+header()+f'''
 <main class="tool"><div class="wrap">
 <div class="crumb"><a href="index.html">Home</a> › {cat} › {title}</div>
-<div class="tool-banner" style="background:{GRAD[cat]}"><div class="tb-icon">{ICONS[icon]}</div>
-<div><h1>{title}</h1><p>{desc} Free, no sign-up, and your files never leave your device.</p></div>
-<div class="tb-actions"><button class="favbtn" data-slug="{slug}">☆ Favorite</button><button class="sharebtn">Share Tool</button></div></div>
+<div class="tool-banner" style="background:{GRAD[cat]}"><div class="tb-art">{CAT_ART[cat]}</div>
+<div class="tb-main"><div class="tb-orb">{ICONS[icon]}</div>
+<h1>{title}</h1><p>{desc} Free, no sign-up, and your files never leave your device.</p>
+<div class="tb-tags"><span>{cat}</span><span>100% Free</span><span>No sign-up</span><span>Private</span></div></div>
+<div class="tb-actions"><button class="favbtn" data-slug="{slug}">☆ Favorite</button><button class="sharebtn">Share</button></div></div>
 <div class="summary"><b>Summary:</b> {summary}</div>
 <div class="takeaways"><h2>Key Takeaways</h2><ul>{takes_html}</ul></div>
 <div class="panel">{ui}</div>
@@ -555,50 +617,76 @@ def card(t):
     slug,title,cat,icon,desc=t[0],t[1],t[2],t[3],t[4]
     return f'''<article class="card" data-cat="{cat}" data-slug="{slug}" data-name="{title.lower()} {desc.lower()}">
 <button class="favbtn" data-slug="{slug}" aria-label="Save {title} to favorites">☆</button>
-<div class="media" style="background:{GRAD[cat]}"><span class="badge">{cat}</span>{ICONS[icon]}</div>
+<div class="media">{CAT_ART[cat]}<span class="badge">{cat}</span><span class="orb">{ICONS[icon]}</span></div>
 <div class="body"><h3>{title}</h3><p>{desc}</p><a class="btn" href="{slug}.html">Open Tool</a></div></article>'''
-HERO_ART='''<svg class="hero-art" viewBox="0 0 520 380" role="img" aria-label="Toolbox illustration">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f97316"/></linearGradient>
-<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
-<circle cx="260" cy="185" r="150" fill="rgba(255,255,255,.12)"/><circle cx="260" cy="185" r="112" fill="rgba(255,255,255,.14)"/>
-<rect x="130" y="205" width="260" height="118" rx="20" fill="url(#g1)"/>
-<rect x="130" y="205" width="260" height="34" rx="17" fill="#b45309"/>
-<path d="M205 205v-28a55 30 0 0 1 110 0v28" fill="none" stroke="#fff" stroke-width="16"/>
-<rect x="232" y="248" width="56" height="40" rx="9" fill="#241b63"/><circle cx="260" cy="268" r="9" fill="#fbbf24"/>
-<g font-family="Arial" font-weight="800"><rect x="92" y="92" width="86" height="62" rx="12" fill="url(#g2)" transform="rotate(-10 135 123)"/><text x="135" y="132" text-anchor="middle" font-size="20" fill="#dc2626" transform="rotate(-10 135 123)">PDF</text>
-<rect x="345" y="80" width="86" height="62" rx="12" fill="url(#g2)" transform="rotate(9 388 111)"/><text x="388" y="120" text-anchor="middle" font-size="19" fill="#059669" transform="rotate(9 388 111)">IMG</text>
-<rect x="360" y="205" width="78" height="56" rx="12" fill="url(#g2)" transform="rotate(7 399 233)"/><text x="399" y="242" text-anchor="middle" font-size="19" fill="#5b4bdb" transform="rotate(7 399 233)">QR</text>
-<rect x="84" y="212" width="78" height="56" rx="12" fill="url(#g2)" transform="rotate(-8 123 240)"/><text x="123" y="249" text-anchor="middle" font-size="19" fill="#be185d" transform="rotate(-8 123 240)">TXT</text></g>
-<g fill="#fbbf24"><path d="M260 38l6 14 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z"/><circle cx="118" cy="60" r="6"/><circle cx="420" cy="52" r="5"/><circle cx="462" cy="150" r="7"/></g></svg>'''
+HERO_ART='''<svg class="hero-art" viewBox="0 0 540 420" role="img" aria-label="ToolNest nest illustration with tool eggs">
+<defs><linearGradient id="hn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<linearGradient id="hn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e0e7ff"/></linearGradient>
+<linearGradient id="hn3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#92400e"/></linearGradient></defs>
+<circle cx="270" cy="205" r="168" fill="rgba(255,255,255,.09)"/><circle cx="270" cy="205" r="128" fill="rgba(255,255,255,.1)"/>
+<circle cx="270" cy="205" r="168" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 9"/>
+<ellipse cx="270" cy="372" rx="168" ry="20" fill="rgba(10,4,50,.35)"/>
+<g><ellipse cx="196" cy="238" rx="52" ry="66" fill="url(#hn2)" transform="rotate(-13 196 238)"/>
+<text x="196" y="250" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#dc2626" transform="rotate(-13 196 238)">PDF</text></g>
+<g><ellipse cx="344" cy="238" rx="52" ry="66" fill="url(#hn2)" transform="rotate(13 344 238)"/>
+<text x="344" y="250" text-anchor="middle" font-family="Arial" font-weight="900" font-size="23" fill="#059669" transform="rotate(13 344 238)">IMG</text></g>
+<g><ellipse cx="270" cy="216" rx="60" ry="76" fill="url(#hn1)"/>
+<path d="M238 182c7-12 18-19 31-20" stroke="#fff7e0" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="270" y="238" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="#7c2d12">QR</text></g>
+<path d="M112 262c26 62 84 98 158 98s132-36 158-98c-30 16-58 22-84 14-22-6-44-6-74 2-30-8-52-8-74-2-26 8-54 2-84-14z" fill="url(#hn3)"/>
+<path d="M128 292c30 44 80 68 142 68s112-24 142-68" stroke="#f59e0b" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
+<path d="M156 324c28 26 68 40 114 40s86-14 114-40" stroke="#fb7185" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+<g stroke="#78350f" stroke-width="6" stroke-linecap="round"><path d="M150 272l34 26M210 288l26 30M330 288l-26 30M390 272l-34 26"/></g>
+<g><ellipse cx="416" cy="196" rx="34" ry="27" fill="#38bdf8" transform="rotate(-14 416 196)"/>
+<circle cx="444" cy="172" r="19" fill="#38bdf8"/><path d="M460 170l17 5-16 8z" fill="#f59e0b"/>
+<circle cx="449" cy="168" r="3.6" fill="#0c1a2e"/><path d="M404 188c12-8 26-8 36 2-10 9-26 10-36-2z" fill="#0284c7"/>
+<path d="M436 154c3-8 9-13 16-15-1 8-5 14-12 18z" fill="#34d399"/></g>
+<g fill="#fbbf24"><path d="M96 96l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M452 84l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+<circle cx="140" cy="52" r="5"/><circle cx="408" cy="42" r="4"/><circle cx="70" cy="190" r="4.5"/></g>
+<path d="M84 150c14-12 30-16 46-12-4 15-16 27-32 31z" fill="#34d399" opacity=".9"/>
+<path d="M470 250c-14-10-29-13-44-8 5 14 17 24 32 27z" fill="#34d399" opacity=".85"/></svg>'''
 def hub():
     cats=["All Tools"]+sorted(set(t[2] for t in TOOLS))
     catbtns="".join(f'<button class="catbtn{" on" if i==0 else ""}" data-cat="{c}">{c}</button>' for i,c in enumerate(cats))
     cards="".join(card(t) for t in TOOLS)
     anchors="".join(f'<span id="{c.lower().replace(" ","-")}"></span>' for c in cats[1:])
+    mq="".join(f'<a href="{t[0]}.html">{t[1]}</a>' for t in TOOLS)
+    marquee=f'<div class="marquee" aria-label="All tools"><div class="marquee-track">{mq}{mq}</div></div>' 
     return head("ToolNest: Free Online Tools, PDF, Image, Text and More",
       "Free online tools: merge and split PDF, compress and resize images, QR code generator, word counter, password generator and more. No sign-up, files never uploaded.","/")+header()+f'''
-<section class="hero"><div class="wrap hero-grid"><div>
+<section class="hero"><div class="hero-grid-bg"></div><div class="wrap hero-grid"><div>
+<span class="eyebrow"><i></i>{len(TOOLS)} free tools · No sign-up · Private</span>
 <h1>Free online tools for <span class="grad">everyday tasks</span></h1>
-<p>Merge PDFs, compress images, generate QR codes, count words and more. Everything runs in your browser, so your files are never uploaded.</p>
+<p class="lead">Merge PDFs, compress images, generate QR codes, count words and more. Everything runs in your browser, so your files are never uploaded.</p>
 <div class="searchbar"><input id="search" type="text" placeholder="Search {len(TOOLS)} tools, e.g. pdf merge" aria-label="Search tools"><kbd>/</kbd><button class="btn" id="searchBtn">Search</button></div>
 <div class="popular"><span>Popular:</span><button data-q="pdf">PDF</button><button data-q="image">Image</button><button data-q="qr">QR Code</button><button data-q="password">Password</button><button data-q="json">JSON</button><button data-q="calculator">Calculator</button></div>
-<div class="pills"><span class="pill">{len(TOOLS)} free tools</span><span class="pill">No sign-up</span><span class="pill">Files never uploaded</span><span class="pill">Works on mobile</span></div>
-</div>{HERO_ART}</div></section>
+<div class="trust"><span><b>✓</b>Files never uploaded</span><span><b>✓</b>No watermarks</span><span><b>✓</b>Works on mobile</span></div>
+</div><div class="hero-scene">{HERO_ART}
+<span class="chip c1"><i>PDF</i>Merge PDF</span><span class="chip c2"><i>IMG</i>Compress Image</span>
+<span class="chip c3"><i>Aa</i>Word Counter</span><span class="chip c4"><i>QR</i>QR Generator</span></div></div>
+<svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 4 480 64 720 40 C960 16 1200 56 1440 28 L1440 64 L0 64Z"/></svg></section>
+<div class="wrap">{marquee}</div>
 <main><div class="wrap">
 <div class="stats-strip"><div class="stat"><b>{len(TOOLS)}</b><span>Free tools</span></div><div class="stat"><b>6</b><span>Categories</span></div><div class="stat"><b>100%</b><span>Private, in-browser</span></div><div class="stat"><b>$0</b><span>No sign-up ever</span></div></div>
 {anchors}
-<section class="home-row" id="featuredSection"><div class="section-head"><h2>Featured Tools</h2><span>Hand-picked essentials</span></div><div class="grid" id="featuredGrid"></div></section>
-<section class="home-row" id="favSection"><div class="section-head"><h2>★ Your Favorites</h2><span>Saved on this device</span></div><div class="grid" id="favGrid"></div></section>
-<section class="home-row" id="recentSection"><div class="section-head"><h2>Recently Used</h2><span>Pick up where you left off</span></div><div class="grid" id="recentGrid"></div></section>
-<div class="section-head"><h2>All Tools</h2><span id="count"></span></div>
+<section class="home-row" id="featuredSection"><div class="section-head"><div><span class="eyebrow2">★ Hand-picked</span><h2>Featured Tools</h2></div><span>Essentials people use every day</span></div><div class="grid" id="featuredGrid"></div></section>
+<section class="home-row" id="favSection"><div class="section-head"><div><span class="eyebrow2">Saved by you</span><h2>★ Your Favorites</h2></div><span>Kept on this device</span></div><div class="grid" id="favGrid"></div></section>
+<section class="home-row" id="recentSection"><div class="section-head"><div><span class="eyebrow2">Jump back in</span><h2>Recently Used</h2></div><span>Pick up where you left off</span></div><div class="grid" id="recentGrid"></div></section>
+<div class="section-head"><div><span class="eyebrow2">The full nest</span><h2>All Tools</h2></div><span id="count"></span></div>
 <div class="cats">{catbtns}</div>
 <div class="grid" id="grid">{cards}</div>
 <div class="result empty" id="none" style="display:none"><b>No tools found</b>Try another word, or browse a category above.</div>
-<h2>How ToolNest works</h2>
-<div class="steps"><div class="step"><div class="num">1</div><h3>Pick a tool</h3><p>Search or browse {len(TOOLS)} tools across PDF, image, text, developer, calculator and generator categories. Star your favorites for one-tap access.</p></div>
-<div class="step"><div class="num">2</div><h3>Add your file or text</h3><p>Drag and drop files or paste text. Everything is processed locally in your browser, so nothing is uploaded to a server.</p></div>
-<div class="step"><div class="num">3</div><h3>Download the result</h3><p>Copy the output or download it with a proper file name, ready to use. No watermark, no limits, no account.</p></div></div>
-<h2>Why ToolNest?</h2>
+<div class="section-head"><div><span class="eyebrow2">Simple as 1, 2, 3</span><h2>How ToolNest works</h2></div></div>
+<div class="steps"><div class="step" data-n="1"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></div><h3>Pick a tool</h3><p>Search or browse {len(TOOLS)} tools across PDF, image, text, developer, calculator and generator categories. Star your favorites for one-tap access.</p></div>
+<div class="step" data-n="2"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><h3>Add your file or text</h3><p>Drag and drop files or paste text. Everything is processed locally in your browser, so nothing is uploaded to a server.</p></div>
+<div class="step" data-n="3"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg></div><h3>Download the result</h3><p>Copy the output or download it with a proper file name, ready to use. No watermark, no limits, no account.</p></div></div>
+<div class="section-head"><div><span class="eyebrow2">Made for you</span><h2>Why ToolNest?</h2></div></div>
+<div class="why">
+<div class="why-card w1"><div class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Your files are processed on your own device. Nothing is uploaded, stored or tracked.</p></div>
+<div class="why-card w2"><div class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div><h3>Fast and light</h3><p>No waiting for uploads or queues. Tools open instantly and work even on slow connections.</p></div>
+<div class="why-card w3"><div class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.1 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6"/></svg></div><h3>Truly free</h3><p>Every tool is free with no sign-up, no watermarks and no daily limits.</p></div>
+<div class="why-card w4"><div class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Beautiful on mobile</h3><p>Designed thumb-first for phones, with dark mode for comfortable night use.</p></div>
+</div>
 <div class="summary"><b>Summary:</b> ToolNest is a free toolbox of {len(TOOLS)} everyday utilities, from PDF and image tools to calculators and generators, that run entirely in your browser.</div>
 <div class="takeaways"><h2>Key Takeaways</h2><ul><li>Private by design: files are processed on your device, never uploaded</li><li>Free with no sign-up, watermarks or limits</li><li>Fast on phone and computer, with dark mode</li></ul></div>
 </div></main>
@@ -650,7 +738,7 @@ cfg_path.write_text(json.dumps(CFG,indent=2))
 def admin_page():
     return head("ToolNest Admin Panel","Control ToolNest tools, tiers and limits.","/admin.html")+header()+"""
 <main class="admin-wrap">
-<div id="loginBox" class="login-box"><div style="font-size:44px">🛠</div><h1>Admin Panel</h1>
+<div id="loginBox" class="login-box"><div class="login-ic">🛠</div><h1>Admin Panel</h1>
 <p class="muted">Enter the admin password to control tools, tiers and limits.<br>
 Client-side gate only until a backend is connected. Default password: <b>toolnest-admin</b> (change it below after login).</p>
 <label class="f" style="text-align:left">Password</label><input type="password" id="pw" autocomplete="current-password">
