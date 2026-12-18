@@ -490,6 +490,186 @@
         "maxFileMB": null,
         "dailyUses": null
       }
+    },
+    "text-reverser": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 40,
+      "category": "Text Tools",
+      "title": "Text Reverser",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "fancy-text-generator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 41,
+      "category": "Text Tools",
+      "title": "Fancy Text Generator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "basic-grammar-checker": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 42,
+      "category": "Text Tools",
+      "title": "Basic Grammar Checker",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-cropper": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 43,
+      "category": "Image Tools",
+      "title": "Image Cropper",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "passport-photo-maker": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 44,
+      "category": "Image Tools",
+      "title": "Passport Photo Maker",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "image-watermark": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 45,
+      "category": "Image Tools",
+      "title": "Image Watermark Tool",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "pdf-compressor": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 46,
+      "category": "PDF Tools",
+      "title": "PDF Compressor",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "gpa-calculator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 47,
+      "category": "Calculators",
+      "title": "GPA & CGPA Calculator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "date-difference-calculator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 48,
+      "category": "Calculators",
+      "title": "Date Difference Calculator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "scientific-calculator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 49,
+      "category": "Calculators",
+      "title": "Scientific Calculator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "currency-converter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": true,
+      "order": 50,
+      "category": "Calculators",
+      "title": "Currency Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "html-entity-converter": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 51,
+      "category": "Developer Tools",
+      "title": "HTML Entity Converter",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "css-minifier": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 52,
+      "category": "Developer Tools",
+      "title": "CSS Minifier",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "javascript-minifier": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 53,
+      "category": "Developer Tools",
+      "title": "JavaScript Minifier",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
+    },
+    "json-validator": {
+      "tier": "free",
+      "enabled": true,
+      "featured": false,
+      "order": 54,
+      "category": "Developer Tools",
+      "title": "JSON Validator",
+      "limits": {
+        "maxFileMB": null,
+        "dailyUses": null
+      }
     }
   }
 }
