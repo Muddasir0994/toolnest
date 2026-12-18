@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolNest Admin Panel</title><meta name="description" content="Control ToolNest tools, tiers and limits.">
+<link rel="canonical" href="https://toolnest.onrender.com/admin.html">
+<meta property="og:title" content="ToolNest Admin Panel"><meta property="og:description" content="Control ToolNest tools, tiers and limits."><meta property="og:type" content="website"><meta property="og:url" content="https://toolnest.onrender.com/admin.html">
+<link rel="icon" href="data:image/svg+xml,&lt;svg viewBox=&quot;0 0 64 64&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;58&quot; height=&quot;58&quot; rx=&quot;15&quot; fill=&quot;#241b63&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M32 14 L50 24 L32 34 L14 24 Z&quot; fill=&quot;#f59e0b&quot;/&gt;&lt;path d=&quot;M20 29 V42 C20 47 44 47 44 42 V29 L32 36 Z&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M50 24 V38&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;42&quot; r=&quot;3.5&quot; fill=&quot;#f59e0b&quot;/&gt;&lt;/svg&gt;">
+<link rel="stylesheet" href="assets/style.css"></head><body data-tool=""><header class="site"><div class="wrap nav"><a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="15" fill="#241b63" stroke="#f59e0b" stroke-width="3"/><path d="M32 14 L50 24 L32 34 L14 24 Z" fill="#f59e0b"/><path d="M20 29 V42 C20 47 44 47 44 42 V29 L32 36 Z" fill="#fff"/><path d="M50 24 V38" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="42" r="3.5" fill="#f59e0b"/></svg><span>Tool<em>Nest</em></span></a>
+<nav><a href="index.html">All Tools</a><a href="index.html#generators">Generators</a><a href="index.html#developer-tools">Developer</a><a href="index.html#pdf-tools">PDF</a><a href="index.html#image-tools">Images</a><a href="index.html#text-tools">Text</a>
+<button class="iconbtn" id="themeBtn">🌙 Dark</button></nav></div></header>
+<main class="admin-wrap">
+<div id="loginBox" class="login-box"><div style="font-size:44px">🛠</div><h1>Admin Panel</h1>
+<p class="muted">Enter the admin password to control tools, tiers and limits.<br>
+Client-side gate only until a backend is connected. Default password: <b>toolnest-admin</b> (change it below after login).</p>
+<label class="f" style="text-align:left">Password</label><input type="password" id="pw" autocomplete="current-password">
+<div class="row" style="justify-content:center"><button class="btn" id="loginBtn">Login</button></div>
+<p class="muted" id="loginErr"></p></div>
+<div id="dash" style="display:none">
+<div class="section-head"><h2>🛠 ToolNest Admin</h2><span>Changes apply across the site immediately on this device. Export the config and commit it as tools.config.json to make changes permanent for everyone.</span></div>
+<div class="stats-strip" style="margin:18px 0" id="stats"></div>
+<div class="admin-bar">
+<input type="text" id="q" placeholder="Search tools..." style="max-width:240px">
+<select id="tierFilter" style="max-width:170px"><option value="">All tiers</option><option value="free">Free</option><option value="pro">Pro</option><option value="locked">Locked</option></select>
+<label class="muted">Preview as
+<select id="previewTier" style="width:auto"><option value="guest">Guest</option><option value="free">Free Account</option><option value="pro">Pro</option></select></label>
+<span class="spacer"></span>
+<button class="btn ghost" id="exportBtn">Export Config</button>
+<button class="btn ghost" id="importBtn">Import Config</button>
+<input type="file" id="importFile" accept="application/json" hidden>
+<button class="btn ghost" id="resetCfg">Reset Overrides</button>
+<button class="btn ghost" id="resetUsage">Reset Usage</button>
+<button class="btn ghost" id="logoutBtn">Logout</button></div>
+<div class="table-scroll"><table class="admin-table"><thead><tr>
+<th>Tool</th><th>Category</th><th>Tier</th><th>Enabled</th><th>Featured</th><th>Order</th><th>Max file MB</th><th>Daily uses</th><th>Used today</th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<div class="panel" style="margin-top:24px"><h2 style="margin-top:0">Change Admin Password</h2>
+<p class="muted">Stored as a SHA-256 hash in the config override on this device. Export the config to make it permanent.</p>
+<div class="cols"><div><label class="f">New password</label><input type="password" id="newPw"></div>
+<div><label class="f">Confirm</label><input type="password" id="newPw2"></div></div>
+<div class="row"><button class="btn" id="pwBtn">Change Password</button></div></div>
+<p class="muted">Security note: this panel and tier locking run in the browser because ToolNest is a static site. They control the experience, not access to code. Real paid locking needs the backend described in README.md.</p>
+</div></main>
+<script>
+function cfg(){return window.TN_LAYERS.config;}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+return [].slice.call(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+function save(){localStorage.setItem('tn-config-override',JSON.stringify(cfg()));renderStats();}
+function showDash(){document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';render();}
+document.getElementById('loginBtn').onclick=async function(){
+var h=await sha(document.getElementById('pw').value);
+if(h===cfg().site.adminPasswordHash){sessionStorage.setItem('tn-admin','1');showDash();}
+else document.getElementById('loginErr').textContent='Wrong password.';};
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginBtn').click();});
+document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeItem('tn-admin');location.reload();};
+function renderStats(){var tools=cfg().tools;var slugs=Object.keys(tools);
+var by=function(f){return slugs.filter(function(s){return f(tools[s])}).length;};
+var u=window.TN_LAYERS.usage();var usedToday=Object.values(u.counts).reduce(function(a,b){return a+b},0);
+document.getElementById('stats').innerHTML=
+[['Total tools',slugs.length],['Free',by(function(c){return c.tier==='free'})],
+['Pro',by(function(c){return c.tier==='pro'})],['Locked',by(function(c){return c.tier==='locked'})],
+['Disabled',by(function(c){return c.enabled===false})],['Featured',by(function(c){return c.featured})],
+['Uses today (this device)',usedToday]]
+.map(function(x){return '<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');}
+function render(){renderStats();
+document.getElementById('previewTier').value=localStorage.getItem('tn-user-tier')||'guest';
+var q=document.getElementById('q').value.toLowerCase();var tf=document.getElementById('tierFilter').value;
+var u=window.TN_LAYERS.usage();var tools=cfg().tools;
+var slugs=Object.keys(tools).sort(function(a,b){return (tools[a].order||999)-(tools[b].order||999);});
+var html='';
+slugs.forEach(function(slug){var c=tools[slug];
+if(q&&(c.title+' '+slug+' '+c.category).toLowerCase().indexOf(q)<0)return;
+if(tf&&c.tier!==tf)return;
+html+='<tr data-slug="'+slug+'"><td><b>'+c.title+'</b><br><small class="muted">'+slug+'</small></td><td>'+c.category+'</td>'+
+'<td><select class="f-tier"><option value="free"'+(c.tier==='free'?' selected':'')+'>Free</option><option value="pro"'+(c.tier==='pro'?' selected':'')+'>Pro</option><option value="locked"'+(c.tier==='locked'?' selected':'')+'>Locked</option></select></td>'+
+'<td><label class="switch"><input type="checkbox" class="f-enabled"'+(c.enabled!==false?' checked':'')+'><i></i></label></td>'+
+'<td><label class="switch"><input type="checkbox" class="f-featured"'+(c.featured?' checked':'')+'><i></i></label></td>'+
+'<td><input type="number" class="f-order" value="'+(c.order||'')+'"></td>'+
+'<td><input type="number" class="f-mb" placeholder="plan" value="'+(c.limits&&c.limits.maxFileMB||'')+'"></td>'+
+'<td><input type="number" class="f-daily" placeholder="∞" value="'+(c.limits&&c.limits.dailyUses||'')+'"></td>'+
+'<td>'+(u.counts[slug]||0)+'</td></tr>';});
+document.getElementById('rows').innerHTML=html||'<tr><td colspan="9">No tools match.</td></tr>';
+document.querySelectorAll('#rows tr[data-slug]').forEach(function(tr){var slug=tr.dataset.slug;var c=cfg().tools[slug];
+tr.querySelector('.f-tier').onchange=function(){c.tier=this.value;save();toast(c.title+' is now '+this.value);};
+tr.querySelector('.f-enabled').onchange=function(){c.enabled=this.checked;save();};
+tr.querySelector('.f-featured').onchange=function(){c.featured=this.checked;save();};
+tr.querySelector('.f-order').onchange=function(){c.order=+this.value||999;save();};
+tr.querySelector('.f-mb').onchange=function(){c.limits=c.limits||{};c.limits.maxFileMB=this.value?+this.value:null;save();};
+tr.querySelector('.f-daily').onchange=function(){c.limits=c.limits||{};c.limits.dailyUses=this.value?+this.value:null;save();};});}
+document.getElementById('q').oninput=render;
+document.getElementById('tierFilter').onchange=render;
+document.getElementById('previewTier').onchange=function(){localStorage.setItem('tn-user-tier',this.value);toast('Previewing as '+this.value);};
+document.getElementById('exportBtn').onclick=function(){
+downloadBlob(new Blob([JSON.stringify(cfg(),null,2)],{type:'application/json'}),'tools.config.json');
+toast('Commit this as tools.config.json and rebuild to deploy');};
+document.getElementById('importBtn').onclick=function(){document.getElementById('importFile').click();};
+document.getElementById('importFile').onchange=function(){var f=this.files[0];if(!f)return;
+f.text().then(function(t){try{var parsed=JSON.parse(t);if(!parsed.tools)throw new Error('No tools key');
+localStorage.setItem('tn-config-override',JSON.stringify(parsed));location.reload();}
+catch(e){toast('Invalid config: '+e.message);}});};
+document.getElementById('resetCfg').onclick=function(){if(confirm('Remove all local config overrides?')){localStorage.removeItem('tn-config-override');location.reload();}};
+document.getElementById('resetUsage').onclick=function(){localStorage.removeItem('tn-usage');render();toast('Usage counters reset');};
+document.getElementById('pwBtn').onclick=async function(){var a=document.getElementById('newPw').value,b=document.getElementById('newPw2').value;
+if(a.length<6){toast('Password must be at least 6 characters');return;}
+if(a!==b){toast('Passwords do not match');return;}
+cfg().site.adminPasswordHash=await sha(a);save();toast('Admin password changed');};
+if(sessionStorage.getItem('tn-admin')==='1')showDash();
+</script><footer class="site"><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="15" fill="#241b63" stroke="#f59e0b" stroke-width="3"/><path d="M32 14 L50 24 L32 34 L14 24 Z" fill="#f59e0b"/><path d="M20 29 V42 C20 47 44 47 44 42 V29 L32 36 Z" fill="#fff"/><path d="M50 24 V38" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="42" r="3.5" fill="#f59e0b"/></svg><span>Tool<em>Nest</em></span></a>
+<p>Free online tools that run in your browser. Your files are never uploaded, so your documents and images stay private.</p></div>
+<div><h4>Popular Tools</h4><ul><li><a href="pdf-merge.html">PDF Merge</a></li><li><a href="pdf-split.html">PDF Split</a></li><li><a href="pdf-to-images.html">PDF to Images</a></li><li><a href="image-compressor.html">Image Compressor</a></li><li><a href="image-resizer.html">Image Resizer</a></li><li><a href="image-converter.html">JPG to PNG Converter</a></li><li><a href="word-counter.html">Word Counter</a></li><li><a href="online-notepad.html">Online Notepad</a></li></ul></div>
+<div><h4>Categories</h4><ul><li><a href="index.html#calculators">Calculators</a></li><li><a href="index.html#developer-tools">Developer Tools</a></li><li><a href="index.html#generators">Generators</a></li><li><a href="index.html#image-tools">Image Tools</a></li><li><a href="index.html#pdf-tools">PDF Tools</a></li><li><a href="index.html#text-tools">Text Tools</a></li></ul></div></div>
+<div class="copy">© 2026 ToolNest. All tools are free to use.</div></div></footer>
+<script src="assets/config.js"></script><script src="assets/app.js"></script><script src="assets/layers.js"></script></body></html>
